@@ -1,0 +1,17 @@
+ButtonForge WotLK 3.3.5a v1.69.014
+
+Option scope tooltip tags and navigator
+
+* Added a General tab checkbox: Show option scope tags in existing tooltips.
+* The checkbox is disabled by default.
+* When enabled, existing ButtonForge option tooltips append a red Scope line explaining whether the option is global/account-wide, profile/subprofile-saved, per-bar, or helper/session/import-only.
+* Controls that did not already have a tooltip do not gain a new tooltip just because this option is enabled.
+* Added a red Scope Map button to the right of the checkbox.
+* Scope Map opens a simple searchable navigator GUI listing ButtonForge features and their storage/scope behavior.
+* The navigator has a wide live search box, a scrollable dynamic result list, and uses a raised dialog frame so it stays above the ButtonForge panels.
+* Minimap settings remain global/account-wide and profile/subprofile visual settings remain captured by full profiles/subprofiles.
+
+Validation notes
+
+* Lua syntax checked on changed files and all Lua files.
+* Zip integrity checked after packaging.

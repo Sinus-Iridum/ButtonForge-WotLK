@@ -1,0 +1,4 @@
+ButtonForge v1.71.019
+
+- Tightened the experimental control bar's visibility checks to stop it appearing
+  outside actual control states.

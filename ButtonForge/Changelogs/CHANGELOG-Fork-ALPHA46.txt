@@ -1,0 +1,3 @@
+ButtonForge ALPHA46
+
+- Added optional keybind import for Blizzard and Bartender bars.

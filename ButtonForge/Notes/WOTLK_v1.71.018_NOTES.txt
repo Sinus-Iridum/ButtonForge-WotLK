@@ -1,0 +1,8 @@
+ButtonForge WotLK 3.3.5a v1.71.018
+
+Crash hotfix after v1.71.017.
+
+- Fixed a crash in Button:UpdateUsableBonusAction caused by v1.71.017 hiding empty control-bar bonus slots with SetNormalTexture(nil).
+- Empty Vehicle / Control bonus buttons now keep their normal texture object alive and hide visually using alpha/icon handling instead.
+- Added guarded SetVertexColor handling for bonusaction usability refresh so missing/invalid cached texture objects cannot hard-error the UI.
+- Kept the v1.71.017 control-bar visibility hotfix and /bufo -controlbarstatus command.

@@ -1,0 +1,4 @@
+ButtonForge ALPHA20
+
+- Prioritized regular bars in the picker, labeled stance pages, and kept stance pages
+  in their natural order.

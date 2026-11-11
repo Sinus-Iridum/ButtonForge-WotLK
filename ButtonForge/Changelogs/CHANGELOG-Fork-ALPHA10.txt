@@ -1,0 +1,4 @@
+ButtonForge ALPHA10
+
+- Kept missing mounts and companions as disabled placeholders so they can reconnect
+  when available.

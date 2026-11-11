@@ -1,0 +1,5 @@
+ButtonForge v1.68.000
+
+- Adds Bars > Cooldown Finish Effects.
+- Adds LibSharedMedia-3.0 font discovery for Bars > Button Text Style font dropdowns.
+- Options are off by default:.

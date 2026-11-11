@@ -1,0 +1,4 @@
+ButtonForge v1.65.001
+
+- Improved the text-size and cooldown option layouts and brought the default keybind
+  label size closer to its earlier appearance.

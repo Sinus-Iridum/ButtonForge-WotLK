@@ -1,0 +1,7 @@
+ButtonForge 3.3.5a alpha50
+
+- Improves mount/companion usability dimming.
+- Flying mounts are now darkened in no-fly areas instead of being lit whenever generic mounting is allowed.
+- Ground mounts should remain lit outdoors when usable.
+- Uses Blizzard action-slot usability when the same companion action exists on a normal/Bartender bar, then falls back to WotLK flyable-area + mount-name detection.
+- Added zone-change usable refresh events so Dalaran/subzone/flyable-area changes update more reliably.

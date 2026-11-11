@@ -1,0 +1,12 @@
+ButtonForge WotLK 3.3.5a v1.69.012
+
+Subprofiles
+
+- Added independent profile subprofiles stored under parent profiles.
+- Subprofiles are snapshots/forks, not mirrors.
+- Added save/load/template-load/delete/rename controls for subprofiles in the Profiles tab.
+- Added Copy from subprofile panel with source profile and source subprofile selectors.
+- Added confirmation guards for overwrite/delete/load/copy operations.
+- Normal profile saves now preserve that profile's SubProfiles table instead of wiping it.
+- Existing normal profiles continue to work without SubProfiles.
+- Template-only all-profile/everything exports strip SubProfiles to avoid accidentally importing another user's full subprofile collection.

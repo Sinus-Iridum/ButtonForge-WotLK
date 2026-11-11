@@ -1,0 +1,27 @@
+ButtonForge WotLK 3.3.5a v1.70.002
+
+Macro Manager polish
+
+* Added a standalone ButtonForge Macro Manager window for the global BF Macro Library.
+* The main Macros tab now acts as a compact fallback/launcher instead of being the primary workflow.
+* Added a folder-tree style panel with folder counts and faster folder selection.
+* Added an interactive macro list with left-click select, right-click action menu, and drag-to-assign support.
+* Added a larger editor area with visual icon workflow, raw icon-path fallback, macro body editor, and character counter.
+* Added separate import buttons for Blizzard macros, SuperDuperMacro, and MacroBank.
+* Added macros-cache.txt paste importer:
+  * Parses MACRO number "Name" Icon blocks.
+  * Reads body lines until END.
+  * Ignores SuperDuperMacro #sdm marker lines/control characters.
+  * Imports parsed macros into a selected ButtonForge folder.
+* Added preview support for pasted macros-cache.txt content.
+* Added export selected/all helpers inside the Macro Manager.
+* Added /bufo macromanager helper.
+
+Roadmap note
+
+* Custom main GUI tab order remains planned for later and is not implemented in this build.
+
+Validation notes
+
+* Lua syntax validation should be run on changed Lua files and all addon Lua files before packaging.
+* Zip integrity should be checked after packaging.

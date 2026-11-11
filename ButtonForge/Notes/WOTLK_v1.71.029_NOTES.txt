@@ -1,0 +1,15 @@
+ButtonForge WotLK 3.3.5a v1.71.029
+
+General tab Vehicle Resource section organization.
+
+Changes:
+- Moved Vehicle Resource Widget controls out of the loose top button row.
+- Added a dedicated "Vehicle Resource Widget" panel in General.
+- Organized controls by purpose: Preview, Mode, Widget.
+- Left the read-only widget behavior unchanged: no action buttons, no keybinds, no BonusBarA changes, no secure action changes, and no hiding Blizzard/Bartender vehicle UI.
+- Probe/widget build strings now report 1.71.029.
+
+Test focus:
+- Open ButtonForge GUI > General and check the layout.
+- The Vehicle Resource Widget buttons should be grouped in their own section and no longer jammed into the top row.
+- Show/Hide, Compact/Full, Lock/Unlock, and Status should still work.

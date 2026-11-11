@@ -1,0 +1,4 @@
+ButtonForge v1.71.032
+
+- Aligned health and power displays for controlled units and added a compact
+  two-resource layout.

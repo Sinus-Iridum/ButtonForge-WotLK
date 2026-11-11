@@ -1,0 +1,4 @@
+ButtonForge v1.70.009
+
+- Added quick combination selectors and refreshed the displayed binding immediately
+  after edits.

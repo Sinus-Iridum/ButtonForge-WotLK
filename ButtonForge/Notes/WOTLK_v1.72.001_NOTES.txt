@@ -1,0 +1,33 @@
+ButtonForge 1.72.001 (0.9.4) - world-entry and cooldown performance
+
+- Login/world/spec requests share one delayed display refresh. Unchanged talent
+  specs do not reapply all opted-in bar actions/layouts. A display refresh does
+  not reconstruct actions or reinstall keys; explicit full repair remains.
+- Runtime spec markers reset on configuration/recycling. Outgoing action sets
+  are captured before a differently sized incoming spec layout removes slots.
+- Profile/subprofile and key-profile loads avoid a second full bar rebuild after
+  their own constructors/key setters have already applied the requested setup.
+- Allocation/deallocation cooldown callbacks update only the affected button.
+  Initial cooldown refresh is batched. Core cooldown events use one existing
+  queue. The countdown ticker visits only active cooldowns and reuses its timer.
+- Validate/migrate text styles on load or change. Reuse resolved style settings;
+  unchanged text avoids font/anchor/color writes and temporary color tables.
+  Explicit key edits still restore custom colors/position, and the legacy font
+  helper defers to the selected ButtonForge style.
+- Player power/spell events no longer queue a second whole-profile usability
+  pass. Mount buttons share an action-slot lookup that relevant events invalidate.
+- Preserve SideA lifecycle repairs, dropdown fixes, normal/BonusBar priority,
+  companion preservation, profiles, settings, original credits and version.
+
+SnowfallKeyPress remains disabled by the user's existing KPack configuration.
+This package does not modify KPack, other add-ons, or saved profile files.
+
+Validation: 133 passing Lua 5.1 model checks (79 prior + 54 focused), all 35 Lua
+files compile, five XML/load-path checks and 60 TGA checks pass. Counts measure
+add-on operations, not actual client freeze duration. Real WoW security/taint,
+clicks and latency require in-game testing.
+
+After reload/restart: repeat the same zone routes with SFKP off; check SideA,
+both specs and a profile/subprofile switch; verify native countdowns, font/color
+options, shared normal/BonusBar keys and combat transitions. Compare actual
+stalls with the previous build under the same add-on/profiling conditions.

@@ -1,0 +1,4 @@
+ButtonForge v1.71.007
+
+- Fixed exit availability and health percentage in the cockpit preview and clarified
+  action counts.

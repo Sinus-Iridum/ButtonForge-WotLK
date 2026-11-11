@@ -1,0 +1,3 @@
+ButtonForge v1.70.013
+
+- Refined alignment of the macro input Quick dropdowns and labels.

@@ -1,0 +1,28 @@
+Alpha43 repair suite
+
+Built from the alpha42 safe branch.
+
+Adds a Repair tab to the standalone GUI:
+- Create Restore Point
+- Restore Last
+- Repair All
+- Scan Layout
+- Fix Button Layers
+- Clamp Values
+- Repair Bonus Bars
+- Repair Stance Groups
+- Clean Orphans
+- Reset Visibility
+
+Adds slash commands:
+- /bufo -repairall
+- /bufo -scanlayout
+- /bufo -restorelast
+- /bufo -createrestorepoint <name>
+- /bufo -repairstancegroups
+- /bufo -cleanorphanstancepages
+- /bufo -fixbuttonlayers
+- /bufo -clamplayout
+- /bufo -resetbaddrivers
+
+Repair All creates a restore point before changing anything.

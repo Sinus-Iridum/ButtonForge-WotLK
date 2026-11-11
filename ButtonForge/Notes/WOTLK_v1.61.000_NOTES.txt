@@ -1,0 +1,6 @@
+v1.61.000 - Transfer center imported copy
+
+- Adds Transfer > Import from saved profile checkbox: Center imported copy.
+- Off by default. When checked, imported bars ignore the saved source position and are placed near screen center.
+- Slash import supports: -center on / -centercopy on / -centerimport on.
+- Does not change export behavior, duplicate behavior, keybind profiles, stance groups, or secure action behavior.

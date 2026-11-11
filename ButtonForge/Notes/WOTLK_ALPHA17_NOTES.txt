@@ -1,0 +1,7 @@
+ButtonForge 3.3.5a alpha17
+- Replaced the small profile-only Interface Options extension with a full multi-tab UI.
+- Tabs: General, Profiles, Bars, Stance, Commands.
+- Profiles tab preserves alpha16 nil-safe profile management.
+- Bars tab exposes create/rename/destroy, rows, columns, scale, gap, alpha, tooltips, lock, empty buttons, macro text, keybind text, vehicle/spec hides, visibility macro, and info.
+- Stance tab exposes safe overlay stance-page creation/edit/live/align/list helpers.
+- Commands tab provides a /bufo command runner and cheat sheet.

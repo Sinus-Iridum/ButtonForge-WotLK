@@ -1,0 +1,7 @@
+ButtonForge WotLK 3.3.5a alpha23
+
+Standalone GUI editbox polish:
+- Replaced InputBoxTemplate edit fields in the full ButtonForge GUI with plain WotLK EditBox frames.
+- Added explicit solid dark backdrops and tooltip borders so edit boxes no longer look partially covered or half-painted.
+- Added focus highlight border and select-on-focus behavior for easier editing.
+- No profile/bar behavior changes from alpha22.

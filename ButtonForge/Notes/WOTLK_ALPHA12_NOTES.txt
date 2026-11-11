@@ -1,0 +1,6 @@
+ButtonForge WotLK alpha12 notes
+
+- Fixes alpha11 alignment assistant crash while dragging bars.
+- Uses Const.BG when the WotLK bar object has no per-bar BG field.
+- Makes Util.FindClosestPoint tolerate missing offset values and missing frame getter methods.
+- Keeps alpha10 companion preservation and alpha11 alignment guide-line functionality.

@@ -1,0 +1,11 @@
+ButtonForge WotLK 3.3.5a v1.71.026
+
+Vehicle Resource widget compact layout fix.
+
+Changes:
+- Compact mode is now a separate compact layout instead of a squeezed full layout.
+- Compact mode shows only vehicle/control name, HP percentage, and the HP bar.
+- Compact mode hides footer/debug metadata such as Exit/State/Offset so text no longer overlaps.
+- Full mode remains read-only and mostly unchanged.
+- No action buttons, no keybinds, no secure action changes, no BonusBarA changes.
+- Probe now reports build 1.71.026.

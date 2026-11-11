@@ -1,0 +1,3 @@
+ButtonForge v1.71.002
+
+- Fixed dimmed dropdowns and a minimap action selector that reverted new selections.

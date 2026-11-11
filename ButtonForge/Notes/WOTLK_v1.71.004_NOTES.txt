@@ -1,0 +1,11 @@
+ButtonForge WotLK 3.3.5a v1.71.004
+
+Vehicle / Possess Probe cockpit-source summary pass
+
+* Added a compact Cockpit source summary to the top of the full Vehicle / Possess Probe report.
+* Added a Copy Summary button for quick reports when no vehicle is currently available.
+* Added summary detection for resource candidates, exit/control candidates, and ability/button-source candidates.
+* Added slash access for quick summary copy:
+  /bf vehicleprobesummary
+  /bf vpsummary
+* Kept the feature probe-only: it still does not hide, move, or replace Blizzard vehicle/possess UI.

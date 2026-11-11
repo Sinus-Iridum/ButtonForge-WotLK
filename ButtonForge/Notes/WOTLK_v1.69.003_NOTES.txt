@@ -1,0 +1,33 @@
+ButtonForge WotLK 3.3.5a v1.69.003
+
+Dual Spec: different layout per spec
+- Added a dedicated Dual Spec tab after Stances.
+- Added per-bar visibility behavior, per-spec button contents, per-spec layout, and dual-spec BF keybind controls in one place.
+- Added Layout dropdown with Shared layout / Different layout per spec.
+- Added Spec-specific layout controls:
+  - Copy Current -> Spec 1
+  - Copy Current -> Spec 2
+  - Spec 1 -> Spec 2
+  - Spec 2 -> Spec 1
+  - Apply Current Layout
+  - Reset to Shared Layout
+  - Layout Report
+
+Per-spec layout stores:
+- position
+- scale
+- rows / columns
+- button gap
+- alpha
+- buttons locked
+- grid / empty-button behavior
+- tooltips
+- macro text toggle
+- keybind text toggle
+
+Safety details:
+- Layout swaps are blocked in combat and delayed until combat ends.
+- Profile save/export syncs current per-spec layout snapshots.
+- Full profile load applies per-spec layout before per-spec buttons.
+- Template-only loads/imports strip per-spec button/layout snapshots.
+- If buttons are shared but layouts have different row/column counts, BF keeps a shared button cache so larger-layout slots are not lost when switching through a smaller layout.

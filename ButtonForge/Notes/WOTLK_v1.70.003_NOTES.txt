@@ -1,0 +1,22 @@
+ButtonForge WotLK 3.3.5a v1.70.003
+
+Macro Manager mega-fix
+
+- Rebuilt the standalone ButtonForge Macro Manager GUI with a new custom layout instead of the Scope Map-style window.
+- Raised the Macro Manager and Icon Picker to TOOLTIP strata/high frame level so they appear above the main ButtonForge GUI.
+- Improved readability and interaction with opaque panels, brighter labels, custom non-template buttons, and row-based macro/folder navigation.
+- Reworked the icon picker as a larger searchable icon library with category filtering and a visible close button.
+- Choose Icon now resets the icon picker to the default centered position if it is already open.
+- Renamed Icon path labeling to plain Icon path.
+- Removed confusing fallback wording from manual ButtonForge-button assignment labels.
+- Added a clearly labeled raw macros-cache.txt paste workflow with Preview Cache and Import Cache.
+- Raw MACRO ... END text pasted into the BF macro string import path is now detected and routed to the cache parser instead of failing as an invalid BF string.
+- Added macro import undo/redo history for import operations with short tooltip summaries.
+- Added Tools tab macro import helpers as separate Blizzard /macro, SuperDuperMacro, MacroBank, and Raw Cache Paste entry points.
+- Kept SuperDuperMacro and MacroBank support as saved-variable import only; their addon code is not reused.
+
+Validation notes
+
+- Lua syntax validated on all Lua files with loadfile via texlua.
+- Zip integrity validated after packaging.
+- Not tested inside the live WotLK 3.3.5a client here.

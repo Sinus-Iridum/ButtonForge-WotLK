@@ -1,0 +1,4 @@
+ButtonForge v1.71.021
+
+- Disabled live key ownership for experimental control bars by default and backed up
+  their saved keys.

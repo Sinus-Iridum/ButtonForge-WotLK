@@ -1,0 +1,7 @@
+v1.65.000 - Button text style controls
+
+- Adds ButtonForge-owned text size controls for keybind labels, count/macro labels, and cooldown numbers.
+- Adds sharper/pixel-snapped text positioning toggle.
+- Adds optional OmniCC-like styling for ButtonForge's tiny-button fallback text in OmniCC mode.
+- DrDamage and normal OmniCC text remain owned by those addons.
+- Existing behavior remains safe by default; controls are account-wide and can be reset from General.

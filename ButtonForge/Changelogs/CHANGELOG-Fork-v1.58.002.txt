@@ -1,0 +1,4 @@
+ButtonForge v1.58.002
+
+- Rebuilt live bar frames during refresh to fix black or half-empty buttons, including
+  after login.

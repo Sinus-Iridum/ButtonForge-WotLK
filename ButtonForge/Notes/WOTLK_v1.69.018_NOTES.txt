@@ -1,0 +1,10 @@
+ButtonForge WotLK 3.3.5a v1.69.018
+
+Scope Map readability layer fix
+
+* Fixed Scope Map result rows being hidden behind the opaque list background.
+* Forced the list background below the scroll/list content.
+* Raised result rows and scroll content above the panel background.
+* Added a small Feature / Scope header above the results.
+* Brightened and separated result rows without returning to transparent unreadable text.
+* Kept the v1.69.017 larger Scope Map, searchbar, X close button, ESC close behavior, and 257-entry catalog.

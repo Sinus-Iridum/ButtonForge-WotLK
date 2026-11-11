@@ -1,0 +1,9 @@
+ButtonForge WotLK alpha9
+
+Changes from alpha8:
+- Guarded GetCompanionInfo() and GetCompanionCooldown() calls.
+- Invalid/missing mount or critter buttons from saved profiles now clear safely instead of throwing Usage: GetCompanionInfo(type, index).
+- Macro companion detection now validates companion type/index before using it.
+- Companion tooltip, checked-state, cooldown, and refresh paths are nil-safe.
+
+If a profile was made on another character, mount/critter buttons that do not exist on the current character may become blank. This is intentional to prevent startup errors.

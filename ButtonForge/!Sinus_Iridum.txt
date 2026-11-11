@@ -1,0 +1,683 @@
+ButtonForge for WoW 3.3.5a
+Maintainer: Sinus_Iridum
+GitHub profile: https://github.com/Sinus-Iridum
+Project page: https://github.com/Sinus-Iridum/ButtonForge-WotLK
+
+v1.74.006
+- Added the full release history and the missing per-version changelogs.
+- Updated the release version and maintainer links.
+
+v1.74.005
+- Added hover-to-bind for visible Pet, Stance, Micro Menu, and Bag buttons, with
+  conflict checks and support for the wheel and extra mouse buttons.
+
+v1.74.004
+- Fixed Game Menu, PvP, and Character actions to use native input handling.
+- Kept reordered buttons and custom keys tied to their intended actions and prevented
+  drag releases from opening menus.
+
+v1.74.003
+- Fixed ButtonForge Micro Menu actions interfering with spell casting from the native
+  spellbook.
+
+v1.74.002
+- Added drag reordering for system buttons, restored original Micro Menu tooltips, and
+  reduced redundant pet visual updates.
+- Added a separate ButtonForge Vehicle Passengers display.
+
+v1.74.001
+- Fixed system-button artwork, pet autocast markers, and movement and numeric
+  controls.
+- Added a mover for the native Vehicle Passengers display.
+
+v1.74.000
+- Added independent ButtonForge Pet, Stance, Micro Menu, and Bag bars alongside
+  optional Blizzard widget customization.
+- Added Pet Workshop layouts, learned-ability pins, autocast indicators, and pet
+  status.
+
+v1.73.000
+- Added Blizzard frame visibility controls, configurable stance and Micro Menu
+  layouts, and movable XP and reputation bars.
+
+v1.72.004
+- Added drag support for pet commands and learned abilities from native or Bartender
+  pet bars, preserving the source action.
+
+v1.72.003
+- Fixed dragging learned pet abilities onto ButtonForge when the client reports an
+  empty cursor.
+
+v1.72.002
+- Fixed Macro Library assignments across spec switches and subprofile copies, plus
+  pet-spell icons, cooldowns, and moves.
+- Improved spacing and widget performance and validated imported configurations as
+  data.
+
+v1.72.001
+- Reduced repeated display refreshes and bar rebuilds during login, spec changes, and
+  profile loads.
+- Kept outgoing spec actions when switching to a differently sized layout.
+
+v1.72.000
+- Gave visible Bonus Bars priority for shared keys during bonus state.
+- Hidden bars and out-of-state previews retain saved bindings without claiming live
+  keys.
+
+v1.71.038
+- Reduced dropdown overhead and kept ButtonForge menus above settings while retaining
+  native menu behavior.
+
+v1.71.037
+- Fixed stale visibility and recycled buttons, guarded malformed saved bars, and
+  reduced redundant login work.
+
+v1.71.036
+- Added a diagnostic for whether a vehicle or control bar would be allowed to appear.
+- Separated the fork build number from the original add-on version in release
+  metadata.
+
+v1.71.035
+- Added a read-only audit for duplicate keys and binding ownership.
+
+v1.71.034
+- Added widget scale, background opacity, and footer controls.
+
+v1.71.033
+- Added separate vehicle, controlled-unit, and auto-hide toggles for the resource
+  widget.
+
+v1.71.032
+- Aligned health and power displays for controlled units and added a compact
+  two-resource layout.
+
+v1.71.031
+- Fixed startup and profile crashes caused by incomplete saved bar data.
+
+v1.71.030
+- Added live widget status, a clear lock or unlock button, and a reset position
+  control.
+
+v1.71.029
+- Grouped vehicle widget settings in a dedicated General panel.
+
+v1.71.028
+- Added a clean sample preview and exposed preview, layout, and lock controls in
+  settings.
+
+v1.71.027
+- Widened the full widget and simplified the footer for health-only vehicles.
+
+v1.71.026
+- Gave compact mode its own layout to keep the health display readable.
+
+v1.71.025
+- Polished the vehicle widget layout and hid the empty secondary-resource row for
+  health-only vehicles.
+
+v1.71.024
+- Added a movable, read-only vehicle and control resource widget with preview and
+  position controls.
+
+v1.71.023
+- Disabled the experimental control bar and backed up its saved bar entries before
+  removing them from the active layout.
+
+v1.71.022
+- Restricted experimental control bars to configuration mode and separated them from
+  ordinary Bonus Bars.
+
+v1.71.021
+- Disabled live key ownership for experimental control bars by default and backed up
+  their saved keys.
+
+v1.71.020
+- Fixed the experimental control bar reappearing after repair by enforcing a stricter
+  visibility rule.
+
+v1.71.019
+- Tightened the experimental control bar's visibility checks to stop it appearing
+  outside actual control states.
+
+v1.71.018
+- Fixed a crash when hiding empty experimental control buttons.
+
+v1.71.017
+- Fixed the experimental control bar staying visible in ordinary play and added a
+  visibility status command.
+
+v1.71.016
+- Hid empty experimental control slots, locked new control bars by default, and
+  corrected the probe's version label.
+
+v1.71.015
+- Added an experimental Vehicle / Control bar with bonus actions, vehicle exit,
+  possess cancel, and setup commands.
+
+v1.71.014
+- Fixed Mind Control being misclassified as pet control in the probe.
+
+v1.71.013
+- Fixed blank dropdown menus by raising the native menu layers while retaining their
+  original styling.
+
+v1.71.012
+- Improved dropdown contrast and layering and organized the archived notes.
+
+v1.71.011
+- Fixed a probe load-order error when checking control spells.
+
+v1.71.010
+- Expanded the probe to distinguish vehicles from pet control and spells such as Mind
+  Control.
+
+v1.71.009
+- Gave the cockpit more space and simplified its ability, bonus, and possess labels.
+
+v1.71.008
+- Fixed the probe and cockpit staying active after leaving a vehicle.
+
+v1.71.007
+- Fixed exit availability and health percentage in the cockpit preview and clarified
+  action counts.
+
+v1.71.006
+- Added a read-only cockpit preview showing vehicle health, power, exit availability,
+  and action sources.
+
+v1.71.005
+- Opened the lighter vehicle summary by default and throttled live updates to reduce
+  frame-rate spikes.
+- Added the build version to the settings title.
+
+v1.71.004
+- Added a compact cockpit-source summary with a copy button and quick slash command.
+
+v1.71.003
+- Clarified inactive vehicle frames in probe reports and continued scanning when a
+  vehicle API is unavailable.
+
+v1.71.002
+- Fixed dimmed dropdowns and a minimap action selector that reverted new selections.
+
+v1.71.001
+- Fixed a WotLK compatibility error in the probe's report field.
+
+v1.71.000
+- Added a read-only Vehicle / Possess Probe with a copyable report and settings,
+  slash, and minimap shortcuts.
+
+v1.70.013
+- Refined alignment of the macro input Quick dropdowns and labels.
+
+v1.70.012
+- Adjusted the macro input buttons and Quick dropdowns to line up more cleanly.
+
+v1.70.011
+- Aligned the macro input Capture, Default, and Quick controls with their labels.
+
+v1.70.010
+- Fixed Macro Manager undo and redo and kept the combination controls in sync after
+  changes.
+
+v1.70.009
+- Added quick combination selectors and refreshed the displayed binding immediately
+  after edits.
+
+v1.70.008
+- Added click-combination capture, reset controls, and configurable deletion
+  confirmations.
+
+v1.70.007
+- Grouped dark and light themes, fixed folder control spacing, and added customizable
+  Macro Manager and minimap actions.
+
+v1.70.006
+- Fixed menu and tooltip layering, improved macro drag visibility, and refined
+  scrolling and theme selection.
+
+v1.70.005
+- Fixed confirmations appearing behind the Macro Manager and added typed confirmation
+  for bulk deletion.
+
+v1.70.004
+- Fixed crowded controls and awkward paste fields.
+- Added nested folders and a guarded Delete All action.
+
+v1.70.003
+- Rebuilt the Macro Manager layout and fixed the manager and icon picker falling
+  behind settings.
+
+v1.70.002
+- Added a standalone Macro Manager with a folder tree, interactive macro list, and
+  larger editor.
+
+v1.70.001
+- Added macro folders, a visual icon picker, and drag-to-assign for ButtonForge
+  macros.
+
+v1.70.000
+- Added an account-wide ButtonForge Macro Library with its own editor, search, and
+  assignment controls.
+
+v1.69.020
+- Clarified which settings are saved in snapshots and expanded help for subprofiles,
+  imports, and Titan Panel.
+
+v1.69.019
+- Expanded setting descriptions and added subprofile copy modes for layouts, buttons,
+  keys, and visibility.
+
+v1.69.018
+- Fixed the Scope Map background covering its search results.
+
+v1.69.017
+- Made the Scope Map larger and easier to read with opaque panels and larger text.
+
+v1.69.016
+- Improved the Scope Map's contrast, sizing, and search coverage.
+- Added close controls.
+
+v1.69.015
+- Fixed the Option Scope Map opening behind the main settings window.
+
+v1.69.014
+- Added optional tooltip labels explaining where each setting is saved and a
+  searchable Option Scope Map.
+
+v1.69.013
+- Fixed profile and subprofile loads omitting saved cooldown colors and other display
+  settings.
+
+v1.69.012
+- Added subprofiles with independent layout snapshots and save, load, template, copy,
+  and rename controls.
+
+v1.69.011
+- Fixed minimap icon alignment, overlapping action buttons, and menu layering.
+- Added help for capturing drag and click combinations.
+
+v1.69.010
+- Fixed minimap drag gestures triggering click actions and simplified the click-action
+  picker.
+
+v1.69.009
+- Enabled the minimap button by default and added configurable click actions.
+
+v1.69.008
+- Refreshed button usability immediately after resource changes and spell casts.
+
+v1.69.007
+- Added a version display and layout options for Blizzard and Bartender imports.
+
+v1.69.006
+- Removed duplicate dual-spec controls from Tools and added a shortcut to the
+  dedicated tab.
+
+v1.69.005
+- Fixed overlapping text and controls in the Dual Spec tab.
+
+v1.69.004
+- Clarified each bar's shared or spec-specific settings and added more detailed
+  reports.
+
+v1.69.003
+- Added a Dual Spec tab with per-spec visibility, buttons, layouts, and keybind
+  controls.
+
+v1.69.002
+- Added the first real per-spec bar-content layer in the Dual Spec tab.
+- Added a Button contents dropdown beside the existing Visibility dropdown.
+- Added a Spec-specific buttons panel with:.
+
+v1.69.001
+- Added an explicit Source bar selector inside the KeyBindingsProfiler section.
+- Added an explicit Destination BF bar selector inside the KeyBindingsProfiler
+  section.
+- Destination BF bar is synced with the Bars tab selected bar.
+
+v1.69.000
+- Added a dedicated Dual Spec tab directly after Stances in the standalone ButtonForge
+  GUI.
+- Moved the dual-spec BF keybind auto-load controls out of Tools > Keybind manager and
+  into the new Dual Spec tab.
+- Added a selected-bar dual-spec behavior panel:.
+
+v1.68.001
+- Adds confirmation popup for Profiles > Load Template.
+- Fixes the finish-control backdrop texture paths to use escaped WoW texture paths.
+- Moves lower Bars panels down to account for the taller finish-effects panel.
+
+v1.68.000
+- Adds Bars > Cooldown Finish Effects.
+- Adds LibSharedMedia-3.0 font discovery for Bars > Button Text Style font dropdowns.
+- Options are off by default:.
+
+v1.67.003
+- Moved the size and font controls closer to their labels.
+
+v1.67.002
+- Gave each color control its own row and aligned the font dropdowns.
+
+v1.67.001
+- Fixed overlapping color controls and aligned the font selectors.
+
+v1.67.000
+- Added label and cooldown color pickers, including optional colors for different
+  remaining times.
+
+v1.66.000
+- Added font presets for labels and numbers and made tiny-button fallback countdowns
+  follow OmniCC styling.
+
+v1.65.004
+- Added optional Escape-to-close, renamed the Import/Export tab, and aligned the text
+  style controls.
+
+v1.65.003
+- Aligned the Bars text-size controls and fixed a possible Lua error when resolving
+  the keybind font.
+
+v1.65.002
+- Moved label styling and native cooldown controls to Bars and fixed the size fields
+  and small-bar keybind defaults.
+
+v1.65.001
+- Improved the text-size and cooldown option layouts and brought the default keybind
+  label size closer to its earlier appearance.
+
+v1.65.000
+- Added label and countdown size controls, pixel-snapped text, and optional
+  OmniCC-style fallback numbers.
+
+v1.64.004
+- Fixed missing cooldown mode warnings and moved the fallback explanation into
+  tooltips.
+
+v1.64.003
+- Clarified cooldown mode warnings and explained the tiny-button fallback.
+
+v1.64.002
+- Moved native cooldown settings to General and added readable fallback numbers on
+  buttons too small for OmniCC.
+
+v1.64.001
+- Added optional OmniCC countdowns and switched off native countdowns when OmniCC
+  takes over.
+
+v1.64.000
+- Added optional native cooldown numbers and a setting to hide DrDamage text during a
+  countdown.
+
+v1.63.001
+- Renamed Compat to Integrations and moved it after Tools.
+- Adjusted the window width and Stances tab label.
+
+v1.63.000
+- Added an integration tab with DrDamage controls, ActionBarSaver import, and optional
+  KeyBindingsProfiler bindings.
+
+v1.62.000
+- Added an optional DrDamage overlay on ButtonForge spell buttons.
+
+v1.61.002
+- Moved Center imported copy help into a tooltip to fix overflow.
+
+v1.61.001
+- Shortened the Center imported copy help text to fit the Transfer panel.
+
+v1.61.000
+- Added an option to center a bar imported from a saved profile.
+
+v1.60.000
+- Added full and layout-only bar transfer modes that can include keybinds.
+
+v1.59.005
+- Added automatic profile recovery when account-wide profiles load empty and character
+  bars are still available.
+
+v1.59.004
+- Fixed a Lua error when moving the keybind scrollbar.
+
+v1.59.003
+- Moved the keybind scrollbar inside the window and synchronized dragging and wheel
+  scrolling.
+
+v1.59.002
+- Fixed clicks on the keybind window's top controls and kept the scrollbar in sync
+  with filters and the wheel.
+
+v1.59.001
+- Fixed the keybind window and its row buttons falling behind other frames.
+
+v1.59.000
+- Added a searchable ButtonForge keybind window with direct bind and clear actions.
+
+v1.58.004
+- Fixed opening the keybind dialog from Bonus Bar buttons.
+
+v1.58.003
+- Showed an explicit placeholder for spells unavailable to the current character while
+  preserving saved actions.
+
+v1.58.002
+- Rebuilt live bar frames during refresh to fix black or half-empty buttons, including
+  after login.
+
+v1.58.001
+- Added Refresh Buttons and automatically resynced stale button visuals after profile
+  and keybind changes.
+
+v1.58.000
+- Added automatic ButtonForge keybind profile switching for dual spec.
+
+v1.57.000
+- Added ButtonForge-only keybind profiles with save, load, list, delete, and clear
+  controls.
+
+v1.56.001
+- Kept the Ctrl+Shift edit permission active through the drop so locked buttons
+  receive actions reliably.
+
+v1.56.000
+- Added an option to center duplicated bars and stance groups.
+
+v1.55.000
+- Preserved an existing bar's layout when importing actions from Blizzard or
+  Bartender.
+
+v1.54.001
+- Fixed Ctrl+Shift drag edits accidentally casting spells or using items.
+
+v1.54.000
+- Added an optional Ctrl+Shift drag override for editing locked buttons outside
+  combat.
+
+v1.53.000
+- Added optional key-down casting for ButtonForge bindings.
+
+v1.52.003
+- Cropped action icons slightly to remove dark seams at small scales.
+
+v1.52.002
+- Improved keybind label legibility on small bars and refreshed labels when scaling.
+
+v1.52.001
+- Fixed the Hide empty buttons checkbox so its checked state matches the displayed
+  behavior.
+
+v1.52.000
+- Added exact bar coordinates, centering and reset buttons, and one- or ten-pixel
+  nudges.
+
+ALPHA51
+- Made the Bars tab scrollable and added presets for combat, pet, vehicle, and other
+  visibility rules.
+
+ALPHA50
+- Fixed flying mounts appearing usable in no-fly areas and refreshed mount usability
+  after zone changes.
+
+ALPHA49
+- Improved visible action-bar import for bars 2–6 and copied bindings from empty
+  source slots.
+
+ALPHA48
+- Compact blizzpanel.
+
+ALPHA47
+- Added copy-and-paste import and export strings.
+
+ALPHA46
+- Added optional keybind import for Blizzard and Bartender bars.
+
+ALPHA45
+- Fixed a Lua syntax error and improved spacing in the import controls.
+
+ALPHA44
+- Added automatic backups before risky actions, stance-group mode locks, setup and
+  keybind reports, and a Help tab.
+
+ALPHA43
+- Added a Repair tab with restore points, layout scans, and tools for broken bars and
+  stance groups.
+
+ALPHA42
+- Fixed imported spell resolution and added separate raw Blizzard and visible Blizzard
+  or Bartender import modes.
+
+ALPHA41
+- Fixed stance rebuilds leaving duplicate or incompatible pages in a group.
+
+ALPHA40
+- Defaulted stance setup to Auto, expanded class choices, and increased the selection
+  of bar presets.
+
+ALPHA39
+- Fixed new or duplicated bars showing an empty backdrop in configuration mode.
+
+ALPHA38
+- Aligned the bar and group duplication controls and gave them a shared Copy Mode
+  selector.
+
+ALPHA37
+- Moved Tools after Stance and made it scrollable.
+
+ALPHA36
+- Added a Tools tab with bar and stance-group duplication and ready-made bar layouts.
+
+ALPHA35
+- Reordered the tabs so Transfer comes before Bars and Stance.
+
+ALPHA34
+- Repaired Bonus Bar action slots and removed duplicate vehicle-exit and
+  possess-cancel buttons.
+
+ALPHA33
+- Fixes stance-page/overlay bars becoming much darker than regular bars after recent
+  layer/bonus-bar repairs.
+- Empty buttons now explicitly reset their normal texture alpha when displayed.
+- Keeps alpha32 bonus-bar repair logic and safe layer behavior.
+
+ALPHA32
+- Safe button layers.
+
+ALPHA31
+- Restored the original stable ButtonForge 0.9.4 SetOrder frame layering.
+- Fixes a regression from alpha30 where backdrop/control subframe levels could render
+  over normal and stance-page bars.
+- Normal bars and stance overlay bars should no longer get covered by the blue/green
+  backdrop sheet.
+
+ALPHA30
+- Repairs special BF bonus/vehicle bars on load/configure so slots 1-12 are always
+  bonus actions and slots 13-14 are vehicle exit / possess cancel.
+- Prevents resize/import leftovers from leaving only part of a bonus bar active.
+- Shows bonus-bar numbered placeholders at full strength while ButtonForge configure
+  mode is open, instead of fading empty real vehicle slots and making the bar look
+  corrupted.
+
+ALPHA29
+- Kept the ButtonForge toolbar and its controls above the bars.
+
+ALPHA28
+- Added toolbar buttons to open settings and delete a whole stance group.
+
+ALPHA27
+- Moved stance-group dragging to Alt-drag so ordinary dragging can position a single
+  page.
+
+ALPHA26
+- Made dragging a stance page move the entire linked group.
+
+ALPHA25
+- Fixed an initialization error when opening the Transfer tab.
+
+ALPHA24
+- Added profile-to-profile bar transfers with full and layout-only copy modes.
+
+ALPHA23
+- Fixed partially drawn edit boxes and added a focus highlight and select-on-focus.
+
+ALPHA22
+- Organized the Bars tab into sections and improved the backdrop and input alignment.
+
+ALPHA21
+- Fixed edit-box drawing and prevented settings refreshes from overwriting fields
+  while typing.
+- Limited layout values to safe ranges.
+
+ALPHA20
+- Prioritized regular bars in the picker, labeled stance pages, and kept stance pages
+  in their natural order.
+
+ALPHA19
+- Gui layerfix.
+
+ALPHA18
+- Moved the full settings UI to a movable window and added shortcuts to open it.
+
+ALPHA17
+- Expanded settings into General, Profiles, Bars, Stance, and Commands tabs.
+
+ALPHA16
+- Profileui nilfix.
+
+ALPHA15
+- Added an in-game profile manager for creating, saving, and loading layouts.
+
+ALPHA14
+- Added initial stance paging with overlay bars and commands to edit or preview each
+  page.
+
+ALPHA13
+- Added per-bar commands for macro labels, keybind labels, button spacing, and bar
+  details.
+
+ALPHA12
+- Fixed a crash when dragging bars with the alignment assistant.
+
+ALPHA11
+- Alignment.
+
+ALPHA10
+- Kept missing mounts and companions as disabled placeholders so they can reconnect
+  when available.
+
+ALPHA9
+- Fixed errors when a saved mount or companion was missing on the current character.
+
+ALPHA8
+- Cooldownfix.
+
+ALPHA7
+- Fixed slash-command registration and added /bf as a shortcut.
+
+ALPHA6
+- Switched the backport to the original WotLK code to fix freezes when dropping
+  spells.
+- Added slash commands, account-wide bar profiles, and a public API bridge.
+
+v0.9.4
+- Release details unavailable.
+

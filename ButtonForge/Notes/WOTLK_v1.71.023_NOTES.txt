@@ -1,0 +1,12 @@
+ButtonForge WotLK 3.3.5a v1.71.023
+
+Emergency rollback after v1.71.022.
+
+- Completely disables the experimental live Vehicle / Control action-bar module.
+- Removes ButtonForge_ControlBar.lua from the TOC load list.
+- Before bars are instantiated, removes ONLY saved bars explicitly marked as the experimental Vehicle / Control bar or labelled exactly "Vehicle / Control".
+- Backs removed experimental bars up to ButtonForgeSave.VehicleControlRemovedBackup.
+- Keeps the Vehicle / Possess Probe and Cockpit Preview available for read-only testing.
+- Does not modify normal bars, BonusBarA, or user action buttons.
+
+This build is meant to restore normal play safety. Vehicle replacement work should resume later as a separate read-only resource-widget phase.

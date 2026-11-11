@@ -1,0 +1,13 @@
+ButtonForge WotLK 3.3.5a v1.70.013
+
+Macro tab alignment tuning
+
+* Moved the Macro Manager input behavior Quick combo dropdown boxes up by 2 UI values.
+* Moved the Quick labels down by 1 UI value.
+* No functional behavior changes.
+
+Validation notes
+
+* Lua syntax validated on all Lua files with loadfile via texlua.
+* Zip integrity validated after packaging.
+* Not tested inside the live WotLK 3.3.5a client here.

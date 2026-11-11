@@ -1,0 +1,4 @@
+ButtonForge v1.69.019
+
+- Expanded setting descriptions and added subprofile copy modes for layouts, buttons,
+  keys, and visibility.

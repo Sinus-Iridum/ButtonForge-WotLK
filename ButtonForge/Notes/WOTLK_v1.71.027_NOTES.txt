@@ -1,0 +1,11 @@
+ButtonForge WotLK 3.3.5a v1.71.027
+
+Vehicle Resource widget full footer cleanup.
+
+Changes:
+- Full mode is slightly wider so the footer has room to breathe.
+- Removed the "No secondary resource" footer text for HP-only vehicles.
+- Full mode still hides the Resource row unless a real secondary resource exists.
+- Compact mode is left as-is from v1.71.026 because it tested cleanly.
+- Still read-only: no action buttons, no keybinds, no secure action changes, no BonusBarA changes.
+- Probe now reports build 1.71.027.

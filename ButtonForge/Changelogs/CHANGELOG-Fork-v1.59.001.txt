@@ -1,0 +1,3 @@
+ButtonForge v1.59.001
+
+- Fixed the keybind window and its row buttons falling behind other frames.

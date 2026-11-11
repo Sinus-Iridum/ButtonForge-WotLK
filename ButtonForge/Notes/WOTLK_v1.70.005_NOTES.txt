@@ -1,0 +1,15 @@
+ButtonForge WotLK 3.3.5a v1.70.005
+
+Macro Manager dialog, folder, and interaction polish
+
+- Replaced StaticPopup confirmations with a custom high-layer Macro Manager confirmation dialog so delete/import/right-click actions no longer appear behind the Macro Manager.
+- Added two-step Delete All confirmation with typed DELETE ALL in the second step.
+- Added confirmations above the Macro Manager for Blizzard, SuperDuperMacro, MacroBank, cache, and string imports.
+- Added collapsible nested folder display with parent/child paths and better selected-folder highlighting.
+- Added drag-to-folder support: drop a dragged BF macro onto a folder row to move it there.
+- Raised context menus and drag icons above the Macro Manager; BF macro drags no longer intentionally hide the cursor.
+- Reworked folder controls and Import / Export Dock spacing to reduce overlap.
+- Improved paste/edit boxes so raw macros-cache.txt and export/import text areas can receive focus more reliably.
+- Added 10 Macro Manager themes: five dark-leaning and five light-leaning, cycled from the top-right Theme button.
+
+Validation: Lua syntax checked with texlua loadfile and zip integrity tested during packaging.

@@ -1,0 +1,3 @@
+ButtonForge v1.61.002
+
+- Moved Center imported copy help into a tooltip to fix overflow.

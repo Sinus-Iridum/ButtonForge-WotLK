@@ -1,0 +1,8 @@
+ButtonForge WotLK 3.3.5a v1.70.011
+
+Macro tab alignment polish
+
+* Adjusted Macro Manager input behavior row offsets so Capture, Default, Quick labels, and quick-combo dropdowns align with the row text.
+* This is a focused visual/layout patch only.
+
+Validation: Lua syntax checked and zip integrity tested during packaging.

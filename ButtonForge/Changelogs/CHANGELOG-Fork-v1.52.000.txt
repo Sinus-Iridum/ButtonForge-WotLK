@@ -1,0 +1,4 @@
+ButtonForge v1.52.000
+
+- Added exact bar coordinates, centering and reset buttons, and one- or ten-pixel
+  nudges.

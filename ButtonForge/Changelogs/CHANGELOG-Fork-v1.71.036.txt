@@ -1,0 +1,5 @@
+ButtonForge v1.71.036
+
+- Added a diagnostic for whether a vehicle or control bar would be allowed to appear.
+- Separated the fork build number from the original add-on version in release
+  metadata.

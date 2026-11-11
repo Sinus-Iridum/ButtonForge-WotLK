@@ -1,0 +1,3 @@
+ButtonForge ALPHA39
+
+- Fixed new or duplicated bars showing an empty backdrop in configuration mode.

@@ -1,0 +1,3 @@
+ButtonForge v1.70.011
+
+- Aligned the macro input Capture, Default, and Quick controls with their labels.

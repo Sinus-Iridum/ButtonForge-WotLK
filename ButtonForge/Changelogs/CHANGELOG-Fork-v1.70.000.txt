@@ -1,0 +1,4 @@
+ButtonForge v1.70.000
+
+- Added an account-wide ButtonForge Macro Library with its own editor, search, and
+  assignment controls.

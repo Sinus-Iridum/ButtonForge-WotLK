@@ -1,0 +1,19 @@
+ButtonForge WotLK 3.3.5a v1.69.004
+
+Dual Spec polish / clarity pass
+- Renamed the main Dual Spec bar panel to Selected bar dual-spec behavior.
+- Added combined-mode wording so a bar clearly shows whether it is Fully shared, Different buttons only, Different layout only, or Different buttons + layout.
+- Expanded the selected-bar status text to show visibility mode, button mode, layout mode, stored Spec 1/Spec 2 button slots, stored Spec 1/Spec 2 layout snapshots, and last applied/captured spec data.
+
+Reports
+- Added Selected Report for the currently selected bar.
+- Expanded All Dual Spec Report so it prints bars using spec-specific visibility, buttons, or layout, not just aggregate counts.
+- Bulk tools now include Selected Report, All Dual Spec Report, Make Visibility Shared, and Setup Report.
+
+Safety confirmations
+- Reset to Shared Buttons now opens a confirmation popup before deleting the selected bar's per-spec button snapshots.
+- Reset to Shared Layout now opens a confirmation popup before deleting the selected bar's per-spec layout snapshots.
+- Make Visibility Shared has a confirmation popup and explicitly states that it only clears Hide Spec 1 / Hide Spec 2; it does not delete per-spec button/layout snapshots.
+
+Scope
+- No core swap behavior changed. This is a UI/report/safety polish build on top of v1.69.003.

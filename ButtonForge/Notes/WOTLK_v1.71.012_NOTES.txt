@@ -1,0 +1,10 @@
+ButtonForge WotLK 3.3.5a v1.71.012
+
+Dropdown menu visibility + notes cleanup
+
+- Added ButtonForge_DropDownPolish.lua, a shared UIDropDownMenu polish helper.
+- Dropdown popup lists now force TOOLTIP strata, very high frame levels, solid opaque dark backdrops, gold borders, full alpha, and readable text colors.
+- Patched profile dropdowns and macro manager menus to use the shared dropdown polish pass.
+- Keeps the v1.71.011 control-state probe nilfix and v1.71.010 control-state diagnostics.
+- Moved historical WOTLK_*_NOTES.txt files into ButtonForge/Notes/ so the addon root is not flooded by note files.
+- Removed note files from ButtonForge.toc; the TOC now loads only addon code/layout files.

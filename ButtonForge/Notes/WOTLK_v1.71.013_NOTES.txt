@@ -1,0 +1,6 @@
+ButtonForge WotLK 3.3.5a v1.71.013
+
+- Fixed the v1.71.012 dropdown regression where popup menus could turn into a blank black box.
+- Dropdown handling is now conservative: it only raises dropdown lists/backdrops/buttons above ButtonForge panels.
+- Removed aggressive repainting/recolouring of UIDropDownMenu popup contents.
+- Kept the Notes folder cleanup from v1.71.012.

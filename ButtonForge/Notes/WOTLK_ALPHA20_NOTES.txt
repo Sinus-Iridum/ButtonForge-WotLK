@@ -1,0 +1,10 @@
+ButtonForge 3.3.5a alpha20
+
+Standalone GUI Bars-tab UX fix.
+
+Changes:
+- Bars dropdown now prefers regular bars first instead of defaulting to internal stance overlay pages.
+- Stance overlay bars are clearly labeled in the Bars tab.
+- Raw visibility macro editing is disabled for stance-managed pages; use the Stance tab instead.
+- Stance page dropdown now keeps the original stance/page order instead of alphabetical order.
+- Removed a duplicate Columns label in the Bars tab.

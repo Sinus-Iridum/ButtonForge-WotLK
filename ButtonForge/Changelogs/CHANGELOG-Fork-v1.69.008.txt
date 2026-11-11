@@ -1,0 +1,3 @@
+ButtonForge v1.69.008
+
+- Refreshed button usability immediately after resource changes and spell casts.

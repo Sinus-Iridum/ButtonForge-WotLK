@@ -1,0 +1,4 @@
+ButtonForge v1.71.010
+
+- Expanded the probe to distinguish vehicles from pet control and spells such as Mind
+  Control.

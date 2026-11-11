@@ -1,0 +1,6 @@
+ButtonForge ALPHA33
+
+- Fixes stance-page/overlay bars becoming much darker than regular bars after recent
+  layer/bonus-bar repairs.
+- Empty buttons now explicitly reset their normal texture alpha when displayed.
+- Keeps alpha32 bonus-bar repair logic and safe layer behavior.

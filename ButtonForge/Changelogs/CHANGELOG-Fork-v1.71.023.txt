@@ -1,0 +1,4 @@
+ButtonForge v1.71.023
+
+- Disabled the experimental control bar and backed up its saved bar entries before
+  removing them from the active layout.

@@ -1,0 +1,3 @@
+ButtonForge v1.69.009
+
+- Enabled the minimap button by default and added configurable click actions.

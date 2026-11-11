@@ -1,0 +1,6 @@
+Alpha28 toolbar enhancements
+
+- Added a small GUI button to the ButtonForge toolbar. It opens the standalone GUI; /bufo gui still works.
+- Added a separate Destroy Stance Group toolbar button. Click it, then click any bar in a stance-page group to purge the whole linked group.
+- Normal Destroy Bar still removes only one bar.
+- Added slash aliases: /bufo -destroystancegroup <group> and /bufo -purgestancegroup <group>.

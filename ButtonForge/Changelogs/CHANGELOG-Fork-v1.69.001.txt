@@ -1,0 +1,6 @@
+ButtonForge v1.69.001
+
+- Added an explicit Source bar selector inside the KeyBindingsProfiler section.
+- Added an explicit Destination BF bar selector inside the KeyBindingsProfiler
+  section.
+- Destination BF bar is synced with the Bars tab selected bar.

@@ -1,0 +1,13 @@
+ButtonForge WotLK 3.3.5a v1.71.015
+
+Vehicle / Possess / Control bar bootstrap
+
+- Added the first real ButtonForge-side Vehicle / Possess / Control bar helper.
+- New slash command: /bufo -createcontrolbar "Vehicle / Control"
+- New slash command: /bufo -repaircontrolbars
+- New slash command: /bufo -listcontrolbars
+- The created bar uses bonusaction slots 1-12, then vehicle exit and possess cancel helper buttons.
+- The created bar uses this visibility driver: [vehicleui] show; [bonusbar:5] show; [possessbar] show; hide
+- This uses the probe-discovered WotLK behavior: vehicles, Eyes of the Beast, and Mind Control all expose usable control actions through the bonus/vehicle action layer on this client.
+- Added buttons in the full GUI General page: Create Control Bar and Repair Control Bars.
+- Kept the v1.71.014 Mind Control classification polish and v1.71.013 dropdown hotfix.

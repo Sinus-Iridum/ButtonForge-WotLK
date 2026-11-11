@@ -1,0 +1,4 @@
+ButtonForge v1.65.004
+
+- Added optional Escape-to-close, renamed the Import/Export tab, and aligned the text
+  style controls.

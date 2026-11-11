@@ -1,0 +1,12 @@
+ButtonForge 3.3.5a alpha24
+
+Adds profile-specific bar import/export.
+
+New slash commands:
+/bufo -importbarfromprofile <profile> -sourcebar <bar> [-destbar <bar>] [-mode full|template]
+/bufo -exportbartoprofile <profile> -sourcebar <bar> [-destbar <bar>] [-mode full|template]
+
+Full bar copies layout/settings and button contents.
+Template mode copies layout/settings/visibility/text/gap etc. without copying source button actions. If the destination bar already exists, template mode keeps that destination bar's current button contents where possible; if it is new, it creates an empty bar with the copied shape/settings.
+
+Standalone GUI now has a Transfer tab for importing a single bar from a saved profile into the current layout and exporting a current bar into a saved profile.

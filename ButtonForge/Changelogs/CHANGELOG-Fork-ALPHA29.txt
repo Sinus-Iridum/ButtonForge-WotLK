@@ -1,0 +1,3 @@
+ButtonForge ALPHA29
+
+- Kept the ButtonForge toolbar and its controls above the bars.

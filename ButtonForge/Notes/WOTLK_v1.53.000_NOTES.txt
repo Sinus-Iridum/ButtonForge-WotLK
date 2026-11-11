@@ -1,0 +1,8 @@
+v1.53.000 - ButtonForge-only key-down activation
+
+- Added Snowfall-style ButtonForge-only cast on key down.
+- New General tab checkbox: Cast ButtonForge keybinds on key down.
+- New slash toggle: /bufo -keydown on|off.
+- Existing and newly created ButtonForge buttons refresh their click registration outside combat.
+- Does not hijack Blizzard, Bartender, or other addon keybinds.
+- No keypress animation added.

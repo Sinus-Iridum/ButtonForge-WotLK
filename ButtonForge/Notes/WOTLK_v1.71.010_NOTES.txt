@@ -1,0 +1,9 @@
+ButtonForge WotLK 3.3.5a v1.71.010
+
+Control-state probe expansion
+
+- Expanded the read-only Vehicle / Possess Probe with a control-state classification pass that distinguishes vehicle states from pet/control-spell states more clearly.
+- Added control-spell hint detection using current player cast/channel plus unit aura name scans for common control states such as Mind Control, Eyes of the Beast, Eye of Kilrogg, The Eye of Acherus, Control Undead, and Enslave Demon.
+- Updated the Vehicle Cockpit Preview to use clearer non-vehicle wording such as Controlled unit / Control actions when the source is a pet or spell-control state instead of a true vehicle.
+- Added a control-spell hints section and ActionButton1-12 diagnostic counts to the probe summary/full report to help investigate possess-like states that do not expose a normal vehicle unit.
+- Preserved the v1.71.009 readable cockpit preview, the v1.71.008 stale post-vehicle cleanup, the v1.71.007 exit-value handling, and the v1.71.006 display-only/non-invasive design.

@@ -1,0 +1,6 @@
+v1.52.001: Empty button checkbox behavior fix
+
+- Renamed the Bars tab checkbox from "Empty buttons" to "Hide empty buttons".
+- Corrected the checkbox logic so checked = hide empty buttons, unchecked = show empty buttons.
+- The slash command semantics remain unchanged: /bufo -bar <bar> -emptybuttons on shows empty buttons, off hides them.
+- Updated TOC metadata for fork/original author/version reference.

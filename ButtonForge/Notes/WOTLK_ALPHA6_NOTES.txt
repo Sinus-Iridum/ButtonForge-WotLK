@@ -1,0 +1,25 @@
+ButtonForge 3.3.5a alpha6 stable-base build
+
+This package is intentionally based on the original WotLK ButtonForge 0.9.4 code, not the Retail 1.3.4.6 code.
+The modern/Retail branch was causing client hard-freezes when spells were dropped on bars, so that path has been abandoned.
+
+Added on top of 0.9.4:
+- /buttonforge and /bufo slash command aliases
+- basic bar commands: list/create/destroy/rows/cols/scale/coords/rename/tooltips/lockbuttons/emptybuttons/visibility macro/alpha
+- account-wide profile save/load/list/delete
+- ButtonForge_API1.lua public API bridge
+- automatic ignore/backup of newer Retail/1.x saved variables to avoid downgrade crashes
+
+Not added yet:
+- modern spell flyouts
+- Retail mount collection behavior
+- battle pets
+- Masque/ButtonFacade integration changes
+- macro text / keybind text per-bar toggles from the modern branch
+
+Recommended test:
+1. Delete or rename WTF/Account/<account>/SavedVariables/ButtonForge.lua and .bak if you were testing alpha1-alpha5.
+2. Install this folder as Interface/AddOns/ButtonForge.
+3. Enable only ButtonForge for the first test.
+4. Create a bar with the GUI or /bufo -createbar Test -rows 1 -cols 4.
+5. Drag a normal class spell onto a button.

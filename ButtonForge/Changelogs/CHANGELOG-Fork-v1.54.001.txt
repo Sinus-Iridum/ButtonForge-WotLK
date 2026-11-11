@@ -1,0 +1,3 @@
+ButtonForge v1.54.001
+
+- Fixed Ctrl+Shift drag edits accidentally casting spells or using items.

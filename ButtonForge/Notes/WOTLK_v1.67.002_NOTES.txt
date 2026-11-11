@@ -1,0 +1,6 @@
+v1.67.002 - Bars text color layout polish
+
+- Reworked Bars > Button Text Colors into one color row per line.
+- Increased the color panel height and pushed lower Bars panels down to prevent crowding.
+- Adjusted Text font and Number font dropdown/label alignment in Bars > Button Text Style.
+- No text color, cooldown, DrDamage, OmniCC, or bar behavior changes.

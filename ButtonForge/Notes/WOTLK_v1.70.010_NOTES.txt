@@ -1,0 +1,12 @@
+ButtonForge WotLK 3.3.5a v1.70.010
+
+Macro Manager input and minimap combo polish
+
+* Fixed Macro Manager Undo/Redo buttons inside the standalone Macro Manager calling obsolete helper names.
+* Renamed Undo Import buttons to Undo Change where relevant and expanded Undo/Redo tooltips to list supported actions.
+* Current Macro Manager input combo labels/dropdowns refresh after Capture, Default, and Quick dropdown changes.
+* Reflowed Macro Manager input behavior rows so Capture/Default buttons align with their text rows.
+* Minimap button Drag combo and Click combo dropdowns now expose the full modifier/mouse matrix, matching Macro Manager quick combo dropdowns.
+* Reverted the Macro Manager theme dropdown headers to the previous fixed title style: Dark themes / Light themes.
+
+Validation: Lua syntax checked on all Lua files and zip integrity tested during packaging.

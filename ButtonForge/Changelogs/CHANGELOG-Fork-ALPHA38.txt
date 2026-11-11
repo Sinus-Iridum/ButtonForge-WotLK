@@ -1,0 +1,4 @@
+ButtonForge ALPHA38
+
+- Aligned the bar and group duplication controls and gave them a shared Copy Mode
+  selector.

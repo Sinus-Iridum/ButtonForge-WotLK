@@ -1,0 +1,4 @@
+ButtonForge v1.69.011
+
+- Fixed minimap icon alignment, overlapping action buttons, and menu layering.
+- Added help for capturing drag and click combinations.

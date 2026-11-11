@@ -1,0 +1,5 @@
+ButtonForge v1.74.002
+
+- Added drag reordering for system buttons, restored original Micro Menu tooltips, and
+  reduced redundant pet visual updates.
+- Added a separate ButtonForge Vehicle Passengers display.

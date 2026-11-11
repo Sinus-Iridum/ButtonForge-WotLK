@@ -1,0 +1,3 @@
+ButtonForge v1.71.031
+
+- Fixed startup and profile crashes caused by incomplete saved bar data.

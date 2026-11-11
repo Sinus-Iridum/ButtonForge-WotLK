@@ -1,0 +1,42 @@
+ButtonForge 1.72.002 (Original 0.9.4) - 2 November 2026
+WotLK 3.3.5a / Interface 30300
+
+Macro assignments
+- Preserve BF Macro Library identity/body/icon during per-spec button capture and apply.
+- Preserve BF macros in buttons-only subprofile copies; clear obsolete destination macro fields.
+- Keep live buttons, saved profiles and per-spec snapshots consistent after macro renaming.
+- Refresh assigned executable macro text after library undo/redo; retain deleted-entry fallbacks.
+- Defer protected macro-button refreshes until combat ends.
+- Correct character-specific Blizzard macro listing and bulk-import slot offsets.
+
+Pet assignment and refresh
+- Preserve the pet spellbook when moving or swapping spell buttons.
+- Resolve spell links using their spellbook and tolerate unavailable links; reject invalid drops without clearing the destination.
+- Accept learned pet-ability slot drops when they resolve to a real pet-book spell.
+- Native pet command tokens such as Attack and Follow remain outside this spell conversion.
+- Refresh the core pet spell cache after player pet changes, pet-bar updates and spell changes, coalescing event bursts.
+- Use the pet book for direct pet-spell icons, cooldowns and tooltips. Preserve unavailable abilities and reconnect their visuals when they return.
+
+Geometry and widget performance
+- Apply each bar's ButtonGap consistently during button placement, row/column resizing, scale dragging and control/tile sizing.
+- Make the locked resource widget mouse-transparent; unlocking restores dragging.
+- Filter irrelevant unit events, batch relevant events, slow inactive fallback polling from 0.25 to 2 seconds, and cache unchanged layout/appearance.
+- Preserve active display updates and preview/full/compact resource behavior.
+
+Imports and API
+- Decode macro and configuration export strings as bounded literal data, without evaluating Lua.
+- Preserve existing exported strings, quoted/escaped text, numeric keys and nested tables.
+- Bound decoded size (8 MiB), nesting (64 levels) and value count (200,000); reject invalid basic package structures.
+- Keep nil and false callback contexts correctly associated with their callbacks.
+
+Validation
+- 133 existing Lua 5.1 model checks plus 53 focused checks pass (186 total).
+- All 36 Lua files compile; package/XML/include/image checks pass.
+- These are isolated model/static checks. Actual WoW input, combat, pet cursor data and timing still need user validation.
+- No SavedVariables or KPack/SnowfallKeyPress files are written by installation.
+
+Load and test
+- This build adds a Lua module to the add-on load list. Close WoW completely and relaunch for the first load.
+- Help should show ButtonForge 1.72.002 (0.9.4).
+- Test SideA and normal/Bonus shared keys; profile/spec copies with a disposable BF macro; rename/edit/undo execution; pet-book Bite dragging and a pet change; custom-gap resize; locked-widget click-through; export/preview round trips.
+- The expanded Pet Bar, Stance Bar, Micro Menu and general missing-action tooltip work remain separate roadmap features.

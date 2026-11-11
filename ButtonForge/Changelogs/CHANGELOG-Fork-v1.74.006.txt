@@ -1,0 +1,4 @@
+ButtonForge v1.74.006
+
+- Added the full release history and the missing per-version changelogs.
+- Updated the release version and maintainer links.

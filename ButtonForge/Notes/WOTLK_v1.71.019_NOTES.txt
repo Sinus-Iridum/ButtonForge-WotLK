@@ -1,0 +1,10 @@
+ButtonForge WotLK 3.3.5a v1.71.019
+
+Vehicle / Control visibility guard
+
+- Fixed the Vehicle / Control bar staying visible outside vehicles/control states.
+- The secure visibility driver no longer uses bare [bonusbar:5] show, because the live test showed that can keep the bar visible outside real control states on this setup.
+- New driver: [vehicleui] show; [possessbar] show; [pet,bonusbar:5] show; hide
+- Runtime active check now also refuses to treat GetBonusBarOffset()==5 as enough by itself. It requires vehicle/possess APIs, a known control cast/channel, or pet fallback plus bonusbar:5.
+- Kept the v1.71.018 crash hotfix; no SetNormalTexture(nil) behavior restored.
+- After installing, run /bufo -repaircontrolbars once outside combat to update existing Vehicle / Control bars.

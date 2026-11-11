@@ -1,0 +1,9 @@
+ButtonForge WotLK 3.3.5a v1.69.015
+
+Scope Map layer fix
+
+- Fixed the Option Scope Map navigator opening behind the main ButtonForge GUI.
+- Re-parented the Scope Map navigator to UIParent instead of the main GUI frame.
+- Raised the Scope Map navigator to TOOLTIP strata with a high frame level.
+- Added top-level/raise guards when the navigator opens and when it is clicked.
+- Kept the v1.69.014 option scope tooltip tag feature unchanged.

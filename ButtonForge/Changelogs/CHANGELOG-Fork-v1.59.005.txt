@@ -1,0 +1,4 @@
+ButtonForge v1.59.005
+
+- Added automatic profile recovery when account-wide profiles load empty and character
+  bars are still available.

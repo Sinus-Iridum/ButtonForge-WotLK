@@ -1,0 +1,5 @@
+ButtonForge v1.71.005
+
+- Opened the lighter vehicle summary by default and throttled live updates to reduce
+  frame-rate spikes.
+- Added the build version to the settings title.

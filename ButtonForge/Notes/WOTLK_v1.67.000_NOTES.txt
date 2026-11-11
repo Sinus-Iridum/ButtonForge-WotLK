@@ -1,0 +1,8 @@
+v1.67.000 - Button text color controls
+
+- Adds Bars > Button Text Colors.
+- Adds color pickers for keybind text, count/stack text, macro name text, and cooldown number text.
+- Adds optional cooldown range colors: Soon, Under 1 min, Minutes, Hours, and Days.
+- Range colors affect ButtonForge native cooldown numbers and ButtonForge tiny-button fallback text only.
+- DrDamage text and normal OmniCC text remain owned by their own addons.
+- No external addon files modified.

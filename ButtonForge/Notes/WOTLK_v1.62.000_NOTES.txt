@@ -1,0 +1,9 @@
+v1.62.000 - DrDamage compatibility bridge
+
+- Adds optional ButtonForge -> DrDamage compatibility.
+- ButtonForge passes visible BF spell buttons to DrDamage so DrDamage can draw its usual action-bar text on them.
+- General tab checkbox: Show DrDamage text on ButtonForge spell buttons.
+- Slash command: /bufo -drdamage on|off
+- DrDamage remains the calculator/overlay owner; ButtonForge does not copy DrDamage math.
+- Non-spell BF buttons and missing/unresolved spells hide stale DrDamage text.
+- No bar layout, profile, keybind, stance, transfer, or secure action behavior changed.

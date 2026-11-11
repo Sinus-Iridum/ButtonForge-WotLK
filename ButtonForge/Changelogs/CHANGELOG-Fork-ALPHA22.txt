@@ -1,0 +1,3 @@
+ButtonForge ALPHA22
+
+- Organized the Bars tab into sections and improved the backdrop and input alignment.

@@ -1,0 +1,5 @@
+ButtonForge ALPHA6
+
+- Switched the backport to the original WotLK code to fix freezes when dropping
+  spells.
+- Added slash commands, account-wide bar profiles, and a public API bridge.

@@ -1,0 +1,17 @@
+ButtonForge WotLK 3.3.5a v1.70.000
+
+ButtonForge Macro Library
+
+* Added a global ButtonForge-owned macro library stored in ButtonForgeGlobalSettings.
+* Added a dedicated Macros tab to create, edit, duplicate, rename, delete, search, and assign BF macros.
+* BF macros are not Blizzard /macro slots and do not consume global or character macro slots.
+* Initial safety limits: macro names up to 64 characters, bodies up to 1024 characters, soft warning after 500 entries.
+* Added import from selected Blizzard macro and import all Blizzard macros.
+* Added BF macro export/import strings for selected macro or all BF macros.
+* Added secure ButtonForge button support for BF macros using macrotext attributes.
+* Macro editing and assignment are blocked during combat for safety.
+* SuperDuperMacro and MacroBank import/export are not included yet; their addon/SavedVariables files are needed for a reliable later adapter.
+
+Roadmap
+
+* Custom main GUI tab ordering is planned for a later version.

@@ -1,0 +1,4 @@
+ButtonForge ALPHA40
+
+- Defaulted stance setup to Auto, expanded class choices, and increased the selection
+  of bar presets.

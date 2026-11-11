@@ -1,0 +1,3 @@
+ButtonForge v1.56.000
+
+- Added an option to center duplicated bars and stance groups.

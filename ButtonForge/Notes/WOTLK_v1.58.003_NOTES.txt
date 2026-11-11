@@ -1,0 +1,5 @@
+v1.58.003 - missing saved spell visual fix
+
+- Saved spells from another class/profile now display as a clear missing-action question mark instead of black/half-empty stale-looking buttons.
+- Fixes profiles where a bar contains unavailable spells, such as a Druid profile inheriting Mage spell buttons on TopB.
+- Does not clear or delete saved button data. It only fixes the live display state.

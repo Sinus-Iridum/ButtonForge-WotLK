@@ -1,0 +1,7 @@
+v1.58.002 - hard live frame rebuild for stale black/half-empty button visuals
+
+- Refresh Buttons now rebuilds the live ButtonForge bar/button frames from the current saved bars, matching the same mechanism that made a manual profile reload fix the visual glitch.
+- The lighter texture/keybind refresh still runs afterward on the rebuilt frames.
+- Added /bufo -rebuildframes as an alias for the emergency refresh.
+- Auto-schedules the hard refresh after ButtonForge initialisation/login.
+- No saved bar data, profile data, keybind profile data, stance logic, or secure action contents are intentionally changed.

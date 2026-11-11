@@ -1,0 +1,4 @@
+ButtonForge ALPHA13
+
+- Added per-bar commands for macro labels, keybind labels, button spacing, and bar
+  details.

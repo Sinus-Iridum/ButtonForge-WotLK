@@ -1,0 +1,8 @@
+ButtonForge WotLK 3.3.5a v1.69.011
+
+Minimap polish fix
+- Added detailed hover tooltips to Capture Drag and Capture Combo explaining that the click on the capture button is the combo being captured.
+- Re-aligned the minimap icon to the standard MiniMap-TrackingBorder hole instead of centering it incorrectly.
+- Moved Add / Update and Remove apart so they no longer overlap.
+- Raised dropdown menu strata/frame level so open dropdown lists should appear above the ButtonForge GUI instead of behind panels.
+- Preserves previous v1.69.007/v1.69.008/v1.69.009/v1.69.010 changes.

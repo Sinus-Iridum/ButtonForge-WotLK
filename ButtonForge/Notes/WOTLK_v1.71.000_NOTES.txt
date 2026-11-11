@@ -1,0 +1,14 @@
+ButtonForge WotLK 3.3.5a v1.71.000
+
+Vehicle / Possess Probe - Phase 1
+
+* Added a safe probe-only Vehicle / Possess diagnostic window.
+* Added a General tab Vehicle Probe button.
+* Added slash access with /bf vehicleprobe, /bf -vehicleprobe, /bf vp, and report-copy variants.
+* Added minimap action support for Open Vehicle Probe.
+* The probe reads live vehicle/possess/bonus-bar state without hiding, moving, or replacing Blizzard vehicle art.
+* The report includes state checks, player/vehicle/pet HP and power, runtime Blizzard frame detection, visible FontString text, visible StatusBar values, and current action/bonus/possess button data.
+* Added Copy Report behavior: the probe report is selected in a scrollable edit box so it can be copied with CTRL+C.
+* Added optional out-of-combat Highlight Frames helper for detected visible vehicle/possess UI frames.
+
+This build is intentionally probe-only. It is meant to gather real Warmane/WotLK client data before building the future Vehicle / Possess Cockpit UI.

@@ -1,0 +1,10 @@
+v1.66.000 - Font presets and OmniCC-style fallback polish
+
+- Adds Bars > Button Text Style font preset dropdowns:
+  - Text font: Legacy adaptive, Blizzard default, Arial Narrow, Friz Quadrata, Morpheus, Skurri
+  - Number font: Default numbers, Blizzard default, Arial Narrow, Friz Quadrata, Morpheus, Skurri
+- Legacy adaptive remains the default and preserves the old small-bar keybind behavior.
+- Improves OmniCC-like style for BF tiny-button fallback:
+  - If OmniCC is loaded, BF follows OmniCC font, color, scale, and time-format settings.
+  - If OmniCC is not loaded, BF uses OmniCC 3.0.4 default styling.
+- Normal OmniCC timers and DrDamage text remain owned by their own addons.

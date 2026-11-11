@@ -1,0 +1,5 @@
+v1.67.003 - Button Text Style alignment polish
+
+- Bars > Button Text Style: shifted the size controls left so - / value / + sit closer to their labels.
+- Bars > Button Text Style: moved Text font and Number font dropdown rows left, especially the Number font dropdown.
+- No behavior changes.

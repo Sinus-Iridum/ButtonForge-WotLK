@@ -1,0 +1,4 @@
+ButtonForge v1.73.000
+
+- Added Blizzard frame visibility controls, configurable stance and Micro Menu
+  layouts, and movable XP and reputation bars.

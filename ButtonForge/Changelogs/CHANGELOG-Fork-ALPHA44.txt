@@ -1,0 +1,4 @@
+ButtonForge ALPHA44
+
+- Added automatic backups before risky actions, stance-group mode locks, setup and
+  keybind reports, and a Help tab.

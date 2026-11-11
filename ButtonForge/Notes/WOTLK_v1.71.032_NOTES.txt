@@ -1,0 +1,18 @@
+ButtonForge WotLK 3.3.5a v1.71.032
+
+Vehicle Resource Widget pet/control resource layout polish.
+
+Changes:
+- Full widget mode now aligns HP and secondary power rows with a shared label column and bar start position.
+- Full widget mode hides the awkward source=pet fallback text from the main state line.
+- Footer text is shorter: vehicle states show Exit/Offset; control states show State/Hint only.
+- Compact mode now has a two-resource layout for pet/control states with meaningful Focus/Mana/Energy/Rage.
+- Simple HP-only vehicles keep the clean one-bar compact layout.
+- Built on v1.71.031, keeping the saved-data guard hotfix intact.
+
+Safety unchanged:
+- No action buttons.
+- No keybind changes.
+- No BonusBarA changes.
+- No secure action changes.
+- No Blizzard/Bartender vehicle UI hiding.

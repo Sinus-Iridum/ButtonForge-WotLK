@@ -1,0 +1,3 @@
+ButtonForge v1.70.012
+
+- Adjusted the macro input buttons and Quick dropdowns to line up more cleanly.

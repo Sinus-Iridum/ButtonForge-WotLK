@@ -1,0 +1,17 @@
+ButtonForge WotLK 3.3.5a v1.70.001
+
+Macro Library polish
+
+* Added folder support for the global ButtonForge Macro Library.
+* Added folder create, rename, delete, and per-macro folder assignment.
+* Added a visual macro icon picker; icon path remains as an advanced fallback.
+* Added draggable BF macro icon support so selected BF macros can be dragged onto ButtonForge buttons.
+* Kept manual bar/button assignment as a fallback, but the main workflow is now drag the macro icon.
+* Added best-effort import from loaded SuperDuperMacro saved variables.
+* Added best-effort import from loaded MacroBank saved variables.
+* External addon code was inspected only for data formats; no SuperDuperMacro or MacroBank code was copied.
+
+Roadmap
+
+* Custom main tab order remains planned for a later build.
+* More polished standalone macro manager window and deeper external-addon adapters can be expanded after in-game testing.

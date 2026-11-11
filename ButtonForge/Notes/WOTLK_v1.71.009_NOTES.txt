@@ -1,0 +1,12 @@
+ButtonForge WotLK 3.3.5a v1.71.009
+
+Vehicle Cockpit readability polish
+
+- Expanded the display-only Vehicle Cockpit Preview panel so its text is less cramped.
+- Replaced technical action-source dump wording in the cockpit with short readable lines such as Vehicle abilities, Bonus source, and Possess.
+- Kept detailed slots / visible-ish / action-slots / real-ish diagnostics in the full Vehicle / Possess Probe report.
+- Shortened inactive-world cockpit status to a clear “No vehicle/control state detected.” message.
+- Clarified the cockpit as a read-only preview and pointed detailed debugging to Open Probe / Copy Full.
+- Preserved v1.71.008 stale vehicle-frame cleanup, v1.71.007 exit display fix, and HP percent rounding behavior.
+
+Live WotLK testing is still required.

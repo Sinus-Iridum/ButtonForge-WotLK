@@ -1,0 +1,50 @@
+ButtonForge 1.73.000 (Original 0.9.4) - 5 November 2026
+WotLK 3.3.5a / Interface 30300
+
+Blizzard Frames tab
+- New tab immediately before Bars. Navigation uses two rows, retaining the 990-pixel window width and the previous content viewport height.
+- Independent visibility switches for main actions, stance/bonus actions, all four extra action bars, artwork, pet/stance bars, Micro Menu, bag buttons/keyring, XP/max-level decoration and reputation.
+- Hide default action bars preset and Restore default visibility. Native vehicle buttons and possess/leave controls remain available; bonus offset 5 is preserved by a secure parent visibility driver.
+- Preserve native event registrations, handlers, anchors, data and key assignments. Restore BF-owned parents/alpha when disabled. Avoid stealing frames from external owners.
+- Make the empty main-bar container mouse-transparent while main actions are hidden, retaining interaction with remaining child controls.
+
+BF Stance Bar
+- Native stance/form buttons using Blizzard's secure ShapeshiftButtonTemplate and hardware-click handler.
+- Current stance, usability, cooldowns, tooltips and optional native stance key labels. Existing game stance bindings and BF stance pages remain independent and unchanged.
+- Rows, spacing, scale, opacity, center-relative X/Y and an unlocked draggable outline. No forms means no action buttons; the configuration outline remains available when unlocked.
+- Forms update on native events; protected layout changes wait until combat ends. Hide the BF stance strip securely during vehicle/bonus-offset-5 control.
+
+BF Micro Menu
+- Move the existing native menu buttons into a BF layout. Preserve character/spellbook/talents/achievements/quests/social/PvP/dungeon/menu/help actions, tooltips, pressed states and level gating.
+- Rows, spacing, scale, opacity, numeric position and a draggable outline. Disabling returns native parents, scale and anchors while respecting newer external ownership.
+- Retain native vehicle handling during combat; BF reclaims its configured layout after combat. This deliberate native handoff is not a combat reparent attempt.
+
+Movable native XP and reputation bars
+- Independent enable, lock, scale, opacity and numeric/drag positioning for Blizzard's existing bars. Native widths/artwork/data/text/tooltips remain in use.
+- Move the rested-XP tick with the XP display. Preserve max-level/disabled-XP hiding and watched-faction availability and updates.
+- Reapply the BF reputation anchor after native reputation layout updates, including safe updates in combat. These containers have no secure action buttons.
+
+Scope and compatibility
+- All features are opt-in. Account-wide settings are stored in ButtonForgeGlobalSettings.BlizzardFrames, separate from ordinary bar profiles/subprofiles.
+- No Bartender dependency. If Bartender owns a selected module, turn off that matching module and reload before BF takes over. No automatic disabling or edits to Bartender/KPack/SFKP.
+- Combat configuration changes wait until combat ends. Independent unprotected mover outlines cancel safely if combat begins mid-drag.
+- All 1.72.004 pet-action changes and earlier fixes remain included. A dedicated expanded Pet Bar/autocast interface and missing-action tooltip work remain planned.
+
+Validation and loading
+- 283 Lua 5.1 checks pass: 239 retained and 44 native-frame/system-bar/UI cases.
+- Native template clicks, menu state and XP/reputation update functions are exercised from the public 3.3.5 FrameXML reference, with isolated C/API leaves and protected-write checks.
+- All 39 Lua files compile independently; XML/include/TOC paths and 60 TGA streams pass. Runtime package contains 264 files.
+- Built-in standalone luac syntax check is skipped when unavailable; independent Lua 5.1 compilation supplies syntax coverage.
+- GUI creation coordinates were rendered and inspected. This is not an actual game screenshot or in-game input/taint validation.
+- Restart WoW once for this release, which adds three TOC-listed Lua modules. Help should show ButtonForge 1.73.000 (0.9.4).
+
+In-game checks
+1. Open /bfgui > Blizzard Frames. Verify the tab appears before Bars and old Stance pages are labeled Stance Pages.
+2. Without Bartender, hide/show the main and four extra action bars; check bags, menu, XP/rep, pet controls and vehicle exit remain independent. Try Restore default visibility.
+3. Enable Stance Bar, unlock/move/lock it and change rows/spacing/scale. Click a stance/presence/form and use its existing game keybind; check highlight, tooltip and cooldown.
+4. Enable Micro Menu and open several native panels. Confirm level-gated buttons and press states. Disable/re-enable to check restoration.
+5. Enable XP/reputation movers. Unlock/move/lock and adjust scale; gain XP/rested XP or reputation, change watched faction, test max level/disabled XP, and verify position after reload.
+6. Enter combat with a mover unlocked or dragging; outlines disappear and pending settings apply after combat. Test a vehicle/possess transition and menu layout return.
+7. Check SideA, normal/Bonus shared keys, profiles/specs, native pet command/ability dragging, and ordinary swaps.
+
+Installation/development tools never write WTF SavedVariables. WoW saves the settings you choose normally.

@@ -1,0 +1,4 @@
+ButtonForge v1.64.004
+
+- Fixed missing cooldown mode warnings and moved the fallback explanation into
+  tooltips.

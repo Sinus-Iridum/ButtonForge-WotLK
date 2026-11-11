@@ -1,0 +1,4 @@
+ButtonForge ALPHA27
+
+- Moved stance-group dragging to Alt-drag so ordinary dragging can position a single
+  page.

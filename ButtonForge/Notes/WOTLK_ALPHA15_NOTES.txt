@@ -1,0 +1,16 @@
+ButtonForge WotLK 3.3.5a alpha15
+
+Added a native WotLK Interface Options profile manager to the existing Button Forge options page.
+
+Features:
+- Selected profile dropdown.
+- Create profile from current layout.
+- Save current layout into selected profile.
+- Load selected profile.
+- Rename selected profile.
+- Delete selected profile.
+- Copy/duplicate an existing profile into a new profile.
+- Shows last loaded/saved profile for the current character.
+- Uses the existing safe profile functions from the WotLK backport; loading still refuses combat.
+
+Profiles include ButtonForge bars/buttons plus newer backport fields like gap, macro/keybind text settings, and alpha14 stance-page overlay bars.

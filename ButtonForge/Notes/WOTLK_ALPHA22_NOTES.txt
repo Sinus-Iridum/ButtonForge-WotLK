@@ -1,0 +1,1 @@
+Alpha22: standalone GUI visual polish. Bars tab now uses boxed sections for Selected Bar, Layout, Options, and Visibility; main GUI backdrop is darker and less goofy; edit boxes are softer and better aligned.

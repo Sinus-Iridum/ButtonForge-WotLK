@@ -1,0 +1,4 @@
+ButtonForge v1.69.006
+
+- Removed duplicate dual-spec controls from Tools and added a shortcut to the
+  dedicated tab.

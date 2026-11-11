@@ -1,0 +1,11 @@
+v1.60.000 - transfer copy modes with keybinds
+
+- Transfer tab copy mode dropdown now includes:
+  - Full bar
+  - Full bar + keybinds
+  - Template only
+  - Template only + keybinds
+- + keybinds modes copy the source bar's key layout by slot.
+- Template only + keybinds copies layout/settings and source keybinds while keeping destination button actions.
+- Slash import/export supports modes such as fullkeybinds and templatekeybinds, or -keybinds on.
+- No stance, profile-load, action-button, or secure-click behavior changed.

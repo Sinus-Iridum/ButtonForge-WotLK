@@ -1,0 +1,30 @@
+ButtonForge WotLK 3.3.5a v1.71.034
+
+Vehicle Resource Widget scale/opacity/position polish.
+
+Changes:
+- Added widget scale controls in the General tab: smaller, 100%, bigger.
+- Added slash controls: /bufo -vehiclewidget smaller, bigger, resetscale, scale <n>.
+- Added background opacity control: Low / Normal / High, also available with /bufo -vehiclewidget opacity low|normal|high.
+- Added footer visibility toggle for full mode: /bufo -vehiclewidget footer on|off|toggle.
+- Reset Position now only resets position; Reset Scale handles scale.
+- Lock state now also dims the widget border as a visual clue.
+- Status output and General tab status line now include scale, opacity, and footer state.
+
+Safety:
+- Still read-only.
+- No action buttons.
+- No keybind changes.
+- No BonusBarA changes.
+- No secure action changes.
+- No Blizzard/Bartender vehicle UI hiding.
+
+Test:
+1. /reload.
+2. Open ButtonForge > General > Vehicle Resource Widget.
+3. Show preview, try smaller/100%/bigger.
+4. Try Opacity until it cycles Normal/High/Low.
+5. Toggle Footer in full mode.
+6. Lock/unlock and check the border changes.
+7. Enter a Strand vehicle and confirm HP still appears.
+8. Try Eyes of the Beast and confirm HP + Focus still align.

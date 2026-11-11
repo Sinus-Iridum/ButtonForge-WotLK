@@ -1,0 +1,6 @@
+v1.59.001 - dynamic keybind GUI click/layer fix
+
+- Raises the standalone ButtonForge Keybinds window above the main BF GUI.
+- Puts keybind rows and Bind/Clear buttons above the faux-scroll hit area so clicks are not swallowed.
+- Lightens the window backdrop to make the editor easier to read.
+- No keybind data, profile, bar, stance, import/export, or secure action behavior changed.

@@ -1,0 +1,3 @@
+ButtonForge v1.61.000
+
+- Added an option to center a bar imported from a saved profile.

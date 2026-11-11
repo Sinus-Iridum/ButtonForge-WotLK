@@ -1,0 +1,6 @@
+ButtonForge WotLK alpha27
+
+- Changed stance-page group dragging to use Alt-drag.
+- Normal dragging of a stance-managed page now moves only that page, allowing manual unlink/offset edits.
+- Hold Alt when starting a drag on any page in a stance group to move the whole group together.
+- Checked existing modifier usage: Shift is already used by the alignment-assistant drag path; Ctrl was left unused; Alt was free for group drag.

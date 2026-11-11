@@ -1,0 +1,5 @@
+ButtonForge ALPHA21
+
+- Fixed edit-box drawing and prevented settings refreshes from overwriting fields
+  while typing.
+- Limited layout values to safe ranges.

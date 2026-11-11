@@ -1,0 +1,62 @@
+## X-GitHub-Repository: https://github.com/Sinus-Iridum/ButtonForge-WotLK
+## X-GitHub: https://github.com/Sinus-Iridum
+## Interface: 30300
+## Title: Button Forge
+## Notes: Add as many or few extra Action Bars and Buttons to your user interface to complement the standard (or other) Action Bars
+## Version: 0.9.4
+## X-Fork-Version: 1.74.006
+## X-ButtonForgeBuild: WotLK 3.3.5a v1.74.006
+## Author: Massiner of Nathrezim
+## X-Original-Author: Massiner of Nathrezim
+## X-Original-Version: 0.9.4
+## X-Original-Interface: 30300
+## X-Fork-Author: Sinus_Iridum
+## X-Maintainer: Sinus_Iridum
+## SavedVariables: ButtonForgeGlobalProfiles, ButtonForgeGlobalSettings, ButtonForgeDowngradeBackup
+## SavedVariablesPerCharacter: ButtonForgeSave, BFSave
+Declares.lua
+Const.lua
+Locale-enUS.lua
+EventManager.lua
+UILibLayers.xml
+UILibConfigPage.xml
+UILibClickMask.lua
+UILibDragIcon.lua
+UILibCreateButton.lua
+UILibInputBox.lua
+UILibLines.lua
+Util.lua
+UILibToolbar.xml
+KeyBinder.xml
+Button.lua
+Bar.lua
+CustomAction.lua
+ButtonForge_DataParser.lua
+ButtonForge_UserFunctions.lua
+ButtonForge_MacroLibrary.lua
+ButtonForge_TextStyle.lua
+ButtonForge_DrDamage.lua
+ButtonForge_CooldownText.lua
+ButtonForge_DropDownPolish.lua
+ButtonForge_BlizzardFrames.lua
+ButtonForge_SystemBars.lua
+ButtonForge_SystemTemplates.xml
+ButtonForge_SystemOrder.lua
+ButtonForge_OwnSystemButtons.lua
+ButtonForge_PetBar.lua
+ButtonForge_DefaultBars.lua
+ButtonForge_VehicleSeats.lua
+ButtonForge_BlizzardFramesUI.lua
+ButtonForge_ProfileUI.lua
+ButtonForge_MacroManager.lua
+ButtonForge_VehicleProbe.lua
+ButtonForge_VehicleResourceWidget.lua
+ButtonForge_KeybindPriorityAudit.lua
+ButtonForge_VehicleGate.lua
+ButtonForge_Minimap.lua
+ButtonForge_Titan.lua
+ButtonForge_API1.lua
+ButtonForge_Slash.lua
+bindings.lua
+ButtonForge_Stability.lua
+

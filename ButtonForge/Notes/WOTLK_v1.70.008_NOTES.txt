@@ -1,0 +1,23 @@
+ButtonForge WotLK 3.3.5a v1.70.008
+
+Macro Manager input behavior and layout polish
+
+* Rebuilt the Macros tab Macro Manager input behavior panel from dropdowns to capture-style controls.
+* Capture buttons now record the exact mouse/modifier combo clicked, matching the minimap capture workflow.
+* Added Reset All Input Defaults for Macro Manager input behavior.
+* Added two global/account-wide delete confirmation toggles, enabled by default:
+  * Confirm before deleting macros
+  * Confirm before deleting folders
+* Macro Manager macro deletion and folder deletion now respect those confirmation toggles.
+* Fixed the Theme dropdown separator to use plain text so it does not render as question marks.
+* Theme dropdown keeps dark themes first, then a Light themes separator, then light themes.
+* Reflowed the folder panel controls lower and increased visible folder rows from 8 to 9.
+* Moved the configurable-clicks hint into the Macro panel header area.
+* Added a Delete button directly inside the Macro list panel for deleting the selected macro.
+* Kept the existing Workbench Delete button as a second macro-delete entry point.
+
+Validation notes
+
+* Lua syntax validation was run on all addon Lua files.
+* Zip integrity was tested after packaging.
+* Not tested inside the live WotLK 3.3.5a client here.

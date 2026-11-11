@@ -1,0 +1,4 @@
+ButtonForge v1.70.001
+
+- Added macro folders, a visual icon picker, and drag-to-assign for ButtonForge
+  macros.

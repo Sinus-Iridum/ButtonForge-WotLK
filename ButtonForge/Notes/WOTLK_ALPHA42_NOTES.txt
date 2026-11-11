@@ -1,0 +1,11 @@
+Alpha42 - smarter action bar import
+
+- Based on alpha41 stable branch.
+- Fixed Import Action Bar spell conversion for WotLK: spell actions are resolved as spellbook index + book type first, then spell ID fallback.
+- Added Raw Blizzard slots vs Visible Bartender/Blizzard import source mode.
+- Visible mode best-effort reads the currently displayed secure action button action slot from Bartender4/Blizzard frames.
+- Updated Tools tab import section and command examples.
+
+Examples:
+/bufo -importactionbar 1 -destbar Raw1 -source raw
+/bufo -importactionbar 1 -destbar Visible1 -source visible

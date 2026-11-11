@@ -1,0 +1,5 @@
+ButtonForge v1.68.001
+
+- Adds confirmation popup for Profiles > Load Template.
+- Fixes the finish-control backdrop texture paths to use escaped WoW texture paths.
+- Moves lower Bars panels down to account for the taller finish-effects panel.

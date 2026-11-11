@@ -1,0 +1,10 @@
+v1.63.000 - Compatibility tab and external addon bridges
+
+- Adds a new Compat tab in the standalone ButtonForge GUI.
+- Moves the DrDamage toggle from General to Compat.
+- Detects DrDamage, ActionBarSaver, and KeyBindingsProfiler.
+- Adds safe BF-side ActionBarSaver import into ButtonForge bars.
+- Adds optional KeyBindingsProfiler key application while importing ABS profiles.
+- Adds a KBP-only button to apply keys to the selected ButtonForge bar.
+- Adds slash helpers: -compatstatus, -importabs, and -applykbp.
+- Does not modify DrDamage, ActionBarSaver, or KeyBindingsProfiler SavedVariables except by reading them.

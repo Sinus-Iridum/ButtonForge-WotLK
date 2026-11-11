@@ -1,0 +1,10 @@
+ButtonForge WotLK 3.3.5a v1.71.036
+
+Vehicle Bar state-gate diagnostic.
+
+- Adds /bufo -vehiclegate and /bufo -vehiclegatestatus.
+- Reports whether a future Vehicle Bar would be allowed to show: Gate OPEN or CLOSED.
+- Lists core signals: UnitInVehicle, UnitHasVehicleUI, CanExitVehicle, GetBonusBarOffset, cast/channel control hints, vehicle/pet unit state, and relevant Blizzard runtime frames.
+- Detects obsolete experimental Vehicle / Control bars if any survived and flags them when the gate is closed.
+- Read-only: no keybind changes, no bar creation/deletion, no secure-frame mutation, no Blizzard/Bartender UI hiding.
+- BonusBarA duplicate binds are not treated as corruption here; the diagnostic focuses on whether the vehicle/control state gate is actually open.

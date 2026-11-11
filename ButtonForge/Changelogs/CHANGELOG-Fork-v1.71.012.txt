@@ -1,0 +1,3 @@
+ButtonForge v1.71.012
+
+- Improved dropdown contrast and layering and organized the archived notes.

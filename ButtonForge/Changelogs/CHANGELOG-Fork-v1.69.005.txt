@@ -1,0 +1,3 @@
+ButtonForge v1.69.005
+
+- Fixed overlapping text and controls in the Dual Spec tab.

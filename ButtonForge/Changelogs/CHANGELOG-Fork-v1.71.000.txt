@@ -1,0 +1,4 @@
+ButtonForge v1.71.000
+
+- Added a read-only Vehicle / Possess Probe with a copyable report and settings,
+  slash, and minimap shortcuts.

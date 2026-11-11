@@ -1,0 +1,19 @@
+ButtonForge WotLK 3.3.5a alpha36
+
+Base: alpha35/alpha34 clean line.
+
+Added selected workflow features:
+- Tools tab after Transfer.
+- Duplicate single bar as full copy or template-only copy.
+- Duplicate whole stance group as full copy or template-only copy.
+- Bar presets: 12 horizontal, 12 vertical, 2x6, 3x4, Mount grid, Profession bar, Consumables, Druid stance group.
+- Keybind conflict scanner; same key reused inside one stance group is treated as OK.
+- Import Blizzard/Bartender action bar 1-10 into a ButtonForge bar. Bartender uses Blizzard action slots, so this copies those slots.
+- Stance tab wording changed: Edit Page -> Force Show, Live Mode -> Auto Form, plus duplicate/destroy group shortcuts.
+
+New slash commands:
+/bufo -duplicatebar <source> -destbar <dest> -mode full|template
+/bufo -duplicatestancegroup <sourceGroup> -destgroup <destGroup> -mode full|template
+/bufo -createpreset "Mount grid" -destbar Mounts
+/bufo -importactionbar 5 -destbar Imported5 -mode full|template
+/bufo -scankeybinds

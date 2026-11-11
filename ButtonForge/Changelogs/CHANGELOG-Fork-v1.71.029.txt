@@ -1,0 +1,3 @@
+ButtonForge v1.71.029
+
+- Grouped vehicle widget settings in a dedicated General panel.

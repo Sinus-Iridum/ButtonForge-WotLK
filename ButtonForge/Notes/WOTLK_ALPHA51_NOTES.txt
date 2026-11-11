@@ -1,0 +1,14 @@
+Alpha51: Bars tab scrollbar + advanced visibility presets.
+
+- Bars tab is now scrollable, like Tools/Import.
+- Added Visibility Advanced presets for selected bars:
+  * Always hide
+  * Hide in combat
+  * Show only in combat
+  * Hide with pet
+  * Show only with pet
+  * Hide when possessing
+  * Hide with vehicle UI
+  * Copy visibility from another bar
+- Advanced presets generate the raw visibility macro/state driver text so it remains transparent and editable.
+- No bar layer, mount usability, import/export, profile, or stance runtime logic changed.

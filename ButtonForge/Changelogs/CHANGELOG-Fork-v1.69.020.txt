@@ -1,0 +1,4 @@
+ButtonForge v1.69.020
+
+- Clarified which settings are saved in snapshots and expanded help for subprofiles,
+  imports, and Titan Panel.

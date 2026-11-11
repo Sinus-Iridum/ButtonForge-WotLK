@@ -1,0 +1,5 @@
+ButtonForge v1.72.001
+
+- Reduced repeated display refreshes and bar rebuilds during login, spec changes, and
+  profile loads.
+- Kept outgoing spec actions when switching to a differently sized layout.

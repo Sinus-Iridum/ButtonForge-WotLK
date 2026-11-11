@@ -1,0 +1,5 @@
+v1.59.004 - keybind GUI scrollbar script fix
+
+- Fixes ButtonForgeKeybindGUIScrollBar OnValueChanged error caused by the inherited UIPanelScrollBarTemplate script calling SetVerticalScroll on a normal frame.
+- Keeps the embedded scrollbar layout from v1.59.003.
+- No keybind data, profile, bar, import, stance, or secure action behavior changes.

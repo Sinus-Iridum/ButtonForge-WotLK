@@ -1,0 +1,13 @@
+v1.57.000 - ButtonForge-only keybind profiles
+
+- Adds Tools > Keybind manager controls for BF keybind profiles.
+- Save BF Keys: snapshots only ButtonForge button keybinds.
+- Load BF Keys: clears current ButtonForge keybinds, then restores saved keys to matching bar name + slot targets.
+- Delete/List/Clear BF Keys helpers added.
+- Slash commands added:
+  /bufo -savekeybindprofile <name>
+  /bufo -loadkeybindprofile <name>
+  /bufo -deletekeybindprofile <name>
+  /bufo -listkeybindprofiles
+  /bufo -clearbfkeybinds
+- Does not touch Blizzard, Bartender, BindPad, or global WoW keybinds.

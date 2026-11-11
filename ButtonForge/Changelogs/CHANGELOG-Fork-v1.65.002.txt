@@ -1,0 +1,4 @@
+ButtonForge v1.65.002
+
+- Moved label styling and native cooldown controls to Bars and fixed the size fields
+  and small-bar keybind defaults.

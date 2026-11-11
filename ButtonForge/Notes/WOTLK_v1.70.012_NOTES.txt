@@ -1,0 +1,13 @@
+ButtonForge WotLK 3.3.5a v1.70.012
+
+Macro tab alignment tuning
+
+* Adjusted Macro Manager input behavior row alignment.
+* Moved Capture and Default buttons slightly down.
+* Moved Quick combo dropdowns slightly up.
+* Kept this as a focused alignment-only patch after v1.70.011.
+
+Validation notes
+
+* Lua syntax validation should be run on all Lua files before packaging.
+* Zip integrity should be checked after packaging.

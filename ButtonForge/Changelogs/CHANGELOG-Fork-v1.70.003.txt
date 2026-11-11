@@ -1,0 +1,4 @@
+ButtonForge v1.70.003
+
+- Rebuilt the Macro Manager layout and fixed the manager and icon picker falling
+  behind settings.

@@ -1,0 +1,4 @@
+ButtonForge v1.71.017
+
+- Fixed the experimental control bar staying visible in ordinary play and added a
+  visibility status command.

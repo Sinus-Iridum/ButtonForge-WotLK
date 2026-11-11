@@ -1,0 +1,5 @@
+v1.61.001 - Transfer help text polish
+
+- Shortened and split the Transfer tab helper text around Center imported copy.
+- Prevents the explanation text from crowding/overflowing the panel.
+- No import/copy behavior changes.

@@ -1,0 +1,3 @@
+ButtonForge ALPHA18
+
+- Moved the full settings UI to a movable window and added shortcuts to open it.

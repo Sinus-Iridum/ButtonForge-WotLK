@@ -1,0 +1,3 @@
+ButtonForge v1.67.003
+
+- Moved the size and font controls closer to their labels.

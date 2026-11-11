@@ -1,0 +1,7 @@
+v1.64.002 - Cooldown text placement and OmniCC tiny-button fallback
+
+- Moves the ButtonForge native cooldown numbers toggle to General, because it is a native BF display option.
+- Leaves OmniCC handoff and DrDamage overlap handling in Integrations.
+- Keeps mutual exclusion: enabling OmniCC disables BF native; enabling BF native disables OmniCC.
+- Adds BF native countdown fallback for tiny ButtonForge buttons when OmniCC hides text due to OmniCC's minimum font-size rule.
+- No OmniCC files modified.

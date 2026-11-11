@@ -1,0 +1,18 @@
+ButtonForge WotLK 3.3.5a v1.70.007
+
+Macro Manager polish and minimap actions
+
+* Reordered the Macro Manager theme dropdown: dark themes first, separator, then light themes.
+* Kept 20 total Macro Manager themes: 10 dark-leaning and 10 light-leaning.
+* Reflowed the folder control area so folder buttons stay inside the folder panel.
+* Added Macros tab controls for Macro Manager input behavior:
+  * Folder collapse/expand combo.
+  * Move selected macro to folder combo.
+  * Macro row menu combo.
+  * Pick up macro combo.
+* Macro Manager now honors those configurable mouse/modifier combos.
+* Added world/background click and ESC handling for cancelling ButtonForge macro pickup drags.
+* Added Open Macros tab and Open Macro Manager actions to General > Minimap button > Action.
+* Raised dropdown/tooltips/menu layers again so popup UI should not appear behind the Macro Manager.
+
+Validation: Lua syntax checked with loadfile via texlua and zip integrity tested during packaging.

@@ -1,0 +1,3 @@
+ButtonForge v1.58.004
+
+- Fixed opening the keybind dialog from Bonus Bar buttons.

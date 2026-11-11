@@ -1,0 +1,3 @@
+ButtonForge ALPHA17
+
+- Expanded settings into General, Profiles, Bars, Stance, and Commands tabs.

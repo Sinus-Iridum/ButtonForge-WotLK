@@ -1,0 +1,10 @@
+Alpha34: minimal bonus bar repair based on alpha29.
+
+This build intentionally starts from alpha29 and applies only the bonus-bar sanity fix:
+- Bonus bars repair slots 1-12 as bonusaction 1-12.
+- Slot 13 is vehicle exit.
+- Slot 14 is possess cancel.
+- Duplicate vehicle/possess helpers beyond slot 14 are cleared.
+- Adds /bufo -repairbonusbars.
+
+No bar-layering, backdrop, or empty-button contrast changes from alpha30-alpha33 are included.

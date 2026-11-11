@@ -1,0 +1,11 @@
+ButtonForge WotLK 3.3.5a v1.69.016
+
+Scope Map polish and catalog expansion
+
+* Reworked the Option Scope Map contrast so entries no longer look like a black/hidden overlay.
+* Centered the Scope Map title and Search label.
+* Added a real X close button at the top right.
+* Added ESC-close support for the Scope Map window.
+* Made the Scope Map layout dynamic based on screen size, with full-width search and safer scroll/list sizing.
+* Expanded the searchable scope catalog from the initial small list into a broad ButtonForge feature catalog covering General, Minimap, Profiles/Subprofiles, Transfer, Bars, Stances, Dual Spec, Tools, Integrations, Repair, Import/Export, Help, and Commands.
+* Kept scope tooltip tags disabled by default and only appended to controls that already have a tooltip.

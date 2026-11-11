@@ -1,0 +1,7 @@
+ButtonForge v1.69.000
+
+- Added a dedicated Dual Spec tab directly after Stances in the standalone ButtonForge
+  GUI.
+- Moved the dual-spec BF keybind auto-load controls out of Tools > Keybind manager and
+  into the new Dual Spec tab.
+- Added a selected-bar dual-spec behavior panel:.

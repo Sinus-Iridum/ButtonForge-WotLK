@@ -1,0 +1,4 @@
+ButtonForge v1.71.037
+
+- Fixed stale visibility and recycled buttons, guarded malformed saved bars, and
+  reduced redundant login work.

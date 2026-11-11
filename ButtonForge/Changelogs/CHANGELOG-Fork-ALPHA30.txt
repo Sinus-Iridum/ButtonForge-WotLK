@@ -1,0 +1,8 @@
+ButtonForge ALPHA30
+
+- Repairs special BF bonus/vehicle bars on load/configure so slots 1-12 are always
+  bonus actions and slots 13-14 are vehicle exit / possess cancel.
+- Prevents resize/import leftovers from leaving only part of a bonus bar active.
+- Shows bonus-bar numbered placeholders at full strength while ButtonForge configure
+  mode is open, instead of fading empty real vehicle slots and making the bar look
+  corrupted.

@@ -1,0 +1,4 @@
+ButtonForge v1.64.002
+
+- Moved native cooldown settings to General and added readable fallback numbers on
+  buttons too small for OmniCC.

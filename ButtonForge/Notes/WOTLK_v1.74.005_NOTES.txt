@@ -1,0 +1,11 @@
+ButtonForge WotLK 3.3.5a - Fork v1.74.005
+Original ButtonForge v0.9.4 (Massiner of Nathrezim)
+
+- Open Blizzard Frames > BF Bars > Bind keys, or use /bfbind.
+- Hover a visible BF Pet, Stance, Micro Menu or Bag button and press a key.
+  Mouse-wheel and extra mouse buttons work too. Right-click clears its BF key.
+  Press Escape or click Done to finish. Combat closes binding mode.
+- Bind the backpack icon to open it from the keyboard. System keys use the
+  existing account-wide storage, visibility rules and action dispatch.
+- Existing ordinary and system BF key conflicts are shown before assignment.
+- Per-button manual binding remains available for configured hidden bars.

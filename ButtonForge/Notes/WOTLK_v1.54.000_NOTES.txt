@@ -1,0 +1,7 @@
+v1.54.000 - CTRL+SHIFT locked-button drag edit
+
+- Added General tab option: CTRL+SHIFT drag edits locked buttons.
+- When enabled, locked bars remain physically locked, but holding CTRL+SHIFT allows moving/replacing/clearing ButtonForge button contents outside combat.
+- Normal dragging on locked buttons stays blocked to prevent accidental edits.
+- Added slash toggle: /bufo -lockeddragedit on|off. Aliases: -ctrlshiftdrag, -ctrlshiftlockeddrag.
+- No changes to bar movement, stance groups, profiles, imports/exports, key-down activation, or visibility logic.

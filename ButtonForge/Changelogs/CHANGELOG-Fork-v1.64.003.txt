@@ -1,0 +1,3 @@
+ButtonForge v1.64.003
+
+- Clarified cooldown mode warnings and explained the tiny-button fallback.

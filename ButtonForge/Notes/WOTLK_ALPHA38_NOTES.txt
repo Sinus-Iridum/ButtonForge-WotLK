@@ -1,0 +1,10 @@
+ButtonForge WotLK 3.3.5a alpha38
+
+Based on alpha37.
+
+Changes:
+- Tools tab duplicate panel cleaned up following user layout proposal.
+- Duplicate Bar and Duplicate Group rows are now symmetrical.
+- Copy Mode dropdown is shared and placed between the two duplicate workflows.
+- Copy-mode explanation moved below the stance-group row instead of crowding the right side.
+- Lower Tools sections shifted down; scroll support from alpha37 remains.

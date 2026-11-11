@@ -1,0 +1,3 @@
+ButtonForge v1.71.004
+
+- Added a compact cockpit-source summary with a copy button and quick slash command.

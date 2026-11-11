@@ -1,0 +1,8 @@
+v1.65.002 - Bars tab text-style polish
+
+- Moves Button Text Style and ButtonForge native cooldown-number toggle from General to Bars.
+- Rebuilds text-size controls so the value sits in a visible box centered between - and +.
+- Fixes value-box backdrop paths.
+- Restores keybind text defaults to the old base size and preserves the old small-bar adaptive up-scaling.
+- Keeps Sharper/pixel-snapped text positioning tooltip.
+- No DrDamage, OmniCC, ABS, KBP, transfer, or import behavior changes.

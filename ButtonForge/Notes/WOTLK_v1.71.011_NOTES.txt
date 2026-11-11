@@ -1,0 +1,7 @@
+ButtonForge WotLK 3.3.5a v1.71.011
+
+Control-state probe nil-reference hotfix
+
+- Fixed a Lua 5.1/WotLK load-order bug introduced in v1.71.010 where VehicleActivitySummary could call DetectControlSpellHint before the local function was in scope, causing: attempt to call global 'DetectControlSpellHint' (a nil value).
+- Preserved the v1.71.010 control-state probe expansion, control-spell hints, ActionButton1-12 diagnostics, and non-vehicle cockpit wording.
+- No behavior change intended beyond preventing the nil function error.

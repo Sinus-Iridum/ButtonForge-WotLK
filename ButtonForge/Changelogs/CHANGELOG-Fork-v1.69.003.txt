@@ -1,0 +1,4 @@
+ButtonForge v1.69.003
+
+- Added a Dual Spec tab with per-spec visibility, buttons, layouts, and keybind
+  controls.

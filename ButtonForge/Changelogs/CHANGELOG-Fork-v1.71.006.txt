@@ -1,0 +1,4 @@
+ButtonForge v1.71.006
+
+- Added a read-only cockpit preview showing vehicle health, power, exit availability,
+  and action sources.

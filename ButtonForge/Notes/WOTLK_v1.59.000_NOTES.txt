@@ -1,0 +1,8 @@
+v1.59.000 - dynamic ButtonForge keybind GUI
+
+- Adds a standalone ButtonForge Keybinds window opened from Tools > Keybind manager.
+- Slash aliases: /bufo -keybindgui, /bufo -bfkeybindgui, /bufo -bindgui.
+- Lists ButtonForge buttons dynamically by bar/slot/action/current key.
+- Supports bar filtering, search, direct Bind, direct Clear, and Clear BF.
+- Press Backspace/Delete while capturing a key to clear the selected binding.
+- Edits only ButtonForge button keybinds; does not touch Blizzard, Bartender, BindPad, or global WoW keybinds.

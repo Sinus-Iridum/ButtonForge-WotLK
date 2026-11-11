@@ -1,0 +1,6 @@
+ButtonForge v1.72.002
+
+- Fixed Macro Library assignments across spec switches and subprofile copies, plus
+  pet-spell icons, cooldowns, and moves.
+- Improved spacing and widget performance and validated imported configurations as
+  data.

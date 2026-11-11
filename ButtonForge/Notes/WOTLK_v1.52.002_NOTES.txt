@@ -1,0 +1,5 @@
+v1.52.002 - small keybind font polish
+
+- Keybind labels now switch to a cleaner small-scale font on tiny bars / reduced UI scale.
+- Keybind labels are refreshed after bar scale changes.
+- No bar-layer, profile, stance, import/export, or visibility logic changed.

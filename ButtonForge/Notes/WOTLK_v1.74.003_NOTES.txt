@@ -1,0 +1,22 @@
+ButtonForge 1.74.003 (Original 0.9.4) - WotLK 3.3.5a / Interface 30300
+6 November 2026
+
+Urgent fix: BF Micro Menu could taint the original spellbook's bookType field.
+Clicking a spell there could then be blocked, even outside combat.
+Owned menu widgets now retain the secure action dispatcher; eight native OnClick
+actions delegate through Blizzard's original buttons. Own layouts, art, tooltips,
+order, keys, pet bar and passengers stay in place. Dragging does not activate the
+target menu. Protected enable/disable state waits until after combat.
+
+Pet Workshop's unsafe direct opener is replaced with Pet spellbook key guidance.
+Use that native key, or open Spellbook through the fixed menu and select Pet.
+No native cast/security function override or profile change is made.
+
+Run /reload after installation to load the existing template changes and clear
+the old session taint. Open through BF Micro, click Aspect of the Cheetah and run:
+/run print("bookType",issecurevariable(SpellBookFrame,"bookType"))
+Expected: bookType 1 nil, normal casting and no blocked-action dialog.
+
+440 isolated/native-function scenarios pass; 44 Lua compile, 6 XML, 60 TGA.
+Models do not prove actual WoW taint behavior. Old-path taint was confirmed by
+the user's client; the updated BF path still requires this fresh-reload test.

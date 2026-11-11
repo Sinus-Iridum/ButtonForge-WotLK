@@ -1,0 +1,5 @@
+ButtonForge WotLK 3.3.5a alpha25
+
+Fixes a Lua init-order bug in the new Transfer tab:
+- BF_UI_SelectFirstProfileIfNeeded is now forward-declared before Transfer default selection uses it.
+- Opening the standalone GUI / Transfer tab should no longer throw nil global errors.

@@ -1,0 +1,8 @@
+v1.65.003 - Bars text style polish
+
+- Moves Button Text Style and ButtonForge native cooldown text controls to the Bars tab.
+- Removes those bar-display controls from the General tab.
+- Makes text-size value fields more visibly boxed and better centered between - and +.
+- Keeps old/pre-v1.65 keybind default behavior: base 12 with the previous small-bar adaptive scaling.
+- Fixes a possible ButtonForge_TextStyle.lua nil-call error by forward-declaring the keybind font resolver before it is used.
+- Keeps the hover tooltip for Sharper/pixel-snapped text positioning.

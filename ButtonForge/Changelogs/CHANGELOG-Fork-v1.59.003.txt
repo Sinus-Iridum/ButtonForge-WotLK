@@ -1,0 +1,4 @@
+ButtonForge v1.59.003
+
+- Moved the keybind scrollbar inside the window and synchronized dragging and wheel
+  scrolling.

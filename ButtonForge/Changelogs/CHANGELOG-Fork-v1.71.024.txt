@@ -1,0 +1,4 @@
+ButtonForge v1.71.024
+
+- Added a movable, read-only vehicle and control resource widget with preview and
+  position controls.

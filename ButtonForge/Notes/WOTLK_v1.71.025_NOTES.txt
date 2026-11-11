@@ -1,0 +1,14 @@
+ButtonForge WotLK 3.3.5a v1.71.025
+
+Vehicle Resource Widget polish build.
+
+- Keeps the v1.71.023 safety rollback: no experimental Vehicle / Control action bar module is loaded.
+- Keeps the v1.71.024 read-only resource widget safety rules: no action buttons, no keybinds, no secure action changes, no bonus-bar manipulation, and no Blizzard/Bartender UI hiding.
+- Polished the resource widget layout so HP-only vehicles hide the empty secondary-resource row.
+- Added full/compact display modes: /bufo -vehiclewidget full and /bufo -vehiclewidget compact.
+- Improved HP text in compact mode and added health-state coloring.
+- Preview title is shorter and clearer.
+- /bufo -vehiclewidget status now reports widget mode.
+- Probe now reports build 1.71.025.
+
+Test focus: widget visibility, HP update, compact/full modes, vehicle exit hide behavior, and confirming no action bars/keybinds are touched.

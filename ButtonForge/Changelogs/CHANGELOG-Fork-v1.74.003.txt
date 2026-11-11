@@ -1,0 +1,4 @@
+ButtonForge v1.74.003
+
+- Fixed ButtonForge Micro Menu actions interfering with spell casting from the native
+  spellbook.

@@ -1,0 +1,1 @@
+Alpha49: improves visible Bartender/Blizzard action-bar import for bars 2-6 and lets Import keybinds copy bindings even from empty source slots.

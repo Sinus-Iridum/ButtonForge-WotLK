@@ -1,0 +1,11 @@
+ButtonForge WotLK 3.3.5a v1.69.017
+
+Scope Map readability fix
+
+* Made the Option Scope Map fully opaque instead of semi-transparent.
+* Increased the Scope Map default size.
+* Increased row height and switched row text to larger/high-contrast fonts.
+* Added a stronger list background panel behind the scrollable result list.
+* Brightened title, Search label, count text, info text, option names, scope labels, and detail text.
+* Added a clear no-results message when search filters all entries out.
+* Kept the v1.69.016 catalog coverage and ESC/X close behavior.

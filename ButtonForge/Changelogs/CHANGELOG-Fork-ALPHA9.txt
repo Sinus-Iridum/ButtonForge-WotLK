@@ -1,0 +1,3 @@
+ButtonForge ALPHA9
+
+- Fixed errors when a saved mount or companion was missing on the current character.

@@ -1,0 +1,4 @@
+ButtonForge v1.71.013
+
+- Fixed blank dropdown menus by raising the native menu layers while retaining their
+  original styling.

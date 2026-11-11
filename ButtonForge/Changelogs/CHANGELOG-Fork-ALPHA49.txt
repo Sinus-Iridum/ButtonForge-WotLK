@@ -1,0 +1,4 @@
+ButtonForge ALPHA49
+
+- Improved visible action-bar import for bars 2–6 and copied bindings from empty
+  source slots.

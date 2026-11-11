@@ -1,0 +1,4 @@
+ButtonForge v1.74.005
+
+- Added hover-to-bind for visible Pet, Stance, Micro Menu, and Bag buttons, with
+  conflict checks and support for the wheel and extra mouse buttons.

@@ -1,0 +1,60 @@
+ButtonForge 1.74.001 (Original 0.9.4) - WotLK 3.3.5a / Interface 30300
+6 November 2026
+
+LOAD: /reload. This update modifies existing Lua files; no new Lua/TOC entry.
+
+VISUAL CORRECTIONS
+- Correct native 66:36 action-border size/offset and full icon area, removing
+  the little square inside the icon. Native menu artwork replaces placeholders.
+- Pet autocast uses correctly sized artwork and an additive enabled marker.
+  Usability is per native slot with readable desaturation, not a dark overlay.
+- Own player portrait refreshes with appearance changes; pressed panels, native
+  faction atlas, pulse notifications and live performance indicator are retained.
+- The native keyring up/down/highlight artwork and narrow aspect replace the bag
+  placeholder. One Bag recycling restores the right artwork to each widget.
+- Compact, bounded key labels prevent long bindings crossing neighboring icons.
+
+INPUT AND CONFIGURATION
+- Movable outlines stay above the full settings window; the actual bar follows
+  the drag. Right-click an unlocked outline to lock. Combat stops dragging safely.
+- Numeric system/mover fields apply while typing. Partial drafts remain editable;
+  valid values normalize on blur. No Apply values step. Numeric focus starts at
+  the front without selecting the whole value. Repeated equal values skip work.
+- Native Micro has explicit button-name labels. Native click-through covers
+  adopted widgets and input-capable children, with exact mouse-state restoration.
+- Unlocked movement outlines capture input deliberately: lock position to use
+  click-through. Bartender-owned originals remain under its control; the page
+  now clearly marks/disables blocked customization. BF Bars remain independent.
+- Native Micro scales uniformly, preserving portrait/internal decoration ratios.
+  Native keyring retains its shape. BF labels/drag guards clear on owner handoff.
+- Original Micro/keyring artwork is retained rather than action-button skinning;
+  inapplicable Micro zoom/skin controls are hidden. Pet info stays in Pet Workshop.
+
+VEHICLE PASSENGERS
+- Blizzard Frames > Native Movers > Vehicle Passengers.
+- Move/lock, scale/opacity, anchor/position/layer and independent Visibility choice.
+- Retains original occupants, seat tooltips, switching, pulse and right-click menu.
+  Its content appears when the vehicle supplies seat-indicator data; the unlocked
+  outline can be placed beforehand. Disabling restores native placement ownership.
+- This is not a new BF Vehicle/Control action-bar implementation.
+
+VALIDATION AND PRESERVATION
+- 376 passing Lua 5.1 model/native-function checks (239 core + 100 retained system
+  + 37 follow-up). All 42 Lua compile; 5 XML/include, TOC and 60 TGA checks pass.
+- Standalone luac is unavailable/skipped; independent Lua 5.1 compilation covers
+  syntax. Nineteen UI textures were inspected read-only from local game archives;
+  native artwork/helper and development records are excluded from the release ZIP.
+- Texture-compositing and five settings-coordinate previews are not game captures.
+  Actual game input, display, combat/taint, addon coexistence and latency need retest.
+- Profiles, SideA, Normal/Bonus keys, macros and prior pet drag fixes are preserved.
+  Installer does not edit WTF/SavedVariables, Bartender, KPack or SFKP. Exact
+  pre-update 1.74.000 rollback retained; original archive/credits stay intact.
+
+FIRST CLIENT TESTS
+1. Inspect Stance/Pet borders and autocast on/off; compare pet skill readability.
+2. Inspect original Micro icons/player portrait and the real keyring; test One Bag.
+3. Drag with settings open, right-click lock, type rows/scale/negative positions.
+4. Test native names/click-through after its matching Bartender module releases
+   those originals. Lock position so the editing outline no longer captures input.
+5. Enter a suitable multi-seat vehicle: occupants, hover, seat switching/menu.
+6. Recheck SideA/shared keys, pet cast/drag, profiles and native XP/reputation.

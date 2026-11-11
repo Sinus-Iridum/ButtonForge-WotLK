@@ -1,0 +1,11 @@
+v1.58.000 - dual-spec BF keybind profiles
+
+- Adds dual-spec auto-loading for ButtonForge-only keybind profiles.
+- Tools > Keybind manager now has Auto-load by spec, Spec 1 profile, Spec 2 profile, and Apply Current.
+- Slash commands added:
+  /bufo -dualspeckeybinds on|off
+  /bufo -spec1keybindprofile <name>
+  /bufo -spec2keybindprofile <name>
+  /bufo -applydualspeckeybinds
+- Only ButtonForge button keybinds are changed. Blizzard/Bartender/BindPad/global keybinds are untouched.
+- No bar layout/profile/stance-page logic is changed.

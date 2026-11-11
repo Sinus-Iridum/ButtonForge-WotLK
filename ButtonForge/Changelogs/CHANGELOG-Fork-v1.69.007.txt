@@ -1,0 +1,3 @@
+ButtonForge v1.69.007
+
+- Added a version display and layout options for Blizzard and Bartender imports.

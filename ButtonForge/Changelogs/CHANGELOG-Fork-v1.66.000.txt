@@ -1,0 +1,4 @@
+ButtonForge v1.66.000
+
+- Added font presets for labels and numbers and made tiny-button fallback countdowns
+  follow OmniCC styling.

@@ -1,0 +1,4 @@
+ButtonForge v1.70.007
+
+- Grouped dark and light themes, fixed folder control spacing, and added customizable
+  Macro Manager and minimap actions.

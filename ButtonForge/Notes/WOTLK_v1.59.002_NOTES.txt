@@ -1,0 +1,6 @@
+v1.59.002 - dynamic keybind GUI top controls and scrollbar fix
+
+- Raises the Keybind GUI top controls so Refresh/Clear BF/dropdown/search receive clicks reliably.
+- Mouse-wheel scrolling over rows, row buttons, and the list now updates the scrollbar thumb.
+- Scrollbar offset is clamped after filter/search changes so the thumb and visible rows stay synchronized.
+- Only affects the standalone ButtonForge Keybinds GUI.

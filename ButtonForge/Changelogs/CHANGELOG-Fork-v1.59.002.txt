@@ -1,0 +1,4 @@
+ButtonForge v1.59.002
+
+- Fixed clicks on the keybind window's top controls and kept the scrollbar in sync
+  with filters and the wheel.

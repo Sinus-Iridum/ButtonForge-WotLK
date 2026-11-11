@@ -1,0 +1,10 @@
+ButtonForge WotLK 3.3.5a v1.71.020
+
+Strict Vehicle / Control bar visibility hotfix.
+
+- Fixes the v1.71.019 behavior where /bufo -repaircontrolbars hid the Vehicle / Control bar briefly, then it reappeared in normal world state.
+- Removes bonusbar-based show conditions from the saved visibility driver.
+- Uses a strict live manager that applies a hard secure "hide" driver outside vehicle/control/edit states, so a stale/broad bonusbar condition cannot re-show the bar.
+- Saved/display driver is now only: [vehicleui] show; [possessbar] show; hide
+- /bufo -controlbarstatus now prints managed show/hide state and reason.
+- Keeps the v1.71.018 crash hotfix and earlier probe/control classification work.

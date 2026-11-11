@@ -1,0 +1,5 @@
+ButtonForge v1.72.000
+
+- Gave visible Bonus Bars priority for shared keys during bonus state.
+- Hidden bars and out-of-state previews retain saved bindings without claiming live
+  keys.

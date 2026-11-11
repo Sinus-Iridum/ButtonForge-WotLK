@@ -1,0 +1,4 @@
+ButtonForge v1.71.025
+
+- Polished the vehicle widget layout and hid the empty secondary-resource row for
+  health-only vehicles.

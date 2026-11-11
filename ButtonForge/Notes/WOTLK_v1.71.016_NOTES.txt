@@ -1,0 +1,14 @@
+ButtonForge WotLK 3.3.5a v1.71.016
+
+Vehicle / Possess / Control bar live-test polish.
+
+- Synced the Vehicle / Possess Probe build label to 1.71.016 so copied reports no longer say 1.71.014 after installing newer packages.
+- Control bars now mark their bonusaction buttons with HideEmptyBonusAction=true.
+- Empty vehicle/control bonus slots are visually hidden instead of showing faint numbered placeholder buttons during [vehicleui] / [bonusbar:5] states.
+- New control bars default to GridAlwaysOn=false and ButtonsLocked=true so they behave more like a runtime special-control bar rather than an editable layout strip.
+- Existing Vehicle / Control bars are repaired to the new settings automatically after login or when combat ends. You can still force it with /bufo -repaircontrolbars.
+- Kept the v1.71.015 secure bonusaction-slot approach: buttons 1-12 use action slots 121-132, button 13 is vehicle exit, button 14 is possess cancel.
+
+Test focus:
+- Strand of the Ancients demolisher / cannon: only real vehicle abilities should be visible, not all 12 placeholders.
+- Mind Control / Eyes of the Beast: the same bar should appear from [bonusbar:5] and use the controlled unit slots.

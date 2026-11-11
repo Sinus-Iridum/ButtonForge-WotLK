@@ -1,0 +1,4 @@
+ButtonForge v1.69.014
+
+- Added optional tooltip labels explaining where each setting is saved and a
+  searchable Option Scope Map.

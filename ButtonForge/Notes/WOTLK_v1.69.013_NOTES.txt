@@ -1,0 +1,13 @@
+ButtonForge WotLK 3.3.5a v1.69.013
+
+Subprofile settings snapshot fix
+
+- Profile and subprofile saves now include selected visual/profile settings from ButtonForgeGlobalSettings.
+- Fixes Use cooldown range colors not changing when loading a saved subprofile.
+- Captured settings currently include TextStyle, CooldownText, and DrDamageIntegration.
+- Loading a full profile/subprofile applies those saved settings before rebuilding bars.
+- Loading as Template does not apply those global visual settings.
+- Existing profiles/subprofiles without saved Settings continue to load normally.
+
+Note:
+- Subprofiles saved with v1.69.012 did not contain these settings yet. Re-save important subprofiles once with v1.69.013 if you want their cooldown/text settings captured.

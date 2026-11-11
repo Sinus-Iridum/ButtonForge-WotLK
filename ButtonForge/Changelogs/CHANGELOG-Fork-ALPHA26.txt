@@ -1,0 +1,3 @@
+ButtonForge ALPHA26
+
+- Made dragging a stance page move the entire linked group.

@@ -1,0 +1,3 @@
+ButtonForge ALPHA47
+
+- Added copy-and-paste import and export strings.

@@ -1,0 +1,3 @@
+ButtonForge v1.69.015
+
+- Fixed the Option Scope Map opening behind the main settings window.

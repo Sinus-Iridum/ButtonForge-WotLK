@@ -1,0 +1,3 @@
+ButtonForge ALPHA36
+
+- Added a Tools tab with bar and stance-group duplication and ready-made bar layouts.

@@ -1,0 +1,3 @@
+ButtonForge v1.71.035
+
+- Added a read-only audit for duplicate keys and binding ownership.

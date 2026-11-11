@@ -1,0 +1,3 @@
+ButtonForge ALPHA41
+
+- Fixed stance rebuilds leaving duplicate or incompatible pages in a group.

@@ -1,0 +1,3 @@
+ButtonForge v1.67.001
+
+- Fixed overlapping color controls and aligned the font selectors.

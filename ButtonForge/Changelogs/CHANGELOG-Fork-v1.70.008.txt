@@ -1,0 +1,4 @@
+ButtonForge v1.70.008
+
+- Added click-combination capture, reset controls, and configurable deletion
+  confirmations.

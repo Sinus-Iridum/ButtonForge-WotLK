@@ -1,0 +1,3 @@
+ButtonForge v1.61.001
+
+- Shortened the Center imported copy help text to fit the Transfer panel.

@@ -1,0 +1,119 @@
+ButtonForge 1.74.000 (Original 0.9.4) - WotLK 3.3.5a / Interface 30300
+5 November 2026
+
+RESTART WOW ONCE
+This update adds three Lua files to the TOC. Close and reopen the client once
+after installation so the entire file set is discovered together.
+
+BLIZZARD FRAMES: FIVE SUBTABS
+- Visibility: separate editable native hide choices, standard/all-bar presets,
+  restore and reapply. BF replacements never force a hide checkbox or grey it.
+- Blizzard Bars: optional customization of original Blizzard widgets, including
+  action strips, Pet, Stance, Micro, Bags, vehicle actions/exit/pitch and Possess.
+- BF Bars: independent BF-owned Pet, Stance, Micro and Bag widgets.
+- Pet Workshop: choose mode, pin/reorder/remove learned abilities, range/autocast
+  feedback, pet information and passive-entry display.
+- XP / Reputation: move the original displays; retain native data, text,
+  tooltips, rested XP and normal level/watched-faction availability.
+
+NEW BF PET BAR
+- Hybrid: ten native-compatible slots plus learned active spells absent there.
+- Spellbook: six fixed pet commands and the learned book's active abilities.
+- Native: ten BF-owned controls mirroring the native pet action array.
+- Attack, Follow, Stay, Aggressive, Defensive and Passive commands.
+- Left-click/key execution through secure native actions. Right-click toggles
+  supported autocast, with availability/enabled markers and optional shine.
+- Native-slot and pet-book cooldowns, active/usable state and API-reported range.
+- Pins retain name/rank/ID/icon information and an informative unavailable
+  tooltip when the current pet lacks that ability. Pins can be reordered.
+- Optional name/family/health/power/happiness information.
+- Locked action dragging; pickup modifier; native-slot rearrangement and
+  pet-book dragging. Dropping a pet-book spell onto an expanded slot pins it.
+- Existing ordinary-BF spell/command dragging and native source preservation
+  remain in the core; a user-created macro is not required.
+
+INDEPENDENT STANCE, MICRO AND BAG BARS
+- Stance uses new BF secure buttons with native form data and normal stance
+  bindings. It no longer inherits the original stance-button template.
+- Micro uses separate BF widgets calling the native menu functions. It no
+  longer moves the original Blizzard menu buttons into the BF bar.
+- Bags uses separate backpack, four bag-slot and optional keyring widgets.
+  One Bag, free slots, all-bags access, item placement and bag dragging included.
+- Native originals and Bartender widgets can remain visible independently.
+  Hide their native counterparts explicitly in Visibility when desired.
+
+LAYOUT AND NATIVE CUSTOMIZATION
+- Per-bar enable, position lock/drag outline, anchor, X/Y, scale, opacity,
+  rows, negative/positive spacing, button size and left/up growth.
+- Names/key labels/tooltips, zoom/crop, click-through, optional ButtonFacade.
+- Hover fade, faded opacity and delay.
+- Always hide, combat/noncombat, pet/no-pet, vehicle, vehicle UI, possess,
+  stance-number and custom visibility conditions.
+- Native action strips: displayed button count and empty-button grid, retaining
+  their action IDs and native action-page calculation.
+- Native Micro preserves button aspect ratios. Native bags retain native count
+  data, with separate free-count visibility, One Bag and keyring controls.
+- Disable native customization to restore the original BF-owned layout/style
+  changes. Another add-on's newer frame ownership is respected.
+- Original bars that Bartender owns are not taken over. A status message names
+  the conflict. BF-owned replacement bars do not require Bartender release.
+- Explicit vehicle exit/pitch and artwork hiding is available. Hide all bar
+  frames includes control buttons; keep equivalent controls for encounters.
+- Native vehicle presentation can reassert its layout during a combat vehicle
+  transition; queued BF native customization returns after combat.
+
+KEYS, COMBAT AND PERFORMANCE
+- Optional per-button keys on BF system bars, without rewriting global bindings
+  or cleaning up existing Normal/Bonus repeated keys. Existing BF-key conflicts
+  are rejected when setting a system key. Native stance/pet bindings still work.
+- The BF header releases its own keys when hidden/disabled. Explicit Always
+  hide retains its custom keys; disabling still releases them.
+- Protected creation/layout/key changes wait until combat ends. Movable outlines
+  safely stop/hide on combat entry. Native-slot left-click remains live; expanded
+  spell/right-click assignments wait for a safe refresh after pet changes.
+- Pet event bursts coalesce. Health/power feedback does not rescan the book;
+  autocast feedback does not rebuild unchanged layouts. Optional range checks
+  run at 0.2-second intervals only while the enabled bar is visible.
+- Fade timers stop after the delay. Disabled replacements do not poll.
+- Settings pages are built on demand and reused. Pet Workshop refreshes no
+  longer rescan the book in response to unrelated reputation updates.
+
+LIMITS AND RESEARCH
+- Ten native action slots remain ten. Extra learned-ability widgets operate the
+  spellbook; they do not enlarge the server's pet action array.
+- No unlearned abilities, extra stable slots, resource/cooldown/range bypass,
+  or automatic combat decisions. Guardians without a controllable bar/book do
+  not gain one merely because BF is installed.
+- Client FrameXML and TrinityCore 3.3.5 pet handlers were researched at pinned
+  commits. TrinityCore is a reference, not proof of the realm's private server.
+- Detailed API/system/limit/Bartender findings are retained in the development
+  research report. Vendor reference sources are excluded from the release ZIP.
+
+VALIDATION
+339 passing Lua 5.1 checks: 239 existing checks and 100 native/new-system/UI
+scenarios. All 42 Lua files compile. XML/include/TOC and TGA validation pass.
+Production-coordinate settings previews were inspected; they are not game
+screenshots. Actual client rendering, input, combat/taint and full-addon-stack
+verification remain pending. The standalone luac check is skipped when luac is
+unavailable; independent Lua 5.1 compilation supplies syntax coverage.
+
+FIRST TESTS
+1. Enable the new bars in BF Bars. Unlock/move/lock them. Check separate native
+   visibility and that Stance Pages still works as before.
+2. Test hunter/ghoul/warlock learned skills, commands, cooldowns and autocast in
+   all Pet Bar modes. Compare with Spellbook > Pet and the native/Bartender bar.
+3. Pin an ability; change/dismiss/resummon pets; inspect missing tooltip and
+   reconnection. Test dragging, locks, keys and combat transitions.
+4. Test backpack/bags/keyring, One Bag, free counts and item placement.
+5. Customize/restore a native bar; test its action pages, vehicle transition,
+   XP/rested/rep updates, SideA and existing Normal/Bonus shared keys.
+
+PRESERVATION
+Existing profiles, actions, macro library, Stance Pages, SideA repairs and core
+dragging behavior are retained. Installer writes no WTF/SavedVariables,
+Bartender or KPack settings. SFKP remains disabled as previously accepted.
+The pre-update 1.73.000 runtime is preserved as an exact rollback archive.
+Original upstream version, author/fork credits and original archive stay intact.
+
+Separate roadmap work: full dedicated BF Vehicle/Control replacement, shaman
+totem-specific parity, broader missing-action tooltips and general macro feedback.

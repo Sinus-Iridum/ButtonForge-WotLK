@@ -1,0 +1,7 @@
+v1.64.004 - Cooldown UI warning and wording polish
+
+- Fixes cooldown mutual-exclusion chat warnings by using a local ButtonForge chat printer from the cooldown module.
+- When enabling OmniCC mode while BF native cooldown numbers are on, chat now warns that the General setting was auto-disabled.
+- When enabling BF native cooldown numbers while OmniCC mode is on, chat now warns that the Integrations setting was auto-disabled.
+- Moves OmniCC/fallback explanation text into checkbox tooltips so it does not look like it belongs only to the DrDamage-hide checkbox.
+- No cooldown behavior changes.

@@ -1,0 +1,7 @@
+ButtonForge ALPHA31
+
+- Restored the original stable ButtonForge 0.9.4 SetOrder frame layering.
+- Fixes a regression from alpha30 where backdrop/control subframe levels could render
+  over normal and stance-page bars.
+- Normal bars and stance overlay bars should no longer get covered by the blue/green
+  backdrop sheet.

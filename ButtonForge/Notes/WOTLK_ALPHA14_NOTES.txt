@@ -1,0 +1,15 @@
+ButtonForge 3.3.5a alpha14
+
+Adds first-pass stance-page support using overlay bars.
+
+Commands:
+- /bufo -bar <name/#> -stancepages auto|warrior|druid|rogue|priest|basic
+- /bufo -liststancepages <group>
+- /bufo -stanceedit <group> -page <pageName>
+- /bufo -stancelive <group>
+- /bufo -stancealign <group> [-page <sourcePage>]
+
+Design:
+- This does not mutate one secure bar's button actions during combat.
+- It creates linked ButtonForge bars at the same position and uses secure visibility macro conditions to show the correct page.
+- This is safer on WotLK because each page's secure buttons are configured before combat.

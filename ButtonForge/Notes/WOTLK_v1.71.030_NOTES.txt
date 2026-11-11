@@ -1,0 +1,27 @@
+ButtonForge WotLK 3.3.5a v1.71.030
+
+General tab Vehicle Resource Widget section polish.
+
+Changes:
+- Vehicle Resource Widget controls are no longer a single sparse row.
+- The section is narrower and organized into two rows: Preview/Mode and Widget controls.
+- Added a small live status line showing mode, preview, visible, locked, and state.
+- Replaced ambiguous Lock / Unlock text with a state-aware Lock Widget / Unlock Widget button.
+- Added Reset Position beside Print Status.
+- Kept the resource widget behavior unchanged and read-only.
+
+Safety:
+- No action buttons.
+- No keybind changes.
+- No BonusBarA changes.
+- No secure action changes.
+- No Blizzard/Bartender vehicle UI hiding.
+
+Test:
+1. Reload and open ButtonForge GUI > General.
+2. Verify the Vehicle Resource Widget section is cleaner and not a random top row.
+3. Show/Hide preview and check the status line updates.
+4. Switch Compact/Full and check the status line updates.
+5. Lock/Unlock and confirm the button text changes.
+6. Reset Position if desired.
+7. Optional: enter a vehicle and confirm the real HP widget still appears.

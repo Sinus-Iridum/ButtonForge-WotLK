@@ -1,0 +1,7 @@
+ButtonForge WotLK alpha10 notes
+
+- Preserves unresolved mount/companion profile buttons instead of clearing them.
+- Missing mounts/critters are shown as disabled question-mark buttons.
+- Saved companion name/type/index/spell name/texture are retained where available.
+- Companion refresh attempts to reconnect missing buttons by companion name when the character has that mount/pet.
+- Unresolved companion buttons have no secure click action until resolved, preventing WotLK GetCompanionInfo usage errors.

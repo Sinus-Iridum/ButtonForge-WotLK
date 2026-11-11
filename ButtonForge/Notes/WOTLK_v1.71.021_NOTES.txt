@@ -1,0 +1,15 @@
+ButtonForge WotLK 3.3.5a v1.71.021
+
+Safety rollback / diagnostics for the experimental Vehicle / Control bar.
+
+Changes:
+- Vehicle / Control bars are now display-only by default and do not own/capture keybinds.
+- Existing Vehicle / Control bar keybinds are neutralized out of combat during repair/login sync; old keys are backed up in the bar save.
+- Added delayed post-login/world/regen sync passes to prevent stale visibility after login or profile restore.
+- Added /bufo -keybindstatus to list duplicate ButtonForge key owners.
+- Added /bufo -safekeybindsync to clear stale override bindings from hidden BF bars outside combat.
+- Added /bufo -disablecontrolbarkeys to manually neutralize Vehicle / Control key ownership.
+
+Important:
+- This build does not implement the vehicle HP/resource widget yet.
+- The goal is to make the experimental bar safe before adding resources and before trying to fully replace Blizzard vehicle UI.

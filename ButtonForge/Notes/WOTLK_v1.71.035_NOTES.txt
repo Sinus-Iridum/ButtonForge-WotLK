@@ -1,0 +1,16 @@
+ButtonForge WotLK 3.3.5a v1.71.035
+
+Keybind priority / ownership audit
+
+- Added a read-only keybind priority audit focused on the ESDF/R duplicate-key problem.
+- New commands:
+  /bufo -keypriorityaudit
+  /bufo -keybindpriority
+  /bufo -keyownershipaudit
+  /bufo -keypriorityaudit R
+  /bufo -keypriorityesdf
+- The audit reports ButtonForge key owners by key, bar, slot, bar type, visibility, and risk level.
+- It flags hidden/not-visible ButtonForge owners, obsolete Vehicle / Control bars, normal+bonus duplicate owners, and duplicate owners outside stance groups.
+- It stores the last full report in ButtonForgeGlobalSettings.LastKeybindPriorityAudit.
+- It is diagnostic only: no keybinds, bars, buttons, BonusBarA, or secure actions are changed.
+- Vehicle Resource Widget behavior from v1.71.034 is unchanged.

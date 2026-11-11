@@ -1,0 +1,12 @@
+ButtonForge WotLK 3.3.5a v1.69.006
+
+Tools tab keybind panel fix
+- Fixed a regression where Tools > Keybind manager / setup report still contained the old dual-spec BF keybind controls.
+- Those controls were already moved to the dedicated Dual Spec tab, so the Tools panel now only shows generic BF keybind maintenance/report tools.
+- Added a small Open Dual Spec shortcut in Tools instead of duplicating the controls.
+- Reduced the Keybind manager panel height and moved explanatory text so the section no longer overlaps/cuts off.
+
+Small regression cleanup
+- Restored confirmation popup and combat guard for Load Template buttons.
+
+No dual-spec data/behavior changes.

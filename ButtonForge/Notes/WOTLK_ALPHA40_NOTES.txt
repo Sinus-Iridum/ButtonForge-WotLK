@@ -1,0 +1,1 @@
+Alpha40: Stance tab defaults to auto, adds all class mode names, moves Create/Update Pages right, and expands Tools presets to 20 options.

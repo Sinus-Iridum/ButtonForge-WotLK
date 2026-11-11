@@ -1,0 +1,13 @@
+ButtonForge WotLK 3.3.5a v1.69.020
+
+Scope / subprofile / Titan polish
+
+* Removed the visible X close button from the Scope Map. ESC remains the supported close path.
+* Improved Scope Map scope labels so snapshot-style settings are not mislabeled as purely global.
+* Added clearer explanation for profile/subprofile snapshot settings such as cooldown range colors.
+* Expanded Scope Map coverage with subprofile copy mode, import/export, and Titan Panel launcher entries.
+* Added more hover-help coverage for import/export and subprofile controls so scope tags can appear on more usable options when enabled.
+* Added a guard that prevents partial subprofile copy modes from targeting a missing destination subprofile.
+* Added optional Titan Panel / LibDataBroker launcher support.
+* Titan launcher attempts native Titan registration and a broker launcher when compatible libraries are present.
+* Existing normal profiles and subprofiles remain compatible.

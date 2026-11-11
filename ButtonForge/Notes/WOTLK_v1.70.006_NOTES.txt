@@ -1,0 +1,17 @@
+ButtonForge WotLK 3.3.5a v1.70.006
+
+Macro Manager layering, scrolling, and theme selector polish
+
+* Fixed Macro Manager confirmations and right-click/dropdown menus to raise above the Macro Manager.
+* Raised Macro Manager tooltips so they do not appear behind the standalone GUI.
+* Reworked BF macro drag handling so the drag icon no longer blocks the Macro Manager and the cursor should remain visible.
+* Stored the BF macro drag command in the ButtonForge cursor state so clicking a ButtonForge button can apply the macro.
+* Added mouse-wheel scrolling to the folder and macro lists.
+* Preserved the selected macro while browsing folders so Move to selected folder can work.
+* Added stronger selected-folder highlighting and a Toggle button for collapsing/expanding the selected folder tree.
+* Reworked folder controls spacing to reduce overlap after stress-testing many folders/subfolders.
+* Changed the theme control from click-cycle to a dropdown selector.
+* Added 10 more Macro Manager themes for 20 total: 10 dark-leaning and 10 light-leaning.
+* Improved multiline paste/edit focus behavior for raw macros-cache.txt and export/import text areas.
+
+Validation: Lua syntax checked and zip integrity tested during packaging.

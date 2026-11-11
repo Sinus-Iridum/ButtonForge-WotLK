@@ -1,0 +1,4 @@
+ButtonForge v1.58.001
+
+- Added Refresh Buttons and automatically resynced stale button visuals after profile
+  and keybind changes.

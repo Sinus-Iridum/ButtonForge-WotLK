@@ -1,0 +1,5 @@
+v1.56.001 - locked drag/drop modifier reliability hotfix
+
+- Remembers CTRL+SHIFT locked-edit permission for the whole button drop operation.
+- Prevents locked bars from feeling like they swallowed dragged spells when modifier state changes between PreClick/PostClick/OnReceiveDrag.
+- Does not change saved bar data, layouts, imports, profiles, stance groups, or keybind behavior.

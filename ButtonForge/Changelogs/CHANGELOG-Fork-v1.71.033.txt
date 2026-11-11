@@ -1,0 +1,4 @@
+ButtonForge v1.71.033
+
+- Added separate vehicle, controlled-unit, and auto-hide toggles for the resource
+  widget.

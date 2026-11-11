@@ -1,0 +1,16 @@
+ButtonForge WotLK 3.3.5a v1.71.007
+
+Vehicle cockpit accuracy hotfix
+
+* Fixed Vehicle Cockpit Preview exit display on WotLK/private clients where CanExitVehicle() may return a truthy numeric value instead of boolean true.
+* Adjusted cockpit HP percentage rounding to match the observed Blizzard vehicle health text in Strand of the Ancients.
+* Reworded vehicle/bonus/possess action-source counts to separate slots, visible-ish buttons, textured buttons, action slots, and real-ish actions.
+* Stopped treating WotLK placeholder vehicle/pet action slots such as spell id 0 / sub pet as real visible abilities for detection/counting.
+* Kept the Vehicle Cockpit preview display-only and non-invasive. It still does not hide, move, or replace Blizzard/Bartender vehicle UI.
+
+Validation notes
+
+* Lua syntax validation should be run on all Lua files before packaging.
+* XML parse validation should be run on all XML files before packaging.
+* Zip integrity should be checked after packaging.
+* Live WotLK 3.3.5a client testing remains required.

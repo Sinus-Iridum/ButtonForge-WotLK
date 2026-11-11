@@ -1,0 +1,9 @@
+ButtonForge WotLK 3.3.5a alpha29
+
+Toolbar strata fix:
+- Raises the small ButtonForge toolbar to TOOLTIP strata/frame level 9000.
+- Re-raises it on load, show, mouse down, and mouse up.
+- Child controls are also raised so the GUI/group-destroy/buttons do not hide behind bars.
+
+Goal:
+- The toolbar should stay on top of ButtonForge bars/control frames so you no longer have to move bars around to find it.

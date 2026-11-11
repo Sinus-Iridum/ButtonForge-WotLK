@@ -1,0 +1,4 @@
+ButtonForge v1.64.000
+
+- Added optional native cooldown numbers and a setting to hide DrDamage text during a
+  countdown.

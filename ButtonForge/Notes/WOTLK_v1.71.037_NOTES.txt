@@ -1,0 +1,30 @@
+ButtonForge WotLK 3.3.5a v1.71.037
+
+Stability and login-work hotfix.
+
+- Unregisters an obsolete visibility driver before replacing or clearing it.
+- Resynchronizes recycled/reconfigured action buttons with their bar's shown state.
+- Guards missing-object removal and avoids duplicate deallocation notifications.
+- Validates individual bar records before construction. Malformed values are backed
+  up in ButtonForgeSave.StabilityRecovery037 before repair; valid layouts, collection
+  sizes, profiles, macros, and repeated keybindings are preserved.
+- Updates the changed button's text instead of repeatedly walking the whole bar.
+- Uses a soft startup visual resync instead of automatically rebuilding every bar.
+  Explicit Refresh/Rebuild commands remain available.
+- Keeps deferred soft refreshes soft when combat ends.
+- Builds the full options window on first open instead of during login. The
+  compact Interface Options entry and all GUI launch methods remain available.
+- Adds /bufo -startupstatus and /bufo -stability SideA. The latest report is stored
+  in ButtonForgeGlobalSettings.LastStabilityReport.
+
+Validation: Lua 5.1 compilation, package checks and isolated regression tests.
+In-game validation remains required. No measured reduction of the actual client
+login freeze or confirmed in-game SideA fix is claimed by these checks.
+
+Test login/reload, SideA and SideB, edit mode, profile reload, spec swaps, combat,
+BonusBar visibility, and vehicle/control entry/exit. Run /bufo -startupstatus after
+login. If SideA fails, run /bufo -stability SideA before toggling edit mode.
+
+This release retains Version 0.9.4 for compatibility and uses X-Fork-Version
+1.71.037. Dedicated Vehicle Bar restoration and binding-priority redesign remain
+deferred. Original author/maintainer metadata and integrations are preserved.

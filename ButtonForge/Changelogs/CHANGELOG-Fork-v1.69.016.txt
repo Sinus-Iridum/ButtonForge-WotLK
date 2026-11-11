@@ -1,0 +1,4 @@
+ButtonForge v1.69.016
+
+- Improved the Scope Map's contrast, sizing, and search coverage.
+- Added close controls.

@@ -1,0 +1,4 @@
+ButtonForge v1.71.020
+
+- Fixed the experimental control bar reappearing after repair by enforcing a stricter
+  visibility rule.

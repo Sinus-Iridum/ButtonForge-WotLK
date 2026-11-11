@@ -1,0 +1,9 @@
+ButtonForge WotLK 3.3.5a v1.69.005
+
+Dual Spec UI spacing fix
+- Fixed text overlap in Dual Spec > Selected bar dual-spec behavior.
+- Split the selected-bar status into three separate lines instead of one long wrapped blob.
+- Increased the selected-bar dual-spec behavior panel height.
+- Moved the Spec-specific buttons/layout/keybind/safety sections down to preserve clean spacing.
+- Increased the Dual Spec tab scrollable content height to match the taller layout.
+- No behavior/data changes. This is a UI-only polish patch.

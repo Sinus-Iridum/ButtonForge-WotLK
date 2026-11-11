@@ -1,0 +1,4 @@
+ButtonForge ALPHA14
+
+- Added initial stance paging with overlay bars and commands to edit or preview each
+  page.

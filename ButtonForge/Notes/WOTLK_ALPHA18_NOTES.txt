@@ -1,0 +1,1 @@
+ButtonForge alpha18: moves the full multi-tab ButtonForge UI into an independent movable frame. The Interface > AddOns page is compact again: toolbar toggle, Open ButtonForge GUI button, and profile controls. Adds /bfgui and /bfui plus /bufo -gui.

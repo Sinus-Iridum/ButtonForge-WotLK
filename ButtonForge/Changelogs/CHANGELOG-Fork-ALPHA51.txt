@@ -1,0 +1,4 @@
+ButtonForge ALPHA51
+
+- Made the Bars tab scrollable and added presets for combat, pet, vehicle, and other
+  visibility rules.

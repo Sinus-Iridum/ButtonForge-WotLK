@@ -1,0 +1,9 @@
+ButtonForge WotLK 3.3.5a v1.71.003
+
+Vehicle / Possess Probe report cleanup
+
+* Improved the Vehicle / Possess Probe normal-world report so inactive Blizzard runtime frames are described as placeholders instead of confusing active vehicle data.
+* Stopped relying on HasVehicleActionBar when the 3.3.5a client does not provide that API. The probe now reports that directly and continues with frame/resource/action scanning.
+* Added a direct scan section for vehicle resource frames such as VehicleMenuBarHealthBar, VehicleMenuBarPowerBar, and related vehicle UI pieces.
+* Added clearer frame activity wording: active/visible, inactive/hidden, inactive placeholder, or unknown.
+* Kept the feature probe-only: it still does not hide, move, or replace Blizzard vehicle/possess UI.

@@ -1,0 +1,4 @@
+ButtonForge v1.72.004
+
+- Added drag support for pet commands and learned abilities from native or Bartender
+  pet bars, preserving the source action.

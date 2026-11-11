@@ -1,0 +1,5 @@
+ButtonForge v1.74.001
+
+- Fixed system-button artwork, pet autocast markers, and movement and numeric
+  controls.
+- Added a mover for the native Vehicle Passengers display.

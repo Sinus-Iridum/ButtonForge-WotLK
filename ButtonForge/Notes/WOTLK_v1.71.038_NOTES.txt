@@ -1,0 +1,16 @@
+ButtonForge 1.71.038 (0.9.4) - dropdown performance hotfix
+
+- Replace duplicate shared-menu layer scans with one pass after a ButtonForge
+  dropdown opens. Only visible lists and their current rows are processed.
+- Keep dropdowns above the full options window using TOOLTIP strata and small,
+  fixed frame levels. Remove row-by-row Raise calls and repeated OnUpdate work.
+- Stop allocating a temporary polishing frame for every dropdown click and stop
+  attaching ButtonForge OnShow hooks to Blizzard's shared dropdown lists.
+- Preserve native menu contents, selected values, selection callbacks and empty
+  menu behavior. Opening a menu does not apply a profile or change bar settings.
+- The GUI title is now ButtonForge. Help displays the fork and original versions:
+  ButtonForge 1.71.038 (0.9.4). Diagnostic reports also read current fork metadata.
+- Preserve the v1.71.037 lifecycle/SideA fixes. No SavedVariables files are edited.
+
+Validation uses Lua 5.1 compilation and isolated menu/bar regression tests.
+Actual first-open and repeat-open delays require testing in the WoW client.

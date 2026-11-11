@@ -1,0 +1,1 @@
+Alpha47: adds portable Import/Export copy-paste strings.

@@ -1,0 +1,8 @@
+ButtonForge WotLK alpha46
+
+- Added optional keybind import for Tools > Import Blizzard / Bartender action bar.
+- New checkbox: Import keybinds.
+- Slash support: /bufo -importactionbar 1 -destbar MyBar -source visible -keybinds on
+- Raw mode copies Blizzard binding commands when available.
+- Visible mode first tries CLICK bindings from the visible Bartender/Blizzard frame, then Blizzard fallback commands.
+- No bar layer/backdrop/contrast changes.

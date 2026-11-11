@@ -1,0 +1,5 @@
+ButtonForge WotLK alpha37
+
+- Moves the standalone GUI Tools tab after Stance.
+- Adds a scrollable Tools tab so larger tool sections no longer fight for vertical space.
+- Keeps alpha34/35/36 safe baseline features unchanged.

@@ -1,0 +1,4 @@
+ButtonForge v1.58.003
+
+- Showed an explicit placeholder for spells unavailable to the current character while
+  preserving saved actions.

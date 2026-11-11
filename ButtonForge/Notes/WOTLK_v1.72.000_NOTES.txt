@@ -1,0 +1,31 @@
+ButtonForge 1.72.000 (0.9.4) - normal / BonusBar shared-key priority
+
+- A shown BonusBar takes priority over normal ButtonForge bars only while the
+  existing bonusbar:5 state is active. Normal-bar rebinds and show/refresh events
+  no longer displace that active BonusBar key.
+- Binding assignment on a hidden bar preserves the saved key without installing
+  a live override. Showing the bar reinstates an eligible binding.
+- A forced-visible BonusBar edit preview does not claim keys outside bonus state.
+  The state handler can release/reapply keys during combat, even when preview
+  visibility remains unchanged.
+- Hiding a bar clears its widget overrides, including stale ones with no current
+  key attribute. Recycled bars reset their binding role and bonus state driver.
+- /bufo -keypriorityaudit R now shows the effective key target, binding eligibility
+  and priority. Normal/Bonus reuse is OK when the effective target matches policy;
+  same-priority ambiguity and mismatches remain reported.
+- The existing Keybind Report and Clear Unsafe tools recognize legitimate
+  normal/BonusBar reuse. Cleanup keeps one owner per priority tier and preserves
+  existing same-stance-group reuse.
+- Existing duplicate key assignments, profiles, spec layouts, SideA lifecycle
+  repairs and dropdown performance work are preserved. No saved profile files
+  or Blizzard persistent bindings are edited by development/install tools.
+
+Scope: normal versus existing BonusBar ownership. No dedicated Vehicle/Control
+Bar is added, no new vehicle detection is enabled, and ties between multiple
+eligible normal bars or multiple BonusBars retain their existing behavior.
+
+Validation uses Lua 5.1 compilation and isolated lifecycle/binding models. Actual
+WoW combat/taint/key routing still requires in-game verification. For a test of
+the new priority, assign the same key to normal and BonusBar slots in a temporary
+test profile, check normal -> bonus/control -> normal, and capture the audit in
+each state. Your existing profile need not contain duplicated keys.

@@ -1,0 +1,4 @@
+ButtonForge v1.69.010
+
+- Fixed minimap drag gestures triggering click actions and simplified the click-action
+  picker.

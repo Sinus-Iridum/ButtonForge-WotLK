@@ -1,0 +1,4 @@
+Alpha21
+- Standalone GUI edit boxes are now named and given explicit dark backdrops/borders so their middle sections render correctly in WotLK.
+- Bars tab field refresh no longer overwrites focused edit boxes while typing.
+- Rows/columns/scale/gap/alpha are clamped before applying to avoid accidental huge scale values.

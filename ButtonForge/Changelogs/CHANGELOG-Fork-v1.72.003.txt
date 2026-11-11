@@ -1,0 +1,4 @@
+ButtonForge v1.72.003
+
+- Fixed dragging learned pet abilities onto ButtonForge when the client reports an
+  empty cursor.

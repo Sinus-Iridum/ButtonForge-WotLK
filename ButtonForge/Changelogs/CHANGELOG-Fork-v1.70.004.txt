@@ -1,0 +1,4 @@
+ButtonForge v1.70.004
+
+- Fixed crowded controls and awkward paste fields.
+- Added nested folders and a guarded Delete All action.

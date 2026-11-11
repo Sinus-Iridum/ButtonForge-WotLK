@@ -1,0 +1,7 @@
+v1.64.000 - Native cooldown numbers
+
+- Adds Integrations > Cooldown Text section.
+- Adds optional ButtonForge native cooldown numbers, off by default.
+- Adds optional "Hide DrDamage text while cooldown number is active", off by default.
+- Native countdowns skip the normal global cooldown to avoid noisy 1-second flashes.
+- This build does not add OmniCC support yet and does not modify external addons.

@@ -1,0 +1,10 @@
+ButtonForge WotLK 3.3.5a v1.71.014
+
+Control classification polish
+
+- Uses explicit control-spell hints as stronger evidence than generic pet fallback.
+- Mind Control now classifies as spell-control / Mind Control even when the controlled target is exposed through the pet unit.
+- The cockpit status can now say "Mind Control active." instead of generic pet/control wording.
+- Keeps Eyes of the Beast / Eye of Kilrogg as pet-control.
+- Keeps real vehicles as vehicle-control.
+- Preserves the v1.71.013 conservative dropdown hotfix and Notes/ folder cleanup.

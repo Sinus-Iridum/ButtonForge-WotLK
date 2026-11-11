@@ -1,0 +1,16 @@
+ButtonForge WotLK 3.3.5a v1.71.008
+
+Vehicle state cleanup hotfix
+
+- Fixed a stale post-vehicle state where Blizzard vehicle resource bars could keep the probe/cockpit marked active after the vehicle unit/control state was already gone.
+- Vehicle resource bars now only act as fallback active evidence when they are live-sized and actually shown/visible, with health bars requiring a positive current value unless a stronger vehicle/control signal is already present.
+- Preserved the Warmane/WotLK fallback path where real visible vehicle resource bars can still mark a control state active before UnitHasVehicleUI() catches up.
+- Tightened action-source visible-ish counting so unknown/placeholder button visibility is not reported as visible-ish.
+- Retained v1.71.007 cockpit accuracy fixes for exit display, Blizzard-style HP percent rounding, and real-ish action counts.
+
+Validation notes:
+
+- Lua syntax validation should be run on all Lua files before packaging.
+- XML parse validation should be run on all XML files before packaging.
+- ZIP integrity should be checked after packaging.
+- Live WotLK 3.3.5a client testing is still required.

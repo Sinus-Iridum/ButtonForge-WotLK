@@ -1,0 +1,4 @@
+ButtonForge v1.71.038
+
+- Reduced dropdown overhead and kept ButtonForge menus above settings while retaining
+  native menu behavior.

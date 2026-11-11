@@ -1,0 +1,8 @@
+v1.67.001 - Bars text style/color UI polish
+
+- Reworked Bars > Button Text Colors layout into cleaner rows.
+- Split cooldown range colors across two rows so labels/swatch buttons no longer overlap.
+- Kept the explanatory note inside the panel bounds.
+- Centered Text font / Number font labels above their dropdowns in Bars > Button Text Style.
+- Moved lower Bars tab panels down to avoid overlap after the color panel grew taller.
+- No text/cooldown behavior changes.

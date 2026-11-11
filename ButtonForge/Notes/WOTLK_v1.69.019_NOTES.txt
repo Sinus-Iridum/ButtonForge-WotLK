@@ -1,0 +1,18 @@
+ButtonForge WotLK 3.3.5a v1.69.019
+
+Scope Map / Tooltip polish
+- Expanded the searchable Option Scope Map catalog coverage.
+- Added more normal hover-help to profile/subprofile/import/export controls so scope tags can appear when enabled.
+- Kept scope tags disabled by default.
+
+Subprofiles
+- Added subprofile copy modes: Full copy, Layout/settings only, Button contents only, Keybinds only, and Visibility only.
+- Added clearer Active setup status for main profiles versus subprofiles.
+- Partial copy modes keep subprofiles independent; no mirror/sync behavior was added.
+
+Import / Export
+- Added Selected subprofile export type.
+- Added Import as Subprofile, with a destination parent profile selector.
+- Template-only selected-subprofile export strips button contents and does not include sibling subprofiles.
+
+Existing profiles/subprofiles remain compatible.

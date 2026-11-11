@@ -1,0 +1,3 @@
+ButtonForge v1.71.034
+
+- Added widget scale, background opacity, and footer controls.

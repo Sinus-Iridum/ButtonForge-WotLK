@@ -1,0 +1,6 @@
+v1.58.004 - bonus bar keybinder click fix
+
+- Keybind mode now places temporary click masks directly over every button in the selected bar.
+- Fixes Bonus Bars where clicking bonusaction/helper buttons did not open the ButtonForge keybinding dialog.
+- Normal bars keep working as before.
+- Does not change button actions, bonus bar data, keybind profile data, or secure action behavior.

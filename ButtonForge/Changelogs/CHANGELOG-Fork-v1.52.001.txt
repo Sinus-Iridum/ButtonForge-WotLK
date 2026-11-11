@@ -1,0 +1,4 @@
+ButtonForge v1.52.001
+
+- Fixed the Hide empty buttons checkbox so its checked state matches the displayed
+  behavior.

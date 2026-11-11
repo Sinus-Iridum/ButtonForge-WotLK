@@ -1,0 +1,7 @@
+v1.55.000 - preserve destination layout on action-bar import
+
+- Tools > Import Blizzard / Bartender action bar now preserves an existing Destination Bar's layout.
+- When the destination label already exists, the import keeps Left/Top position, scale, rows/cols, button gap, visibility flags, alpha, lock state, and other bar-level settings.
+- Full imports replace/update only the first 12 button contents/keybinds. Extra destination slots are left intact.
+- New destination names still create the old centered 1x12 import bar.
+- No secure action, stance, profile, or key-down behavior changed.

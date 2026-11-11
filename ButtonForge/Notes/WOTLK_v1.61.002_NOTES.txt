@@ -1,0 +1,5 @@
+v1.61.002 - Transfer tab text overflow hotfix
+
+- Removed the extra helper text under Center imported copy from the Transfer tab.
+- Replaced it with a tooltip on the checkbox to keep the panel clean.
+- No import/export/keybind/profile behavior changed.

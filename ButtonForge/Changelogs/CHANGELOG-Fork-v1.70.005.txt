@@ -1,0 +1,4 @@
+ButtonForge v1.70.005
+
+- Fixed confirmations appearing behind the Macro Manager and added typed confirmation
+  for bulk deletion.

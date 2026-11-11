@@ -1,0 +1,7 @@
+v1.56.000 - center duplicate copy option
+
+- Tools > Duplicate now has a "Center new copy" checkbox.
+- When checked, Duplicate Bar places the new/replaced copy in the center of the screen instead of directly over the source bar.
+- When checked, Duplicate Group centers the copied stance-group pages as well.
+- Slash duplicate commands also accept -center on or -centercopy on.
+- No import, key-down, locked-drag, profile, stance, or visibility logic changed.

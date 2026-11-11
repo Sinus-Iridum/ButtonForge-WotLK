@@ -1,0 +1,8 @@
+v1.64.001 - OmniCC cooldown text integration
+
+- Adds Integrations > Cooldown Text option: Let OmniCC handle ButtonForge cooldown numbers.
+- Both BF native cooldown numbers and OmniCC integration remain off by default.
+- BF native cooldown numbers and OmniCC mode are mutually exclusive: enabling one disables the other.
+- ButtonForge marks its cooldown frames with noCooldownCount by default, then clears that flag only when OmniCC mode is enabled.
+- Hide DrDamage while cooldown number is active now also works with OmniCC mode when ButtonForge can track an active cooldown.
+- No OmniCC files are modified.

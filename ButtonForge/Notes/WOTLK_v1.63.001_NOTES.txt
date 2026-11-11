@@ -1,0 +1,7 @@
+v1.63.001 - Integrations tab polish
+
+- Renamed the external-addon tab from Compat to Integrations.
+- Moved Integrations after Tools in the tab order.
+- Slightly widened the standalone ButtonForge options frame so the longer tab name fits cleanly.
+- Audited tab labels and changed Stance to Stances for a better fit with the page contents.
+- No DrDamage, ABS, KBP, keybind, transfer, or bar behavior changed.

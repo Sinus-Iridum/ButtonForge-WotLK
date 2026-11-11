@@ -1,0 +1,5 @@
+ButtonForge v1.74.004
+
+- Fixed Game Menu, PvP, and Character actions to use native input handling.
+- Kept reordered buttons and custom keys tied to their intended actions and prevented
+  drag releases from opening menus.

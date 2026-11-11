@@ -1,0 +1,3 @@
+ButtonForge ALPHA7
+
+- Fixed slash-command registration and added /bf as a shortcut.

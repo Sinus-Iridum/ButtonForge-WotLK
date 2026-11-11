@@ -1,0 +1,3 @@
+ButtonForge v1.69.017
+
+- Made the Scope Map larger and easier to read with opaque panels and larger text.

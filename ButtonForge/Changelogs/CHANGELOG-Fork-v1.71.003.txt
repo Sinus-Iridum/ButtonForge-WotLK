@@ -1,0 +1,4 @@
+ButtonForge v1.71.003
+
+- Clarified inactive vehicle frames in probe reports and continued scanning when a
+  vehicle API is unavailable.

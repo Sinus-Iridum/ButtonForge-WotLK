@@ -1,0 +1,3 @@
+ButtonForge v1.67.002
+
+- Gave each color control its own row and aligned the font dropdowns.

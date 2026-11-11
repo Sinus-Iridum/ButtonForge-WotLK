@@ -1,0 +1,4 @@
+ButtonForge v1.65.000
+
+- Added label and countdown size controls, pixel-snapped text, and optional
+  OmniCC-style fallback numbers.

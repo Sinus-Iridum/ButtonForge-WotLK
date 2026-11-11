@@ -1,0 +1,4 @@
+ButtonForge v1.71.030
+
+- Added live widget status, a clear lock or unlock button, and a reset position
+  control.

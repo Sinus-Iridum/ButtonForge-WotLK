@@ -1,0 +1,4 @@
+ButtonForge v1.63.000
+
+- Added an integration tab with DrDamage controls, ActionBarSaver import, and optional
+  KeyBindingsProfiler bindings.

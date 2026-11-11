@@ -1,0 +1,3 @@
+ButtonForge ALPHA23
+
+- Fixed partially drawn edit boxes and added a focus highlight and select-on-focus.

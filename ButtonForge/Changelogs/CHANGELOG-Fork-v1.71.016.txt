@@ -1,0 +1,4 @@
+ButtonForge v1.71.016
+
+- Hid empty experimental control slots, locked new control bars by default, and
+  corrected the probe's version label.

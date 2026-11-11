@@ -1,0 +1,5 @@
+v1.54.001 - CTRL+SHIFT locked-drag no-cast hotfix
+
+- Holding CTRL+SHIFT on a locked ButtonForge button now suppresses the action click while starting a drag edit.
+- Fixes the v1.54.000 issue where dragging a spell/item from a locked button could also cast/use it, especially with key-down activation enabled.
+- No changes to profiles, stance groups, imports, visibility, or keybind assignment logic.

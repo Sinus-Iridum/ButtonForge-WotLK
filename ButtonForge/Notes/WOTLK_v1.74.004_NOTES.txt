@@ -1,0 +1,20 @@
+ButtonForge 1.74.004 (Original 0.9.4) - WotLK 3.3.5a / Interface 30300
+6 November 2026
+
+- BF Game Menu no longer calls the full Escape-key function from addon Lua.
+- PvP now uses its original native mouse handlers; it has no native OnClick.
+- Character/PvP/Game Menu use unchanged native handler pairs at click time.
+  Seven other menu entries retain secure native click delegation, including
+  the already corrected spellbook route.
+- Menu widgets keep their action identity when reordered. Custom keys for the
+  three mouse menus use native Blizzard binding commands through BF's scoped
+  header. Normal/Bonus keys and original/native menus remain independent.
+- Drag releases suppress menu actions; guards clear safely after combat/cancel.
+- Unchanged performance-marker positions are not rewritten.
+
+Run /reload. Test BF Game Menu, PvP, Character, Spellbook casting, reordered
+icons, custom menu keys and releasing a drag over the menu. Keyboard Escape
+keeps its original behavior. Metadata labels may need a full restart to refresh.
+461 isolated/native-function tests pass; all 44 Lua compile. Actual client
+Game Menu/paired-handler/combat/taint checks still require user confirmation.
+No saved profile, WTF, Bartender, KPack or SFKP changes.

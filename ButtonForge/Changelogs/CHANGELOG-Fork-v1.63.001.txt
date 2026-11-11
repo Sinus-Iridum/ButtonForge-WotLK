@@ -1,0 +1,4 @@
+ButtonForge v1.63.001
+
+- Renamed Compat to Integrations and moved it after Tools.
+- Adjusted the window width and Stances tab label.

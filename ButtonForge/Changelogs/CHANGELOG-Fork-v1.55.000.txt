@@ -1,0 +1,4 @@
+ButtonForge v1.55.000
+
+- Preserved an existing bar's layout when importing actions from Blizzard or
+  Bartender.

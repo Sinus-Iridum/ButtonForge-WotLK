@@ -1,0 +1,9 @@
+ButtonForge WotLK 3.3.5a v1.52.000 - exact bar positioning
+
+- Adds a Position section to the Bars tab.
+- Shows exact saved X / Left and Y / Top coordinates for the selected bar.
+- Adds Apply Position, Center H, Center V, Reset, and 1/10 pixel nudge buttons.
+- Bars tab scroll height increased to fit the new Position section plus advanced visibility controls.
+- Updated .toc version to 1.52.000.
+
+Coordinates use ButtonForge's original saved TOPLEFT scheme: X from the UI's left edge, Y from the UI's bottom edge.

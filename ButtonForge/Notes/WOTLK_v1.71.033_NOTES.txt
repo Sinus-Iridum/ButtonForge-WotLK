@@ -1,0 +1,12 @@
+ButtonForge WotLK 3.3.5a v1.71.033
+
+Vehicle Resource Widget behavior options
+
+- Added behavior toggles for the read-only Vehicle Resource Widget:
+  - Vehicles: On/Off
+  - Controls: On/Off
+  - Auto-hide: On/Off
+- Added matching slash controls under /bufo -vehiclewidget vehicles|controls|autohide.
+- General tab Vehicle Resource Widget section now shows behavior state in the status line and has behavior buttons.
+- If Auto-hide is disabled, the last active vehicle/control resource display can remain visible after the state ends until hidden manually.
+- Still read-only and safe: no action buttons, no keybind changes, no BonusBarA changes, no secure action changes, and no Blizzard/Bartender vehicle UI hiding.

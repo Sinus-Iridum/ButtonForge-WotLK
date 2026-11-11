@@ -1,0 +1,20 @@
+ButtonForge WotLK 3.3.5a v1.71.006
+
+Vehicle Cockpit preview
+
+* Added a lightweight display-only Vehicle Cockpit preview panel.
+* Shows detected vehicle source/name, HP/percent, optional power/resource, exit availability, bonus offset, and vehicle/bonus/possess action-source counts.
+* Keeps the cockpit preview data-only and non-invasive: it does not hide, move, or replace Blizzard/Bartender vehicle UI.
+* Added slash access for the preview: /bf vehiclecockpit, /bf cockpit, and /bf vpcockpit.
+* Added a Vehicle Cockpit launcher in the General tab and as a minimap-button action choice.
+* Clarified Highlight Frames as a diagnostic overlay by renaming the button to Diag Highlight, limiting it to key vehicle frames, and telling the user to use Copy Summary for data.
+* Kept full Vehicle / Possess Probe reports manual-only for performance safety.
+* Cleaned up Live Summary refresh behavior so event dirtiness now gates the 2-second throttled refresh instead of refreshing forever while idle.
+* Tightened vehicle/bonus action activity detection so button ID fallback is used only for full-report diagnostics, not for deciding whether the player is in a vehicle/special-control state.
+* Avoided a duplicate summary refresh when opening the probe frame.
+
+Validation notes
+
+* Lua syntax validation should be run on all Lua files before packaging.
+* Zip integrity should be checked after packaging.
+* Live WotLK 3.3.5a client testing remains required.

@@ -1,0 +1,3 @@
+ButtonForge v1.71.026
+
+- Gave compact mode its own layout to keep the health display readable.

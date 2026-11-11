@@ -1,0 +1,4 @@
+ButtonForge v1.69.013
+
+- Fixed profile and subprofile loads omitting saved cooldown colors and other display
+  settings.

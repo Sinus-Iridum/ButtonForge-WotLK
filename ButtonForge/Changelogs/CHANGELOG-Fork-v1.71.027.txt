@@ -1,0 +1,3 @@
+ButtonForge v1.71.027
+
+- Widened the full widget and simplified the footer for health-only vehicles.

@@ -1,0 +1,3 @@
+ButtonForge v1.60.000
+
+- Added full and layout-only bar transfer modes that can include keybinds.

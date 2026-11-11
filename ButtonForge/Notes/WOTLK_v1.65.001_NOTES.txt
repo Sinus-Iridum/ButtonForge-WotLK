@@ -1,0 +1,7 @@
+v1.65.001 - Button text style UI polish
+
+- Adds boxed value fields to General > Button Text Style so size numbers no longer float between +/- buttons.
+- Adds a tooltip for Sharper/pixel-snapped text positioning.
+- Increases the Integrations > Cooldown Text panel height so the OmniCC-like fallback checkbox stays clearly inside the panel.
+- Moves ActionBarSaver/KeyBindingsProfiler sections down slightly to match the larger cooldown panel.
+- Restores the keybind text default to a closer pre-v1.65 visual size. Existing v1.65.000 default value 10 is migrated to 15.

@@ -1,0 +1,8 @@
+ButtonForge WotLK 3.3.5a v1.71.024
+
+- Added ButtonForge_VehicleResourceWidget.lua.
+- This is a read-only vehicle/control resource widget only: no action buttons, no keybinds, no secure action changes, no bonus-bar manipulation, and no Blizzard/Bartender UI hiding.
+- Commands: /bufo -vehiclewidget show|hide|preview|on|off|lock|unlock|reset|scale <n>|status.
+- General GUI now offers Vehicle Resource and Resource Status buttons instead of the unsafe experimental Create/Repair Control Bar buttons.
+- Minimap action choices now include Open Vehicle Resource.
+- Vehicle / Control action-bar experiment remains disabled/removed from loading.

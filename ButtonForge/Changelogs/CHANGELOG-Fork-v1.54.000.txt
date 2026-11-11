@@ -1,0 +1,4 @@
+ButtonForge v1.54.000
+
+- Added an optional Ctrl+Shift drag override for editing locked buttons outside
+  combat.

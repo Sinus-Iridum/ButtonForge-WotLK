@@ -1,0 +1,27 @@
+ButtonForge 1.72.003 (Original 0.9.4) - 5 November 2026
+WotLK 3.3.5a / Interface 30300
+
+Pet spellbook drag hotfix
+- Observe the native pet spellbook pickup and retain its spellbook identity for BF drop/click handlers when the cursor APIs provide no payload.
+- Assign the learned pet ability as a spell button; do not create a Blizzard or BF macro for it.
+- Use the native pet spellbook name API and refresh its index cache before resolving a new assignment.
+- Preserve ordinary native cursor payloads, BF custom drags and displaced button actions.
+- Cancel tracking on cursor clear, replacement pickups, world clicks, pet/world changes, combat entry and native pet-grid cancellation. Avoid persistent polling and frame allocation per pickup.
+- Keep BF's empty-button grid active for the tracked pet drag.
+
+Validation
+- 209 passing Lua 5.1 model checks: 186 earlier checks and 23 frame-level drag/cancellation checks.
+- The reported empty-cursor receive/click scenarios fail on 1.72.002 and pass on this candidate in the isolated model.
+- All 36 Lua files compile; XML/include/TOC paths and 60 TGA streams pass. No live SavedVariables are written by development or installation.
+- Actual client dragging/casting and cancellation still require the user's test. The dedicated expanded Pet Bar is not included.
+
+Load and test
+1. Run /reload and verify Help shows ButtonForge 1.72.003 (0.9.4).
+2. Out of combat, unlock the destination BF buttons (or use the existing CTRL+SHIFT edit override). Drag Claw/Gnaw/Huddle/Leap from Spellbook > Pet onto an empty BF button.
+3. Verify the ability is assigned and casts without creating a macro. Check icon, tooltip and cooldown.
+4. Cancel a pickup with Escape or a right-click in the world, then click an empty BF button; it must stay empty.
+5. Check normal spell/item/BF macro dragging and swaps still work.
+Optional diagnostic while holding a pet ability: /run print(BFUtil.GetDraggedAction())
+It should identify a spell index and the pet book even when GetCursorInfo is empty.
+
+The incidental AUL stall warnings pasted during diagnosis were identified by the user as another add-on's background scan. They are excluded from this BF defect investigation.

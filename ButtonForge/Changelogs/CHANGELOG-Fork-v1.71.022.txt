@@ -1,0 +1,4 @@
+ButtonForge v1.71.022
+
+- Restricted experimental control bars to configuration mode and separated them from
+  ordinary Bonus Bars.

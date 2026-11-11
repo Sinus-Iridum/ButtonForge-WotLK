@@ -1,0 +1,15 @@
+ButtonForge WotLK 3.3.5a v1.70.009
+
+Macro Manager input/layout polish
+
+* Fixed Macro Manager input behavior current-combo labels so they refresh immediately after Capture, Default, or dropdown selection.
+* Added Quick combo dropdowns beside each Macro Manager input behavior row.
+* Reflowed Macro Manager input behavior row spacing so Capture/Default buttons align more cleanly with their labels.
+* Polished the theme dropdown separators to use plain disabled text rows: -- DARK THEMES -- and -- LIGHT THEMES --.
+* Expanded the standalone Macro Manager vertically and adjusted the folder panel controls.
+* Increased visible folder rows from 9 to 10.
+* Moved New/Child/Rename/Delete controls lower and slightly left so Delete no longer touches the panel border.
+* Increased visible macro rows from 10 to 12 and moved macro list controls lower.
+* Fixed a duplicated Raw Cache Paste button declaration left in the Macros tab code.
+
+Validation: Lua syntax checked with texlua loadfile and zip integrity tested during packaging.

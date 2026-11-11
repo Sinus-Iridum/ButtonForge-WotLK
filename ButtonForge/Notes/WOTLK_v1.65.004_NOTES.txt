@@ -1,0 +1,8 @@
+v1.65.004 - Bars text-style polish and optional ESC close
+
+- Adds General option: ESC closes ButtonForge GUI. It is off by default.
+- Renames the Import tab to Import/Export.
+- Slightly widens the standalone options frame so the longer tab label fits cleanly.
+- Realigns Bars > Button Text Style rows so labels, minus buttons, boxed values, and plus buttons share the same row baseline.
+- Raises the value text inside the boxed fields slightly for better vertical centering.
+- No cooldown, OmniCC, DrDamage, ABS, or KBP behavior changes.

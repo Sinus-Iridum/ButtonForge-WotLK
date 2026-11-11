@@ -1,0 +1,4 @@
+ButtonForge ALPHA43
+
+- Added a Repair tab with restore points, layout scans, and tools for broken bars and
+  stance groups.

@@ -1,0 +1,9 @@
+ButtonForge WotLK 3.3.5a alpha39
+
+Based on alpha38.
+
+Changes:
+- Fixes duplicated/new bars showing only the blue/purple backdrop with no clickable buttons while configuring.
+- Configure mode now forces each bar's secure ButtonFrame to use a plain "show" visibility driver.
+- Live mode still restores the real stance/bonus/vehicle/visibility driver normally.
+- No bar texture, backdrop, contrast, or layer experiments were reintroduced.

@@ -1,0 +1,11 @@
+ButtonForge WotLK 3.3.5a v1.71.005
+
+Vehicle / Possess Probe performance safety and title polish
+
+* Changed the main ButtonForge GUI title to show the addon version in parentheses.
+* Made Vehicle / Possess Probe opening use the lighter summary view instead of a full recursive report.
+* Renamed Live Probe to Live Summary and throttled live updates to reduce FPS spikes during vehicle/actionbar event bursts.
+* Vehicle/actionbar events now mark the live summary dirty instead of immediately rebuilding the report.
+* Full vehicle reports remain available through Copy Full and are still manual/deep scans.
+* Improved active vehicle detection for Warmane-style states where UnitHasVehicleUI may be late or false while vehicle HP/resource/button data already exists.
+* Clarified the legacy computed bonus-slot section so vehicle button action attributes are treated as the preferred source on this client.

@@ -1,0 +1,10 @@
+v1.59.005 - SavedVariables empty-global failsafe
+
+- Adds an emergency auto-recovery guard for account/global SavedVariables.
+- If ButtonForgeGlobalProfiles loads empty while the character still has ButtonForge bars, BF creates a profile named:
+  AUTO-RECOVERY - CharacterName - DD/MM/YYYY HH:MM
+- Also stores an internal key like AUTO_RECOVERY_CharacterName_YYYY-MM-DD_HHMMSS.
+- Marks the profile with Recovery=true and records the recovery reason/build.
+- Keeps only the latest 5 AUTO-RECOVERY profiles.
+- Adds manual slash command: /bufo -autorecovery
+- Does not restore older profiles that were already overwritten; it prevents a future empty-global save from being catastrophic.

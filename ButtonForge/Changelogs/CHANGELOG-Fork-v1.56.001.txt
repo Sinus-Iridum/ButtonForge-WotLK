@@ -1,0 +1,4 @@
+ButtonForge v1.56.001
+
+- Kept the Ctrl+Shift edit permission active through the drop so locked buttons
+  receive actions reliably.

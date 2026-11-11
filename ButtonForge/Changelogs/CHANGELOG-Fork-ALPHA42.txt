@@ -1,0 +1,4 @@
+ButtonForge ALPHA42
+
+- Fixed imported spell resolution and added separate raw Blizzard and visible Blizzard
+  or Bartender import modes.

@@ -1,0 +1,5 @@
+v1.52.003 - icon crop polish
+
+- Crops normal spell/item/macro/mount icons slightly using texture coordinates.
+- Reduces black seams/rough icon edges that become visible at small bar scale or UI scale 0.80.
+- Does not change button frames, borders, layers, profiles, imports, stance groups, visibility, or keybind logic.

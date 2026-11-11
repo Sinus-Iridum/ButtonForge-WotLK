@@ -1,0 +1,4 @@
+ButtonForge v1.70.002
+
+- Added a standalone Macro Manager with a folder tree, interactive macro list, and
+  larger editor.

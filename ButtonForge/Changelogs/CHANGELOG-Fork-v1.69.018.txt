@@ -1,0 +1,3 @@
+ButtonForge v1.69.018
+
+- Fixed the Scope Map background covering its search results.

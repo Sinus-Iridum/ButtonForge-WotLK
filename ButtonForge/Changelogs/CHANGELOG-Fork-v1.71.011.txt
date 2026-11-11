@@ -1,0 +1,3 @@
+ButtonForge v1.71.011
+
+- Fixed a probe load-order error when checking control spells.

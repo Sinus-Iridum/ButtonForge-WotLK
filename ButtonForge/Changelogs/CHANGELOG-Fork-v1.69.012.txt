@@ -1,0 +1,4 @@
+ButtonForge v1.69.012
+
+- Added subprofiles with independent layout snapshots and save, load, template, copy,
+  and rename controls.

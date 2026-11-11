@@ -1,0 +1,3 @@
+ButtonForge v1.71.014
+
+- Fixed Mind Control being misclassified as pet control in the probe.

@@ -1,0 +1,9 @@
+ButtonForge WotLK 3.3.5a v1.71.002
+
+General tab dropdown hotfix
+
+* Re-styled Full UI dropdown list frames with an opaque high-layer tooltip-style backdrop so long combo lists no longer appear darkened/transparent behind the ButtonForge UI.
+* Raised dropdown lists and their backdrop frames above the main ButtonForge window while open.
+* Fixed the General > Minimap button Action dropdown so choosing a new action no longer snaps back/freezes on the current saved assignment before Add / Update is pressed.
+* Preserves the pending selected Action while you are choosing it, then clears the pending state after Add / Update, Remove, Reset Defaults, or changing the selected click combo.
+* Vehicle / Possess Probe remains probe-only; this patch does not hide or replace Blizzard vehicle art.

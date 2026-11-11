@@ -1,0 +1,12 @@
+ButtonForge 3.3.5a alpha13
+
+Added on top of alpha12:
+- /bufo -bar <name/#> -macrotext on/off
+- /bufo -bar <name/#> -keybindtext on/off
+- /bufo -bar <name/#> -gap <0-64>
+- /bufo -bar <name/#> -info
+
+Implementation notes:
+- Macro text and keybind text are per-bar display options and save into ButtonForgeSave.Bars, so profiles preserve them.
+- Gap is saved as ButtonGap per bar and reapplied after load, row/column changes, and scale changes.
+- The WotLK base still has some global spacing math internally, so alpha13 reapplies per-bar gap after those operations rather than fully rewriting the old 0.9.4 layout code.

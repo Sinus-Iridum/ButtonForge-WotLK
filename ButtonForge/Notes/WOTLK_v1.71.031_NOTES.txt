@@ -1,0 +1,16 @@
+ButtonForge WotLK 3.3.5a v1.71.031
+
+Saved-data guard hotfix after v1.71.030.
+
+Changes:
+- Fixed a startup/profile-load crash in Util.UpdateSavedData where a partial saved table could make ButtonForgeSave.Version or VersionMinor nil, causing: attempt to compare nil with number.
+- Fixed bar creation/profile actions crashing in Util.NewBar when ButtonForgeSave.Bars was missing, causing: bad argument #1 to 'insert' (table expected, got nil).
+- Added Util.EnsureSavedDataShape() to normalize ButtonForgeSave without changing valid bar data.
+- Added defensive saved-bar-table checks before create-bar, bonus-bar, stance-page creation, and preset creation paths.
+- Kept v1.71.030's General tab Vehicle Resource Widget section and all read-only vehicle widget behavior unchanged.
+
+Safety:
+- No action-button replacement work.
+- No keybind changes.
+- No BonusBarA changes.
+- No Blizzard/Bartender vehicle UI hiding.

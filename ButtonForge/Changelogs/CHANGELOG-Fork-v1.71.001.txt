@@ -1,0 +1,3 @@
+ButtonForge v1.71.001
+
+- Fixed a WotLK compatibility error in the probe's report field.

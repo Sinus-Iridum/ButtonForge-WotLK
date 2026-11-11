@@ -1,0 +1,4 @@
+ButtonForge v1.70.010
+
+- Fixed Macro Manager undo and redo and kept the combination controls in sync after
+  changes.

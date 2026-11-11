@@ -1,0 +1,6 @@
+ButtonForge v1.74.000
+
+- Added independent ButtonForge Pet, Stance, Micro Menu, and Bag bars alongside
+  optional Blizzard widget customization.
+- Added Pet Workshop layouts, learned-ability pins, autocast indicators, and pet
+  status.

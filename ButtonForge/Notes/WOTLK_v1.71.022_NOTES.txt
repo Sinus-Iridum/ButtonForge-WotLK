@@ -1,0 +1,12 @@
+ButtonForge WotLK 3.3.5a v1.71.022
+
+Safety hard-quarantine for the experimental Vehicle / Control bar.
+
+- The Vehicle / Control bar is now hidden outside ButtonForge edit/config mode.
+- It uses an unconditional secure hide driver instead of vehicle/possess conditions.
+- It is no longer marked as a normal ButtonForge BonusBar, avoiding bonus-bar repair/show behaviour.
+- Existing Vehicle / Control bars are repaired into hard-disabled display-only state.
+- Existing Vehicle / Control keybinds are backed up and removed.
+- The old probe/detection logic remains intact for future resource/widget work.
+
+Reason: v1.71.021 could still let the experimental bar appear during normal combat on this client/fork, which is not safe for ESDF/R keybind users.

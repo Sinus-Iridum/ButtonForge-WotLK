@@ -1,0 +1,5 @@
+ButtonForge 3.3.5a alpha26 - stance group drag
+
+- Dragging any stance-managed ButtonForge page now moves every page in the same stance group by the same delta.
+- Example: moving Extra1-MoonkinTree also moves Extra1, Extra1-Bear, Extra1-Cat, Extra1-Travel, etc.
+- This is only applied outside combat and keeps the existing /bufo -stancealign command as a manual repair/align option.

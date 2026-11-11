@@ -1,0 +1,4 @@
+ButtonForge ALPHA34
+
+- Repaired Bonus Bar action slots and removed duplicate vehicle-exit and
+  possess-cancel buttons.

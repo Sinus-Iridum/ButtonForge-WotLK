@@ -1,0 +1,4 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <!-- Own menu buttons retain tooltips while level-gated, like FrameXML. -->
+    <CheckButton name="ButtonForgeMicroMotionTemplate" inherits="SecureActionButtonTemplate" virtual="true" motionScriptsWhileDisabled="true"/>
+</Ui>

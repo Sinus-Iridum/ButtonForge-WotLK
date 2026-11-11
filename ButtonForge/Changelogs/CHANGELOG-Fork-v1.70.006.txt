@@ -1,0 +1,4 @@
+ButtonForge v1.70.006
+
+- Fixed menu and tooltip layering, improved macro drag visibility, and refined
+  scrolling and theme selection.

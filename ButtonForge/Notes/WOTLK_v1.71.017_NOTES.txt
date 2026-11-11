@@ -1,0 +1,10 @@
+ButtonForge WotLK 3.3.5a v1.71.017
+
+Vehicle / Control bar visibility hotfix
+
+- Fixed the new Vehicle / Control bar staying visible in normal world state after creation.
+- Existing Vehicle / Control bars are now auto-repaired from v1.71.016 to v1.71.017 on login/reload.
+- The helper now unregisters/re-registers the secure visibility driver for the control bar and also does an out-of-combat immediate hide/show refresh.
+- Control bar is forced visible while ButtonForge edit/configure mode is open, but hidden outside vehicle/bonusbar:5/possess states in normal live mode.
+- Bonusaction placeholder numbers are hidden outside bonusbar:5 for control-bar bonusaction buttons marked HideEmptyBonusAction.
+- Added /bufo -controlbarstatus to report control-bar active reason, current shown state, and driver text.

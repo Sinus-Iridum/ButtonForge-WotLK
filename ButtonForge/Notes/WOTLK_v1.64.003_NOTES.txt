@@ -1,0 +1,6 @@
+v1.64.003 - Cooldown text warning/wording polish
+
+- Clearer chat warning when enabling BF native cooldown numbers automatically disables OmniCC mode.
+- Clearer chat warning when enabling OmniCC mode automatically disables General > BF native cooldown numbers.
+- Clarifies in the UI that OmniCC tiny-button fallback is not both modes being fully enabled; it is BF drawing fallback text only where OmniCC would hide the countdown.
+- No cooldown behavior changes.

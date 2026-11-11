@@ -1,0 +1,3 @@
+ButtonForge v1.59.004
+
+- Fixed a Lua error when moving the keybind scrollbar.

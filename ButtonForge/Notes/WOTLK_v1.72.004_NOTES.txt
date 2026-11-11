@@ -1,0 +1,27 @@
+ButtonForge 1.72.004 (Original 0.9.4) - 5 November 2026
+WotLK 3.3.5a / Interface 30300
+
+Native pet-bar drag support
+- Drag Attack, Follow, Stay, Aggressive, Defensive and Passive from the native/Bartender pet bar onto ordinary BF buttons.
+- Native commands retain their identity when the original pet bar is reordered. They use fixed secure command text internally; no Blizzard macro slot or BF Macro Library entry needs to be created.
+- Drag learned pet abilities from that bar as normal pet-spell buttons, retaining the existing spell icon, tooltip and cooldown path. The 1.72.003 pet-spellbook cursor support remains included.
+- Capture the outgoing native action from a shared ten-slot snapshot, including clients whose cursor APIs return no information and pickups that remove the source before post-hooks run.
+- Copy the action into BF. If the native pickup removed its source, return it only while the source remains empty. Preserve other native slot contents and displaced BF actions.
+- Retain command icons/tooltips, current-pet active state and usability feedback. Batch native pet events without a permanent polling timer or a frame per pickup.
+- Respect BF locking/combat restrictions and cancel stale tracking on native cancellation, replacement pickups, pet/world changes and combat entry.
+
+Validation
+- 239 Lua 5.1 model checks pass: 209 retained checks and 30 native pet-action scenarios.
+- Attack, Passive and learned-ability receive-handler reproductions fail on 1.72.003 and pass on 1.72.004 in the model.
+- All 36 Lua modules compile. XML/include/TOC and 60 TGA streams pass; runtime package contains 260 files.
+- These checks do not establish actual WoW secure casting, combat/taint behavior or input handling. Client confirmation remains pending.
+
+Load and test
+1. Run /reload; Help should show ButtonForge 1.72.004 (0.9.4).
+2. Out of combat, unlock the BF destination. Drag Attack from BT4PetButton1, an ability such as Gnaw from the middle pet buttons, and Passive from BT4PetButton10 onto separate empty BF buttons.
+3. Confirm each assignment, its tooltip and its action when clicked. Check the original pet bar still has its actions.
+4. Reload once more to confirm assignments persist. Check the pet ability cooldown, pet dismissal/return, and command active/grey state.
+5. Cancel a pickup and verify an empty BF slot remains empty. Check one ordinary spell/item/BF macro swap.
+
+This release enables pet actions on ordinary BF buttons. The dedicated expanded Pet Bar, autocast interface, Stance Bar and Micro Menu remain separate roadmap work.
+No developer or installation tool writes WTF SavedVariables, Bartender source, KPack or SFKP settings. The user's unrelated background-scan stalls remain excluded from this defect.

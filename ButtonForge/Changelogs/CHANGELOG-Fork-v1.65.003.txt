@@ -1,0 +1,4 @@
+ButtonForge v1.65.003
+
+- Aligned the Bars text-size controls and fixed a possible Lua error when resolving
+  the keybind font.

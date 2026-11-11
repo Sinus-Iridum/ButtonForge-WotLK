@@ -1,0 +1,3 @@
+ButtonForge ALPHA28
+
+- Added toolbar buttons to open settings and delete a whole stance group.

@@ -1,0 +1,19 @@
+ButtonForge WotLK 3.3.5a v1.70.004
+
+Macro Manager mega polish
+
+* Rebuilt the Macro Manager layout to avoid overlapping controls and unusable paste fields.
+* Removed the compact-tab macro-body warning text.
+* Reworked folder controls with clear Up/Down labels instead of unsupported glyph buttons.
+* Added nested folder support through slash-style folder paths, including child folder creation.
+* Added Delete All macros with a two-step confirmation and required DELETE ALL typed confirmation.
+* Reworked raw macros-cache.txt paste area so the paste box is usable and import has confirmation.
+* Added confirmation prompts for Blizzard, SuperDuperMacro, MacroBank, raw cache, and string imports.
+* Improved drag icon layering so dragged BF macro icons stay visible above the Macro Manager.
+* Reworked the icon picker sizing/layering and kept search/category filters.
+* Choose Icon resets the icon picker to its default centered position.
+
+Validation notes
+
+* Syntax checked all Lua files with loadfile via texlua.
+* Zip integrity tested after packaging.

@@ -1,0 +1,3 @@
+ButtonForge v1.71.018
+
+- Fixed a crash when hiding empty experimental control buttons.

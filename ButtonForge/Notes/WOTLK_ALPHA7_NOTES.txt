@@ -1,0 +1,14 @@
+ButtonForge WotLK alpha7 notes
+
+Changed from alpha6:
+- Re-registered slash commands with a unique SlashCmdList key.
+- Added /bf as an extra alias.
+- Added ButtonForge_Slash.lua as a small fallback slash registrar.
+- Exposed ButtonForge_BufoSlashHandler from ButtonForge_UserFunctions.lua.
+
+Test after /reload:
+/bufo -help
+/buttonforge -help
+/bf -help
+/bufo -list
+/bufo -createbar Test

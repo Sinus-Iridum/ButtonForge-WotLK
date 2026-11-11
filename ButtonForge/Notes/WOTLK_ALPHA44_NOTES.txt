@@ -1,0 +1,1 @@
+Alpha44 safety polish: stance group mode locks, auto-backups before risky actions, setup/keybind reports, clear unsafe keybind conflicts, and Help tab.

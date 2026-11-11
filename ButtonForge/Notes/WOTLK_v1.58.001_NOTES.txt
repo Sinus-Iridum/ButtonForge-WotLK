@@ -1,0 +1,8 @@
+v1.58.001 - live button visual refresh hotfix
+
+- Adds a hard Refresh Buttons repair pass that re-syncs live button frames from saved button slots.
+- Automatically refreshes live button visuals after profile loads, bar rebuilds, BF keybind profile loads/clears, and login/spec-keybind startup.
+- Adds slash helpers: /bufo -refreshframes, /bufo -refreshbuttons, /bufo -refreshvisuals.
+- Adds Repair tab > Refresh Buttons.
+- Intended to fix stale black/empty-looking button frames that correct themselves after reloading the same profile.
+- No saved bar layout, stance, visibility, import/export, or global keybind behavior changed.

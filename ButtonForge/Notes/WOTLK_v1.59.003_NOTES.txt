@@ -1,0 +1,7 @@
+v1.59.003 - embedded keybind GUI scrollbar polish
+
+- Widens the standalone ButtonForge Keybinds window.
+- Moves the scrollbar inside the window/list area instead of leaving it hanging outside the panel.
+- Replaces the faux decorative scrollbar behavior with a synced embedded slider.
+- Mouse-wheel, row-button wheel, and scrollbar dragging now use the same offset.
+- Only affects the standalone ButtonForge Keybind GUI.

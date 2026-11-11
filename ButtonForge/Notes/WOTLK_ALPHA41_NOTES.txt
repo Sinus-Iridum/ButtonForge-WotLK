@@ -1,0 +1,1 @@
+Alpha41: Stance group rebuild safety. Create/Update Pages now treats a stance group as one active mode only, pruning off-mode or duplicate stance pages when rebuilding. This prevents stress-test mixes like DK and Druid pages sharing the same group/stance drivers and leaving visible shells with hidden buttons.

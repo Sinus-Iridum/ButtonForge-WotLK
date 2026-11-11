@@ -1,0 +1,5 @@
+ButtonForge v1.69.002
+
+- Added the first real per-spec bar-content layer in the Dual Spec tab.
+- Added a Button contents dropdown beside the existing Visibility dropdown.
+- Added a Spec-specific buttons panel with:.

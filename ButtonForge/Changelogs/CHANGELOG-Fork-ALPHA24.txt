@@ -1,0 +1,3 @@
+ButtonForge ALPHA24
+
+- Added profile-to-profile bar transfers with full and layout-only copy modes.

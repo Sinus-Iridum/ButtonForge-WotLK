@@ -1,0 +1,23 @@
+ButtonForge 1.74.002 (Original 0.9.4) - WotLK 3.3.5a / Interface 30300
+6 November 2026
+
+- Complete original Micro tooltips, including Game Menu latency/FPS/addon memory.
+- Drag insertion order for BF Pet/Stance/Micro/Bags. Green insertion cue; saved per
+  pet layout / stance class. Set rows to arrange groups of transformations.
+- Blizzard Frames > Pet Workshop > Arrange pet buttons, or BF Bars > choose a
+  bar > Arrange buttons. Escape cancels. Lock action dragging when finished.
+- Dragging never creates pins. Clear all pins / Undo clear pins are explicit.
+  Spellbook pinning does not move or duplicate a learned ability.
+- Alt-drag exports a native pet action; Ctrl-drag picks up an equipped bag.
+- Skip unchanged pet cooldown/icon/color/checked writes; native-sized autocast
+  shine and continuous original animator, with hidden/disabled cleanup.
+- Notifications, native artwork, bindings, tooltips and actions follow reordered
+  entries. Menu pulse stop/restart registration is corrected.
+- New independent BF Vehicle Passengers in BF Bars: map/list, occupant labels,
+  tooltips, empty-seat switching and permission-checked eject options.
+  Original passenger mover remains in Native Movers; default hiding is separate.
+
+Restart the game once to load the new TOC files. No profile reset is needed.
+426 isolated Lua/native-function checks pass; 44 Lua compile, 6 XML, 60 TGA.
+Not yet tested in the actual game: animation smoothness, drag/drop, secure combat
+behavior, Bartender coexistence and real vehicle/server interactions.

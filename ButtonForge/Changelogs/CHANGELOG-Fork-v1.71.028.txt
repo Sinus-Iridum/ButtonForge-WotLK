@@ -1,0 +1,4 @@
+ButtonForge v1.71.028
+
+- Added a clean sample preview and exposed preview, layout, and lock controls in
+  settings.

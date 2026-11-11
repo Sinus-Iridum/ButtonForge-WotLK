@@ -1,0 +1,7 @@
+ButtonForge WotLK 3.3.5a v1.71.001
+
+Vehicle / Possess Probe compatibility hotfix
+
+* Fixed a WotLK 3.3.5a compatibility error in the Vehicle / Possess Probe report edit box.
+* Replaced the unsupported EditBox:GetNumLines() call with a safe newline counter.
+* No vehicle art hiding/replacement behavior was added; this remains a probe-only diagnostic patch.

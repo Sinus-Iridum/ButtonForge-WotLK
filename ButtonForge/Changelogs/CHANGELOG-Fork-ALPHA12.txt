@@ -1,0 +1,3 @@
+ButtonForge ALPHA12
+
+- Fixed a crash when dragging bars with the alignment assistant.

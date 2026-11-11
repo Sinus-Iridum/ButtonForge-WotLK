@@ -1,0 +1,4 @@
+ButtonForge ALPHA50
+
+- Fixed flying mounts appearing usable in no-fly areas and refreshed mount usability
+  after zone changes.
