@@ -5096,9 +5096,9 @@ end
 
 local function BF_UI_CreateBackdropFrame()
     local f = CreateFrame("Frame", "ButtonForgeFullUIFrame", UIParent);
-    f:SetWidth(990);
     f:SetHeight(650);
     f:SetPoint("CENTER");
+    f:SetClampedToScreen(true);
     -- Keep the standalone GUI above Blizzard's Interface Options frame.
     f:SetFrameStrata("FULLSCREEN_DIALOG");
     f:SetFrameLevel(100);
@@ -5135,9 +5135,17 @@ local function BF_UI_CreateBackdropFrame()
 end
 
 
-local function BF_UI_CreateScrollablePage(parent, name, contentHeight)
+local function BF_UI_FitStandaloneGUI(frame)
+    local screenWidth, screenHeight = UIParent:GetWidth(), UIParent:GetHeight();
+    local screenPadding = 16;
+    if screenWidth <= screenPadding or screenHeight <= screenPadding then return; end
+    local scale = math.min(1, (screenWidth - screenPadding) / frame:GetWidth(), (screenHeight - screenPadding) / frame:GetHeight());
+    if frame:GetScale() ~= scale then frame:SetScale(scale); end
+end
+
+local function BF_UI_CreateScrollablePage(parent, name, contentHeight, pageTop)
     local page = CreateFrame("Frame", nil, parent);
-    page:SetPoint("TOPLEFT", parent, "TOPLEFT", 28, -100);
+    page:SetPoint("TOPLEFT", parent, "TOPLEFT", 28, -pageTop);
     page:SetPoint("BOTTOMRIGHT", parent, "BOTTOMRIGHT", -28, 24);
     page:Hide();
 
@@ -5194,7 +5202,9 @@ local function BF_UI_BuildStandaloneGUI()
         { key = "Help",     label = "Help",         width = 48 },
         { key = "Commands", label = "Commands",     width = 78 },
     };
-    local tabX, tabY = 18, -34;
+    local tabInset, tabGap, tabTop, tabHeight = 18, 6, 34, 24;
+    local pageTop = tabTop + tabHeight + 16;
+    local tabX = tabInset;
     for i = 1, #tabDefs do
         local def = tabDefs[i];
         local name = def.key;
@@ -5202,59 +5212,66 @@ local function BF_UI_BuildStandaloneGUI()
         local width = def.width or 64;
         local b = CreateFrame("Button", "ButtonForgeFullUITab"..tostring(i), f, "UIPanelButtonTemplate");
         b:SetWidth(width);
-        b:SetHeight(24);
-        if i == 9 then tabX, tabY = 18, -60; end
-        b:SetPoint("TOPLEFT", f, "TOPLEFT", tabX, tabY);
-        tabX = tabX + width + 6;
+        b:SetHeight(tabHeight);
+        b:SetPoint("TOPLEFT", f, "TOPLEFT", tabX, -tabTop);
+        tabX = tabX + width + tabGap;
         b:SetText(label);
         b:SetScript("OnClick", function() BF_UI_ShowTab(name); end);
         UI.tabs[name] = b;
+    end
+    f:SetWidth(tabX - tabGap + tabInset);
 
+    for _, def in ipairs(tabDefs) do
+        local name = def.key;
         if name == "General" then
-            local page, content = BF_UI_CreateScrollablePage(f, name, 1205);
+            local page, content = BF_UI_CreateScrollablePage(f, name, 1205, pageTop);
             UI.pages[name] = page;
             UI.pageContents[name] = content;
         elseif name == "Profiles" then
-            local page, content = BF_UI_CreateScrollablePage(f, name, 940);
+            local page, content = BF_UI_CreateScrollablePage(f, name, 940, pageTop);
             UI.pages[name] = page;
             UI.pageContents[name] = content;
         elseif name == "Macros" then
-            local page, content = BF_UI_CreateScrollablePage(f, name, 1360);
+            local page, content = BF_UI_CreateScrollablePage(f, name, 1360, pageTop);
             UI.pages[name] = page;
             UI.pageContents[name] = content;
         elseif name == "Tools" then
-            local page, content = BF_UI_CreateScrollablePage(f, name, 1140);
+            local page, content = BF_UI_CreateScrollablePage(f, name, 1140, pageTop);
             UI.pages[name] = page;
             UI.pageContents[name] = content;
         elseif name == "Compat" then
-            local page, content = BF_UI_CreateScrollablePage(f, name, 900);
+            local page, content = BF_UI_CreateScrollablePage(f, name, 900, pageTop);
             UI.pages[name] = page;
             UI.pageContents[name] = content;
         elseif name == "Blizzard" then
-            local page, content = BF_UI_CreateScrollablePage(f, name, 1460);
+            local page, content = BF_UI_CreateScrollablePage(f, name, 1460, pageTop);
             UI.pages[name] = page;
             UI.pageContents[name] = content;
         elseif name == "Bars" then
-            local page, content = BF_UI_CreateScrollablePage(f, name, 1500);
+            local page, content = BF_UI_CreateScrollablePage(f, name, 1500, pageTop);
             UI.pages[name] = page;
             UI.pageContents[name] = content;
         elseif name == "DualSpec" then
-            local page, content = BF_UI_CreateScrollablePage(f, name, 1230);
+            local page, content = BF_UI_CreateScrollablePage(f, name, 1230, pageTop);
             UI.pages[name] = page;
             UI.pageContents[name] = content;
         elseif name == "Import" then
-            local page, content = BF_UI_CreateScrollablePage(f, name, 920);
+            local page, content = BF_UI_CreateScrollablePage(f, name, 920, pageTop);
             UI.pages[name] = page;
             UI.pageContents[name] = content;
         else
             local page = CreateFrame("Frame", nil, f);
-            page:SetPoint("TOPLEFT", f, "TOPLEFT", 28, -100);
+            page:SetPoint("TOPLEFT", f, "TOPLEFT", 28, -pageTop);
             page:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -28, 24);
             page:Hide();
             UI.pages[name] = page;
             UI.pageContents[name] = page;
         end
     end
+
+    BF_UI_FitStandaloneGUI(f);
+    f:RegisterEvent("DISPLAY_SIZE_CHANGED");
+    f:SetScript("OnEvent", BF_UI_FitStandaloneGUI);
 
     BF_UI_BuildGeneral(UI.pageContents.General);
     BF_UI_BuildCompatibility(UI.pageContents.Compat);
@@ -5276,7 +5293,8 @@ local function BF_UI_BuildStandaloneGUI()
     BF_UI_BuildHelp(UI.pageContents.Help);
     BF_UI_BuildCommands(UI.pageContents.Commands);
 
-    f:SetScript("OnShow", function()
+    f:SetScript("OnShow", function(self)
+        BF_UI_FitStandaloneGUI(self);
         BF_UI_ApplyEscapeCloseSetting();
         ButtonForge_FullUI_Refresh();
         BF_UI_ShowTab(UI.tab or "General");

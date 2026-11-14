@@ -1,0 +1,5 @@
+ButtonForge v1.75.002
+
+- Put all 14 main tabs on one row. The settings window fits the tabs with
+  equal side margins and scales down when the available screen area is smaller.
+- Moved the page content up to use the space freed by the second tab row.
