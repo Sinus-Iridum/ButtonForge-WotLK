@@ -1,0 +1,6 @@
+ButtonForge WotLK 3.3.5a - Fork v1.75.001
+Original ButtonForge v0.9.4 (Massiner of Nathrezim)
+
+- Fixed pet command tooltips that showed unrelated spells such as Word of
+  Recall (OLD). Commands show their localized names, assigned keys and any
+  help text provided by the client. Learned pet spells still show spell details.

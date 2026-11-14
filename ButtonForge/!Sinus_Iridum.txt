@@ -3,6 +3,11 @@ Maintainer: Sinus_Iridum
 GitHub profile: https://github.com/Sinus-Iridum
 Project page: https://github.com/Sinus-Iridum/ButtonForge-WotLK
 
+v1.75.001
+- Fixed pet command tooltips that showed unrelated spells such as Word of
+  Recall (OLD). Commands show their localized names, assigned keys and any
+  help text provided by the client. Learned pet spells still show spell details.
+
 v1.75.000
 - Added saved details for unavailable player spells, pet abilities, items,
   macros, equipment sets, mounts and companion pets. General has a separate

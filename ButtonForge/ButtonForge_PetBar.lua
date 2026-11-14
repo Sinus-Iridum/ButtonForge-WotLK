@@ -102,11 +102,23 @@ local function Current(Entry)
     elseif Entry.Kind=="command" then return P.Tokens[Entry.Command[2]];
     else return P.ByKey[Entry.Key];end
 end
+local function PetKey(C,E)
+    return C.Keys[E.Key] or (E.Kind=="slot" and GetBindingKey("BONUSACTIONBUTTON"..E.Slot));
+end
 local function PetTooltip(Self)
     local E=Self.PetEntry;local Live=Current(E);
     if E.Kind=="spell" and not Live and not Util.ShouldShowMissingTooltip("petAbilities") then return;end
     GameTooltip:SetOwner(Self,"ANCHOR_RIGHT");
-    if E.Kind=="slot" and Live and Live.Name and GameTooltip.SetPetAction then GameTooltip:SetPetAction(E.Slot);
+    -- Native command slots report tokens. SetPetAction is for actual abilities.
+    local Token=E.Kind=="command" and E.Command[2] or Live and Live.Token and Live.Name;
+    if Token then
+        local Title=_G[Token] or E.Name or Token;
+        local Key=PetKey(S.Config(Self.BFBar),E);
+        if Key and Key~="" then Title=Title.." ("..GetBindingText(Key,"KEY_")..")";end
+        GameTooltip:SetText(Title,1,1,1);
+        local Subtext=Live and Live.Rank; -- GetPetActionInfo returns command help in this field.
+        if Subtext and Subtext~="" then GameTooltip:AddLine(Subtext,.5,.5,.5,true);end
+    elseif E.Kind=="slot" and Live and Live.Name and GameTooltip.SetPetAction then GameTooltip:SetPetAction(E.Slot);
     elseif E.Kind=="spell" and Live and GameTooltip.SetSpell then GameTooltip:SetSpell(Live.Index,BOOKTYPE_PET or "pet");
     else GameTooltip:SetText(Self.Label or "Empty pet slot");end
     if E.Kind=="spell" and not Live then GameTooltip:AddLine("Saved pet ability: unavailable on the current pet.",1,.5,.2,true);end
@@ -227,7 +239,7 @@ function P.Paint(OnlyRange)
             end
             Show(W.Auto,Allowed and not Enabled);Show(W.AutoOn,Enabled);
             Shine(W,Enabled and C.AutoShine and B.Frame:IsVisible());
-            local Key=C.Keys[E.Key] or (E.Kind=="slot" and GetBindingKey("BONUSACTIONBUTTON"..E.Slot));W.HotKey:SetText(C.Hotkeys and S.KeyLabel(Key) or "");
+            W.HotKey:SetText(C.Hotkeys and S.KeyLabel(PetKey(C,E)) or "");
         end
     end
     if not OnlyRange then UnitInfo(B,C);end

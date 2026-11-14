@@ -1,0 +1,5 @@
+ButtonForge v1.75.001
+
+- Fixed pet command tooltips that showed unrelated spells such as Word of
+  Recall (OLD). Commands show their localized names, assigned keys and any
+  help text provided by the client. Learned pet spells still show spell details.
