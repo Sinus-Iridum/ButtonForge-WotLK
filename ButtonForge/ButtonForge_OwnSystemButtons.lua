@@ -27,6 +27,24 @@ local Newbie={"CHARACTER","SPELLBOOK","TALENTS","ACHIEVEMENT","QUESTLOG","SOCIAL
 local function MenuButton(B,Index)
     for i=1,(B.Count or 0) do if B.Buttons[i].MenuIndex==Index then return B.Buttons[i];end end
 end
+local function UpdateDungeonEye()
+    local Bar = S.Bars.Micro;
+    local Button = Bar and Bar.MenuWidgets and Bar.MenuWidgets.dungeons;
+    if not Button or not Button.DungeonEye then return; end
+
+    local Mode = Bar.Active and Button:IsVisible() and Button:IsEnabled() and GetLFGMode();
+    local Active = Mode == "queued" or Mode == "rolecheck" or Mode == "proposal";
+    local Eye = Button.DungeonEye;
+    if (Eye:IsShown() and true or false) == Active and Eye.QueueMode == Mode then return; end
+    Eye.QueueMode = Mode;
+    if Active then
+        Eye:Show();
+        if Mode == "proposal" then EyeTemplate_StopAnimating(Eye); else EyeTemplate_StartAnimating(Eye); end
+    else
+        EyeTemplate_StopAnimating(Eye);
+        Eye:Hide();
+    end
+end
 local function MenuTooltip(W)
     local E=W.Menu;local Source=_G[MicroNames[W.MenuIndex]];
     W.tooltipText=MicroButtonTooltipText and MicroButtonTooltipText(W.Label,E.Binding) or W.Label;
@@ -61,6 +79,16 @@ local function MenuArtwork(W,C)
     elseif Art=="PVP" then
         W.Icon:ClearAllPoints();W.Icon:SetPoint("TOP",W,"TOP",6*K,-12*K);W.Icon:SetWidth(36*K);W.Icon:SetHeight(36*K);W.Icon:SetDrawLayer("OVERLAY");W.Icon:Show();
         local Faction=UnitFactionGroup and UnitFactionGroup("player");W.Icon:SetTexture(Faction and "Interface\\TargetingFrame\\UI-PVP-"..Faction or nil);
+    elseif Art=="LFG" and GetLFGMode and EyeTemplate_StartAnimating and EyeTemplate_StopAnimating then
+        if not W.DungeonEye then
+            W.DungeonEye=CreateFrame("Frame",W:GetName().."QueueEye",W,"EyeTemplate");
+            W.DungeonEye:EnableMouse(false);
+            W.DungeonEye:Hide();
+            EyeTemplate_StopAnimating(W.DungeonEye);
+        end
+        W.DungeonEye:SetWidth(22*K);W.DungeonEye:SetHeight(22*K);
+        W.DungeonEye:ClearAllPoints();
+        W.DungeonEye:SetPoint("CENTER",W,"CENTER",0,-3*K);
     elseif Art=="MainMenu" then
         if not W.Performance then W.Performance=W:CreateTexture(nil,"OVERLAY");W.Performance:SetTexture("Interface\\MainMenuBar\\UI-MainMenuBar-PerformanceBar");end
         W.Performance:SetWidth(14*K);W.Performance:SetHeight(7*K);W.Performance:Show();
@@ -162,6 +190,7 @@ local function PaintMenus(B,C)
         local Key=C.Keys[W.EntryKey] or GetBindingKey(E.Binding);W.HotKey:SetText(C.Hotkeys and S.KeyLabel(Key) or "");
     end
     PortraitDirty=false;
+    UpdateDungeonEye();
 end
 local function PaintBags(B,C)
     for i=1,(B.Count or 0) do
@@ -216,7 +245,11 @@ local function ApplyMicro()
     local C=N.GetBarConfig("Micro");if not C.Enabled then S.Stop("Micro");N.Active.Micro=false;MenuClock:SetScript("OnUpdate",nil);local B=S.Bars.Micro;if B then for _,W in ipairs(B.Buttons) do if ButtonPulse_StopPulse then ButtonPulse_StopPulse(W);end;W.pulseTimeLeft=0;W.MenuTooltipOpen=nil;end end;return;end
     local B=S.NewBar("Micro");
     local Pulses={};for _,W in ipairs(PULSEBUTTONS or {}) do if W.BFBar==B and W.EntryKey then Pulses[W.EntryKey]={W.pulseTimeLeft,W.pulseRate};end end
-    if not B.MenuClockHooked then B.MenuClockHooked=true;B.Frame:HookScript("OnShow",WakeMenuClock);B.Frame:HookScript("OnHide",function() MenuClock:SetScript("OnUpdate",nil);end);end
+    if not B.MenuClockHooked then
+        B.MenuClockHooked=true;
+        B.Frame:HookScript("OnShow",function() WakeMenuClock();UpdateDungeonEye();end);
+        B.Frame:HookScript("OnHide",function() MenuClock:SetScript("OnUpdate",nil);UpdateDungeonEye();end);
+    end
     if not B.MenuWidgets then
         B.MenuWidgets={};
         B.Frame:SetAttribute("_onstate-bfdrag","if newstate=='combat' then self:SetAttribute('bf-order-drag',nil);end");
@@ -269,6 +302,7 @@ local function Queue()
     if Pending then return;end;Pending=true;Events:SetScript("OnUpdate",function(Self) Self:SetScript("OnUpdate",nil);Pending=false;O.Refresh();end);
 end
 Events:SetScript("OnEvent",function(Self,Event,Unit)
+    if string.sub(Event,1,4)=="LFG_" then UpdateDungeonEye();return;end
     if Event=="UNIT_MODEL_CHANGED" and Unit~="player" then return;end
     if Event=="PLAYER_LEVEL_UP" and tonumber(Unit) and tonumber(Unit)>=(SHOW_TALENT_LEVEL or 10) and not CharacterFrame:IsShown() then
         local B=S.Bars.Micro;if B and B.Active then Pulse(MenuButton(B,3),60,1);end
@@ -279,6 +313,11 @@ Events:SetScript("OnEvent",function(Self,Event,Unit)
     if Event=="UPDATE_SHAPESHIFT_FORMS" and N.GetBarConfig("Stance").Enabled then N.Queue();end;Queue();
 end);
 for _,Event in ipairs({"UPDATE_SHAPESHIFT_FORMS","UPDATE_SHAPESHIFT_FORM","UPDATE_SHAPESHIFT_USABLE","UPDATE_SHAPESHIFT_COOLDOWN","SPELL_UPDATE_COOLDOWN","SPELL_UPDATE_USABLE","UPDATE_BINDINGS","UNIT_AURA","BAG_UPDATE","BAG_UPDATE_COOLDOWN","UNIT_INVENTORY_CHANGED","PLAYER_LEVEL_UP","PLAYER_ENTERING_WORLD","UNIT_PORTRAIT_UPDATE","UNIT_MODEL_CHANGED","PLAYER_REGEN_ENABLED"}) do Events:RegisterEvent(Event);end
+if GetLFGMode then
+    for _,Event in ipairs({"LFG_UPDATE","LFG_ROLE_CHECK_UPDATE","LFG_ROLE_CHECK_SHOW","LFG_ROLE_CHECK_HIDE","LFG_PROPOSAL_SHOW","LFG_PROPOSAL_UPDATE","LFG_PROPOSAL_FAILED","LFG_PROPOSAL_SUCCEEDED"}) do
+        Events:RegisterEvent(Event);
+    end
+end
 if hooksecurefunc then
     for _,Name in ipairs({"UpdateMicroButtons","ToggleBag","ToggleBackpack","OpenAllBags","CloseAllBags","ToggleKeyRing"}) do if type(_G[Name])=="function" then hooksecurefunc(Name,Queue);end end
 end

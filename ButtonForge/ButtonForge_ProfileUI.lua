@@ -2641,6 +2641,24 @@ local function BF_UI_BuildGeneral(page)
     BF_UI_CreateLabel(mmPanel, "The tooltip only lists assigned combos. Actions that affect bars still respect combat lockdown.", 12, -356, "GameFontDisableSmall", 720);
 
     BF_UI_CreateLabel(page, "Tip: use the Bars tab for bar layout, text style, cooldown text, lock, empty-button, and visibility settings.", 0, -1014, "GameFontDisableSmall", 640);
+
+    local missingPanel = BF_UI_CreatePanel(page, "Missing action tooltips", 0, -1060, 760, 130);
+    BF_UI_CreateLabel(missingPanel, "Show saved details when an assigned action is unavailable. The bar's Tooltips option must be enabled.", 12, -26, "GameFontDisableSmall", 724);
+    UI.missingTooltipChecks = {};
+    local categories = {
+        {"spells", "Player spells"}, {"petAbilities", "Pet abilities"}, {"mounts", "Mounts"},
+        {"items", "Items"}, {"macros", "Macros"}, {"equipmentSets", "Equipment sets"},
+        {"companions", "Companion pets"},
+    };
+    for i, entry in ipairs(categories) do
+        local category, label = entry[1], entry[2];
+        local x, y = 12 + ((i - 1) % 3) * 244, -48 - math.floor((i - 1) / 3) * 25;
+        UI.missingTooltipChecks[category] = BF_UI_CreateCheck(missingPanel, label, x, y, function(self)
+            local _, settings = BF_UI_EnsureGlobals();
+            if type(settings.MissingActionTooltips) ~= "table" then settings.MissingActionTooltips = {}; end
+            settings.MissingActionTooltips[category] = self:GetChecked() and true or false;
+        end);
+    end
 end
 
 local function BF_UI_GetCompatABSProfiles()
@@ -4887,6 +4905,11 @@ function ButtonForge_FullUI_Refresh()
     if UI.cbCtrlShiftLockedDragEdit then UI.cbCtrlShiftLockedDragEdit:SetChecked(not (ButtonForgeSave and ButtonForgeSave["CtrlShiftLockedDragEdit"] == false)); end
     if UI.cbEscClosesGUI then UI.cbEscClosesGUI:SetChecked(BF_UI_EscapeClosesGUIEnabled()); end
     if UI.cbOptionScopeTags then UI.cbOptionScopeTags:SetChecked(BF_UI_OptionScopeTagsEnabled()); end
+    if UI.missingTooltipChecks then
+        for category, check in pairs(UI.missingTooltipChecks) do
+            check:SetChecked(Util.ShouldShowMissingTooltip(category));
+        end
+    end
     BF_UI_ApplyEscapeCloseSetting();
     if UI.cbDrDamageText then UI.cbDrDamageText:SetChecked(not (BFUtil and BFUtil.GetDrDamageIntegrationEnabled and BFUtil.GetDrDamageIntegrationEnabled() == false)); end
     if UI.cbBFCooldownTextGeneral then UI.cbBFCooldownTextGeneral:SetChecked(BFUtil and BFUtil.GetNativeCooldownTextEnabled and BFUtil.GetNativeCooldownTextEnabled() or false); end
@@ -5188,7 +5211,7 @@ local function BF_UI_BuildStandaloneGUI()
         UI.tabs[name] = b;
 
         if name == "General" then
-            local page, content = BF_UI_CreateScrollablePage(f, name, 1080);
+            local page, content = BF_UI_CreateScrollablePage(f, name, 1205);
             UI.pages[name] = page;
             UI.pageContents[name] = content;
         elseif name == "Profiles" then

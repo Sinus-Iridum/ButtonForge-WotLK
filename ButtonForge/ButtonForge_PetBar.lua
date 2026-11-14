@@ -103,7 +103,9 @@ local function Current(Entry)
     else return P.ByKey[Entry.Key];end
 end
 local function PetTooltip(Self)
-    local E=Self.PetEntry;local Live=Current(E);GameTooltip:SetOwner(Self,"ANCHOR_RIGHT");
+    local E=Self.PetEntry;local Live=Current(E);
+    if E.Kind=="spell" and not Live and not Util.ShouldShowMissingTooltip("petAbilities") then return;end
+    GameTooltip:SetOwner(Self,"ANCHOR_RIGHT");
     if E.Kind=="slot" and Live and Live.Name and GameTooltip.SetPetAction then GameTooltip:SetPetAction(E.Slot);
     elseif E.Kind=="spell" and Live and GameTooltip.SetSpell then GameTooltip:SetSpell(Live.Index,BOOKTYPE_PET or "pet");
     else GameTooltip:SetText(Self.Label or "Empty pet slot");end
@@ -153,6 +155,21 @@ local function Attributes(W,E)
         if GetSpellAutocast and GetSpellAutocast(Live.Index,BOOKTYPE_PET or "pet") then W:SetAttribute("type2","macro");W:SetAttribute("macrotext2","/petautocasttoggle "..Live.NameRank);end
     end
 end
+local function PaintPetHighlight(W, Active)
+    Active = Active and true or false;
+    if (W:GetChecked() and true or false) ~= Active then W:SetChecked(Active); end
+end
+
+local function RestorePetHighlightAfterClick(W)
+    local Live = Current(W.PetEntry);
+    if Live and Live.Slot and GetPetActionInfo then
+        local _, _, _, _, Selected = GetPetActionInfo(Live.Slot);
+        PaintPetHighlight(W, Selected);
+    else
+        PaintPetHighlight(W, Live and Live.Active);
+    end
+end
+
 local function Show(F,Enabled) if Enabled then if not F:IsShown() then F:Show();end;elseif F:IsShown() then F:Hide();end end
 local function Shine(W,Enabled)
     Enabled=Enabled and true or false;if W.Shine and W.ShineActive~=Enabled then
@@ -176,11 +193,11 @@ function P.Paint(OnlyRange)
     local B=S.Bars.Pet;if not B or not B.Active then return;end
     local C=N.GetBarConfig("Pet");local Usable=not GetPetActionsUsable or GetPetActionsUsable();
     for i=1,(B.Count or 0) do
-        local W=B.Buttons[i];local E=W.PetEntry;local Live=Current(E);local Texture,Allowed,Enabled,Active;
+        local W=B.Buttons[i];local E=W.PetEntry;local Live=Current(E);local Texture,Allowed,Enabled;
         local Start,Duration,Enable=0,0,0;
-        if E.Kind=="command" then Texture=_G[E.Command[4]];Active=Live and Live.Active;
+        if E.Kind=="command" then Texture=_G[E.Command[4]];
         elseif Live then
-            Texture=Live.Texture;Active=Live.Active;Allowed,Enabled=Live.AutoAllowed,Live.AutoEnabled;
+            Texture=Live.Texture;Allowed,Enabled=Live.AutoAllowed,Live.AutoEnabled;
             if E.Kind=="slot" then if not OnlyRange and GetPetActionCooldown then Start,Duration,Enable=GetPetActionCooldown(E.Slot);end
             else
                 if not OnlyRange and GetSpellCooldown then Start,Duration,Enable=GetSpellCooldown(Live.Index,BOOKTYPE_PET or "pet");end
@@ -201,7 +218,7 @@ function P.Paint(OnlyRange)
         if W.PetRed~=Red or W.PetGreen~=Green or W.PetBlue~=Blue then W.Icon:SetVertexColor(Red,Green,Blue);W.PetRed,W.PetGreen,W.PetBlue=Red,Green,Blue;end
         if not OnlyRange then
             Texture=Texture or "Interface\\Icons\\INV_Misc_QuestionMark";if W.PetTexture~=Texture then W.Icon:SetTexture(Texture);W.PetTexture=Texture;end
-            Active=Active and true or false;if W.PetActive~=Active then W:SetChecked(Active);W.PetActive=Active;end
+            PaintPetHighlight(W,Live and Live.Active);
             W.Label=E.Kind=="command" and E.Name or Live and (Live.Token and _G[Live.Name] or Live.Name) or E.Saved and E.Saved.Name or "Pet slot "..(E.Slot or i);
             local Text=C.Names and (W.Label or "") or "";if W.NameText:GetText()~=Text then W.NameText:SetText(Text);end
             Start,Duration,Enable=Start or 0,Duration or 0,Enable or 0;
@@ -227,6 +244,10 @@ function P.Apply()
     for i,E in ipairs(Entries) do
         local W=S.NewButton(B,i,true);W.PetEntry=E;W.EntryKey=E.Key;W.Tooltip=PetTooltip;
         R.Bind(W,E.Key,Pickup,Receive);
+        if not W.PetHighlightHooked then
+            W:HookScript("PostClick",RestorePetHighlightAfterClick);
+            W.PetHighlightHooked=true;
+        end
         if C.AutoShine and not W.Shine then W.Shine=CreateFrame("Frame",W:GetName().."Shine",W,"AutoCastShineTemplate");W.Shine:SetPoint("CENTER",W,"CENTER",0,0);end
         Attributes(W,E);S.Style(W,C);
         if W.Shine then local Size=C.ButtonSize*28/30;if W.Shine:GetWidth()~=Size then W.Shine:SetWidth(Size);W.Shine:SetHeight(Size);end end

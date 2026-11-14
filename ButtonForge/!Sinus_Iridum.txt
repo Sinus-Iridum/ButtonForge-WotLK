@@ -3,6 +3,16 @@ Maintainer: Sinus_Iridum
 GitHub profile: https://github.com/Sinus-Iridum
 Project page: https://github.com/Sinus-Iridum/ButtonForge-WotLK
 
+v1.75.000
+- Added saved details for unavailable player spells, pet abilities, items,
+  macros, equipment sets, mounts and companion pets. General has a separate
+  switch for each category, all on by default.
+- Retained missing Blizzard macro and equipment set assignments and restored
+  them when the matching action returned. Matched companion identities before
+  using a saved mount or companion list position.
+- Kept the Pet Bar's selected stance highlighted when clicked again.
+- Added Blizzard's animated queue eye to ButtonForge's Dungeon Finder button.
+
 v1.74.006
 - Added the full release history and the missing per-version changelogs.
 - Updated the release version and maintainer links.

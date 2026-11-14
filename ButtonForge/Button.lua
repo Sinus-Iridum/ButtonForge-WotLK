@@ -41,6 +41,11 @@ Button.__index = Button;
 
 local IsUsableSpell = IsUsableSpell;
 
+function Util.ShouldShowMissingTooltip(Category)
+	local Settings = ButtonForgeGlobalSettings and ButtonForgeGlobalSettings.MissingActionTooltips;
+	return type(Settings) ~= "table" or Settings[Category] ~= false;
+end
+
 -- v1.52.003: trim the outer pixels of normal spell/item/macro icons.
 -- At small bar scale + UI scale, the uncropped icon edges can expose rough
 -- black seams from old Blizzard/ButtonForge textures. Keep the change narrow:
@@ -232,16 +237,21 @@ local function BF_SafeIsUsableAction(Slot)
 	return nil, nil;
 end
 
-local function BF_ResolveCompanion(Type, Index, Name, SpellName)
+local function BF_ResolveCompanion(Type, Index, Id, Name, SpellName)
 	Index = tonumber(Index);
 	local LookupType, LookupIndex = BF_LookupCompanion(Name);
-	if (LookupType and LookupIndex) then
+	if LookupIndex and (not Type or LookupType == Type) then
 		Type = LookupType;
 		Index = tonumber(LookupIndex);
 	end
-	local Id, CurrentName, SpellId, Texture, Active = BF_SafeGetCompanionInfo(Type, Index);
-	if (Id and CurrentName and SpellId) then
-		return Id, Type, Index, CurrentName, GetSpellInfo(SpellId) or SpellName, Texture, false;
+	local CurrentId, CurrentName, SpellId, Texture = BF_SafeGetCompanionInfo(Type, Index);
+	if CurrentId and CurrentName and SpellId then
+		local CurrentSpellName = GetSpellInfo(SpellId);
+		local NoSavedIdentity = not (Id or Name or SpellName);
+		local SameId = Id and tostring(Id) == tostring(CurrentId);
+		if NoSavedIdentity or SameId or Name == CurrentName or (SpellName and SpellName == CurrentSpellName) then
+			return CurrentId, Type, Index, CurrentName, CurrentSpellName or SpellName, Texture, false;
+		end
 	end
 	return nil, Type, Index, Name, SpellName, nil, true;
 end
@@ -389,6 +399,10 @@ end
 function Button:SetTooltipEnabled(Value)
 	self.TooltipEnabled = Value;
 	self:SetOnEnter();
+	if not Value then
+		self.UpdateTooltip = Button.Empty;
+		if GameTooltip and GameTooltip.IsOwned and GameTooltip:IsOwned(self.Widget) then GameTooltip:Hide(); end
+	end
 end
 
 function Button:SetKeyBind(Key)
@@ -457,9 +471,17 @@ end
 function Button.OnEnterTooltip(Widget)
 	local self = Widget.ParentButton;
 	GameTooltip_SetDefaultAnchor(GameTooltip, Widget);
-	self.UpdateTooltip = self.UpdateTooltipFunc;
+	self.UpdateTooltip = Button.UpdateHoveredTooltip;
 	self.Widget.UpdateTooltip = self.UpdateTooltip;
 	self:UpdateTooltip();
+end
+
+function Button:UpdateHoveredTooltip()
+	self = self.ParentButton or self;
+	if GameTooltip.IsOwned and not GameTooltip:IsOwned(self.Widget) then
+		GameTooltip_SetDefaultAnchor(GameTooltip, self.Widget);
+	end
+	self:UpdateTooltipFunc();
 end
 
 function Button.OnEnterKeyBind(Widget)
@@ -675,9 +697,8 @@ function Button:SetCommandPetAction(Slot)
     return self:SetCommandSpell(Index, BOOKTYPE_PET);
 end
 function Button:SetCommandItem(Id, Link)
-	local Name;
-	Name, Link = GetItemInfo(Id);	--Note this will get a clean link, as the one passed in may have enchants etc encoded in it
-	self:SetCommandExplicitItem(Id, Name, Link);
+	local Name, CleanLink = GetItemInfo(Id);
+	self:SetCommandExplicitItem(Id, Name, CleanLink or Link);
 end
 function Button:SetCommandMacro(Index)
 	local Name, Texture, Body = GetMacroInfo(Index);
@@ -713,19 +734,51 @@ end
 
 --[[ Set the individual types of actions (all data needed is supplied to the functions as args) --]]
 function Button:SetCommandExplicitSpell(Id, NameRank, Name, Book)
+	if type(NameRank) ~= "string" or NameRank == "" then
+		local ClientName, Rank;
+		if tonumber(Id) then ClientName, Rank = GetSpellInfo(tonumber(Id)); end
+		Name = Name or ClientName;
+		NameRank = Util.GetFullSpellName(Name, Rank);
+	end
 	self:SetEnvSpell(Id, NameRank, Name, Book);
-	self:SetAttributes("spell", NameRank);
+	self:SetAttributes(NameRank and "spell", NameRank);
 	self:SaveSpell(Id, NameRank, Name, Book);
 end
 function Button:SetCommandExplicitItem(Id, Name, Link)
-	self:SetEnvItem(Id, Name, Link);
-	self:SetAttributes("item", Name);
+	local ItemId = tonumber(Id) or (type(Link) == "string" and tonumber(string.match(Link, "item:(%d+)")));
+	self:SetEnvItem(ItemId or Id or Name, Name, Link);
+	local Item = Name or (ItemId and "item:"..ItemId) or (type(Id) == "string" and Id ~= "" and Id);
+	self:SetAttributes(Item and "item", Item);
 	self:SaveItem(Id, Name, Link);
 end
+
+local function FindMacro(Index, Name, Body)
+	local NamedIndex = Name and Name ~= "" and GetMacroIndexByName(Name);
+	if NamedIndex and NamedIndex > 0 then
+		return NamedIndex;
+	end
+	if type(Body) == "string" and Body ~= "" then
+		local AccountCount, CharacterCount = GetNumMacros();
+		for Offset = 1, AccountCount + CharacterCount do
+			local Slot = Offset;
+			if Offset > AccountCount then Slot = Const.MAX_ACCOUNT_MACROS + Offset - AccountCount; end
+			if GetMacroBody(Slot) == Body then return Slot; end
+		end
+	elseif (not Name or Name == "") and Index and GetMacroInfo(Index) then
+		-- A legacy profile can store only the character-local macro slot.
+		return Index;
+	end
+end
+
 function Button:SetCommandExplicitMacro(Index, Name, Body)
-	self:SetEnvMacro(Index, Name, Body);
-	self:SetAttributes("macro", Index);
-	self:SaveMacro(Index, Name, Body);
+	local Resolved = FindMacro(Index, Name, Body);
+	if Resolved then
+		local LiveName, _, LiveBody = GetMacroInfo(Resolved);
+		Name, Body = LiveName or Name, LiveBody or Body;
+	end
+	self:SetEnvMacro(Resolved, Name, Body);
+	self:SetAttributes(Resolved and "macro", Resolved);
+	self:SaveMacro(Resolved or Index, Name, Body);
 end
 function Button:SetCommandExplicitBFMacro(Name, Body, Icon)
 	local Entry = nil;
@@ -741,10 +794,10 @@ function Button:SetCommandExplicitBFMacro(Name, Body, Icon)
 end
 function Button:SetCommandExplicitCompanion(Id, Type, Index, Name, SpellName, Texture)
 	Index = tonumber(Index);
-	local ResolvedId, ResolvedType, ResolvedIndex, ResolvedName, ResolvedSpellName, ResolvedTexture, Unresolved = BF_ResolveCompanion(Type, Index, Name, SpellName);
+	local ResolvedId, ResolvedType, ResolvedIndex, ResolvedName, ResolvedSpellName, ResolvedTexture, Unresolved = BF_ResolveCompanion(Type, Index, Id, Name, SpellName);
 
 	if (not Unresolved) then
-		Id = Id or ResolvedId;
+		Id = ResolvedId;
 		Type = ResolvedType;
 		Index = ResolvedIndex;
 		Name = ResolvedName;
@@ -767,7 +820,7 @@ function Button:SetCommandExplicitCompanion(Id, Type, Index, Name, SpellName, Te
 end
 function Button:SetCommandExplicitEquipmentSet(Id, Name)
 	self:SetEnvEquipmentSet(Id, Name);
-	self:SetAttributes("equipmentset", Name);
+	self:SetAttributes(self.Texture and "equipmentset", Name);
 	self:SaveEquipmentSet(Id, Name);
 end
 function Button:SetCommandExplicitBonusAction(Id)
@@ -782,6 +835,14 @@ function Button:SetCommandExplicitCustomAction(Name)
 end
 
 --[[ The following functions will configure the button to operate correctly for the specific type of action (these functions must be able to handle the player not knowing spells/macros etc) --]]
+local function GetAssignedSpellTexture(Id, NameRank, Book)
+	local Index, LiveBook = Util.LookupSpellIndex(NameRank, Book);
+	if LiveBook == BOOKTYPE_PET then
+		return Index and GetSpellTexture(Index, LiveBook);
+	end
+	return (Index and GetSpellTexture(Index, LiveBook)) or (NameRank and GetSpellTexture(NameRank)) or (Id and GetSpellTexture(Id));
+end
+
 function Button:SetEnvSpell(Id, NameRank, Name, Book)
 	self.UpdateTexture 	= Button.Empty;	
 	self.UpdateChecked 	= Button.UpdateCheckedSpell;
@@ -821,23 +882,17 @@ function Button:SetEnvSpell(Id, NameRank, Name, Book)
 		self.UpdateTexture = Button.UpdateTextureWispSpell;
 	end
 	
-	if (NameRank and IsConsumableSpell(NameRank)) then
-		self.UpdateTextCount = Button.UpdateTextCountSpell;
-	end
-	
 	self.Mode 			= "spell";
 	self.SpellId 		= Id;
 	self.SpellNameRank 	= NameRank;
 	self.SpellName 		= Name;
 	self.SpellBook 		= Book;
-    if Book == BOOKTYPE_PET then
-        local Index = Util.LookupSpellIndex(NameRank, BOOKTYPE_PET);
-        self.Texture = Index and GetSpellTexture(Index, BOOKTYPE_PET) or nil;
-    else
-        self.Texture = (NameRank and GetSpellTexture(NameRank)) or (Id and GetSpellTexture(Id));
-    end
+	self.Texture = GetAssignedSpellTexture(Id, NameRank, Book);
 	self.Target			= "target";
 	self.SpellMissing = not self.Texture;
+	if NameRank and self.Texture and IsConsumableSpell(NameRank) then
+		self.UpdateTextCount = Button.UpdateTextCountSpell;
+	end
 	
 	if (self.SpellMissing) then
 		self.UpdateTexture = Button.Empty;
@@ -879,12 +934,23 @@ function Button:SetEnvItem(Id, Name, Link)
 	self.ItemId 		= Id;
 	self.ItemName 		= Name;
 	self.ItemLink 		= Link;
-	self.Texture		= GetItemIcon(Id) or "Interface/Icons/INV_Misc_QuestionMark";				--safe no matter what
+	self.Texture		= (Id and GetItemIcon(Id)) or "Interface/Icons/INV_Misc_QuestionMark";
 	self.Target			= "target";
 	
 	self:ResetAppearance();
-	self:DisplayActive();
-	Util.AddItem(self);
+	if Id then
+		self:DisplayActive();
+		Util.AddItem(self);
+	else
+		self.UpdateChecked = Button.UpdateChecked;
+		self.UpdateEquipped = Button.Empty;
+		self.UpdateCooldown = Button.Empty;
+		self.UpdateUsable = Button.Empty;
+		self.UpdateTextCount = Button.Empty;
+		self.UpdateRangeTimer = Button.Empty;
+		self.GetCursor = Button.Empty;
+		self:DisplayMissing();
+	end
 end
 function Button:SetEnvMacro(Index, Name, Body)
 	self.UpdateTexture 		= Button.UpdateTextureMacro;
@@ -907,13 +973,21 @@ function Button:SetEnvMacro(Index, Name, Body)
 	self.MacroIndex 	= Index;
 	self.MacroName 		= Name;
 	self.MacroBody 		= Body;
+	self.MacroMode 		= nil;
+	self.MacroAction 	= nil;
+	self.MacroTargetName = nil;
+	self.MacroTargetDead = nil;
 	self.Texture		= nil;	--set in translate macro
 	self.Target			= "target";
 	
 	self:ResetAppearance();
-	self:DisplayActive();
+	if Index then
+		self:DisplayActive();
+		Util.AddMacro(self);
+	else
+		self:DisplayMissing();
+	end
 	self.WName:SetText(Name);
-	Util.AddMacro(self);
 end
 function Button:SetEnvBFMacro(Name, Body, Icon)
 	self.UpdateTexture 		= Button.UpdateTextureBFMacro;
@@ -995,11 +1069,12 @@ function Button:SetEnvEquipmentSet(Id, Name)
 	self.Mode 			= "equipmentset";
 	self.EquipmentSetId	= Id;
 	self.EquipmentSetName 	= Name;
-	self.Texture 		= "Interface/Icons/"..(GetEquipmentSetInfoByName(Name) or "");	--safe provided Name ~= nil
+	local TextureName = Name and GetEquipmentSetInfoByName(Name);
+	self.Texture 		= TextureName and "Interface/Icons/"..TextureName;
 	self.Target			= "target";
 	
 	self:ResetAppearance();
-	self:DisplayActive();
+	if self.Texture then self:DisplayActive(); else self:DisplayMissing(); end
 	self.WName:SetText(Name);
 end
 function Button:SetEnvBonusAction(Id)
@@ -1272,9 +1347,10 @@ end
 	function will cache what the macro currently is
 --------------------------------------------------------------------------------]]
 function Button:TranslateMacro()
+	if not self.MacroIndex then return; end
 	local Texture = select(2, GetMacroInfo(self.MacroIndex));
 	--self.Texture = select(2, GetMacroInfo(self.MacroIndex));
-	local Action, Target = SecureCmdOptionParse(self.MacroBody);
+	local Action, Target = SecureCmdOptionParse(self.MacroBody or "");
 	self.Target = Target or "target";			--check into if this is the best thing to do or leaving it nil would be better?
 	local TargetName = UnitName(self.Target);
 	local TargetDead = UnitIsDead(self.Target);
@@ -1331,7 +1407,7 @@ function Button:UpdateTextureWispSpell()
 	end
 end
 function Button:UpdateTextureMacro()
-	self.WIcon:SetTexture(self.Texture);
+	if self.MacroIndex then self.WIcon:SetTexture(self.Texture); end
 end
 function Button:UpdateTextureBFMacro()
 	self.WIcon:SetTexture(self.Texture or "Interface/Icons/INV_Misc_Note_06");
@@ -1455,6 +1531,10 @@ function Button:UpdateCheckedMacro()
 	end
 end
 function Button:UpdateCheckedCompanion()
+	if self.Mode == "companion" and self.CompanionUnresolved then
+		self.Widget:SetChecked(0);
+		return;
+	end
 	local Id, Name, SpellId, Texture, Active = BF_SafeGetCompanionInfo(self.CompanionType, self.CompanionIndex);
 	local SpellName = UnitCastingInfo("player");
 	self.Widget:SetChecked(Active or SpellName == self.CompanionSpellName);
@@ -1749,12 +1829,31 @@ function Button:UpdateTooltipFunc()
 
 end
 
+local function SavedActionTooltip(Category, Name, Fallback, Status, Id)
+	if not Util.ShouldShowMissingTooltip(Category) then
+		GameTooltip:Hide();
+		return;
+	end
+	local Title = type(Name) == "string" and Name ~= "" and Name or Fallback;
+	GameTooltip:SetText(Title, 1, 1, 1, 1, true);
+	GameTooltip:AddLine(Title == Fallback and Status or Fallback.." - "..Status, 1, .82, 0, true);
+	if tonumber(Id) then GameTooltip:AddLine("ID "..Id, .7, .7, .7); end
+	GameTooltip:Show();
+end
+
 function Button:UpdateTooltipSpell()
 	self = self.ParentButton or self;	--This is a sneaky cheat incase the widget was used to get here...
 	local Index, BookType = Util.LookupSpellIndex(self.SpellNameRank, self.SpellBook);
 
 	if (Index) then
 		GameTooltip:SetSpell(Index, BookType);
+	else
+		local Category = self.SpellBook == BOOKTYPE_PET and "petAbilities" or "spells";
+		local Fallback = self.SpellBook == BOOKTYPE_PET and "Saved pet ability" or "Saved spell";
+		local Status = self.SpellBook == BOOKTYPE_PET and "Unavailable on the current pet" or "Unavailable on this character";
+		local Name = self.SpellNameRank or self.SpellName;
+		if type(Name) == "string" then Name = string.gsub(Name, "%(%s*%)$", ""); end
+		SavedActionTooltip(Category, Name, Fallback, Status, self.SpellId);
 	end
 end
 function Button:UpdateTooltipItem()
@@ -1766,43 +1865,70 @@ function Button:UpdateTooltipItem()
 		local Bag, BagSlot = Util.LookupItemIdBagSlot(self.ItemId);
 		if (Bag ~= nil) then
 			GameTooltip:SetBagItem(Bag, BagSlot);
-		else
-			GameTooltip_SetDefaultAnchor(GameTooltip, self.Widget);		--It appears that the sethyperlink (specifically this one) requires that the anchor be constantly refreshed!?
+		elseif self.ItemLink and GetItemInfo(self.ItemLink) then
+			GameTooltip_SetDefaultAnchor(GameTooltip, self.Widget);
 			GameTooltip:SetHyperlink(self.ItemLink);
+		else
+			local Name, Link = GetItemInfo(self.ItemId or self.ItemName or 0);
+			if Link then
+				GameTooltip_SetDefaultAnchor(GameTooltip, self.Widget);
+				GameTooltip:SetHyperlink(Link);
+			else
+				local LinkedName = type(self.ItemLink) == "string" and string.match(self.ItemLink, "|h%[([^%]]+)%]|h");
+				SavedActionTooltip("items", self.ItemName or Name or LinkedName, "Saved item", "Item details are unavailable", self.ItemId);
+			end
 		end
 	end
 end
 function Button:UpdateTooltipMacro()
 	self = self.ParentButton or self;	--This is a sneaky cheat incase the widget was used to get here...
 
+	if not self.MacroIndex then
+		SavedActionTooltip("macros", self.MacroName, "Saved Blizzard macro", "Unavailable on this character");
+		return;
+	end
 	if (self.MacroMode == "spell") then
 		local Index, BookType = Util.LookupSpellIndex(self.SpellNameRank);
 		if (Index) then
 			GameTooltip:SetSpell(Index, BookType);
+			return;
 		end
 	elseif (self.MacroMode == "item") then
 		local EquippedSlot = Util.LookupItemNameEquippedSlot(self.ItemId);
 		if (EquippedSlot ~= nil) then
 			GameTooltip:SetInventoryItem("player", EquippedSlot);
+			return;
 		else
 			local Bag, BagSlot = Util.LookupItemNameBagSlot(self.ItemId);
 			if (Bag ~= nil) then
 				GameTooltip:SetBagItem(Bag, BagSlot);
-			else
+				return;
+			elseif self.ItemLink and GetItemInfo(self.ItemLink) then
 				GameTooltip_SetDefaultAnchor(GameTooltip, self.Widget);		--It appears that the sethyperlink (specifically this one) requires that the anchor be constantly refreshed!?
 				GameTooltip:SetHyperlink(self.ItemLink);
+				return;
 			end
 		end
 	elseif (self.MacroMode == "companion") then
 		local Id, Name, SpellId = BF_SafeGetCompanionInfo(self.CompanionType, self.CompanionIndex);
 		if (SpellId) then
 			GameTooltip:SetHyperlink("spell:"..SpellId);
+			return;
 		end
 	end
+	GameTooltip:SetText(self.MacroName or "Blizzard macro", 1, 1, 1, 1, true);
+	GameTooltip:Show();
 end
 function Button:UpdateTooltipBFMacro()
 	self = self.ParentButton or self;
 	GameTooltip_SetDefaultAnchor(GameTooltip, self.Widget);
+	if not self.BFMacroBody or self.BFMacroBody == "" then
+		local Entry = Util.GetBFMacro and Util.GetBFMacro(self.BFMacroName);
+		if not Entry then
+			SavedActionTooltip("macros", self.BFMacroName, "Saved ButtonForge macro", "Macro entry is unavailable");
+			return;
+		end
+	end
 	GameTooltip:SetText(self.BFMacroName or "ButtonForge Macro", 1, 0.82, 0, 1, 1);
 	GameTooltip:AddLine("ButtonForge macro library entry", 0.7, 1, 0.2);
 	local body = tostring(self.BFMacroBody or "");
@@ -1816,21 +1942,28 @@ end
 function Button:UpdateTooltipCompanion()
 	self = self.ParentButton or self;	--This is a sneaky cheat incase the widget was used to get here...
 
-	local Id, Name, SpellId = BF_SafeGetCompanionInfo(self.CompanionType, self.CompanionIndex);
+	local SpellId;
+	if not self.CompanionUnresolved then
+		local _, _, LiveSpellId = BF_SafeGetCompanionInfo(self.CompanionType, self.CompanionIndex);
+		SpellId = LiveSpellId;
+	end
 	GameTooltip_SetDefaultAnchor(GameTooltip, self.Widget);
-	if (SpellId) then
+	if SpellId then
 		GameTooltip:SetHyperlink("spell:"..SpellId);
 	else
-		GameTooltip:AddLine(self.CompanionName or self.CompanionSpellName or "Missing Companion");
-		GameTooltip:AddLine("Unavailable on this character", 1, 0.82, 0);
-		GameTooltip:AddLine("ButtonForge kept this profile button and will reconnect it if the mount/pet appears.", 0.8, 0.8, 0.8, true);
-		GameTooltip:Show();
+		local Category = self.CompanionType == "MOUNT" and "mounts" or "companions";
+		local Fallback = self.CompanionType == "MOUNT" and "Saved mount" or "Saved companion";
+		SavedActionTooltip(Category, self.CompanionName or self.CompanionSpellName, Fallback, "Unavailable on this character", self.CompanionId);
 	end
 end
 function Button:UpdateTooltipEquipmentSet()
 	self = self.ParentButton or self;	--This is a sneaky cheat incase the widget was used to get here...
 
-	GameTooltip:SetEquipmentSet(self.EquipmentSetName);
+	if self.Texture then
+		GameTooltip:SetEquipmentSet(self.EquipmentSetName);
+	else
+		SavedActionTooltip("equipmentSets", self.EquipmentSetName, "Saved equipment set", "Unavailable on this character", self.EquipmentSetId);
+	end
 end
 function Button:UpdateTooltipBonusAction()
 	self = self.ParentButton or self;	--This is a sneaky cheat incase the widget was used to get here...
@@ -1863,6 +1996,7 @@ function Button:GetCursorItem()
 	return self.Mode, self.ItemId, nil;
 end
 function Button:GetCursorMacro()
+	if not self.MacroIndex then return; end
 	return self.Mode, self.MacroIndex, nil;
 end
 function Button:GetCursorBFMacro()
@@ -1875,6 +2009,7 @@ function Button:GetCursorCompanion()
 	return self.Mode, self.CompanionIndex, self.CompanionType;
 end
 function Button:GetCursorEquipmentSet()
+	if not self.Texture then return; end
 	return self.Mode, self.EquipmentSetName, nil;
 end
 function Button:GetCursorBonusAction()
@@ -2048,38 +2183,9 @@ function Button:RefreshMacro()
 		return;
 	end
 	
-	if (self.Mode == "macro") then
-		local Index = GetMacroIndexByName(self.MacroName);
-		if (Index == 0) then
-			local AccMacros, CharMacros = GetNumMacros();
-			for i = 1, AccMacros do
-				local Body = GetMacroBody(i);
-				local info = GetMacroInfo(i);
-
-				if (Body == self.MacroBody) then
-					self:SetCommandMacro(i);
-					self:FullRefresh();
-					return;
-				end
-			end
-			for i = Const.MAX_ACCOUNT_MACROS + 1, Const.MAX_ACCOUNT_MACROS + CharMacros do
-				local Body = GetMacroBody(i);
-				local info = GetMacroInfo(i);
-
-				if (Body == self.MacroBody) then
-					self:SetCommandMacro(i);
-					self:FullRefresh();
-					return;
-				end
-			end
-			
-			self:ClearCommand();
-			self:FullRefresh();
-		else
-			self:SetCommandMacro(Index);		--Although the macro may not have changed, the easiest thing is to simply refresh it
-			self:FullRefresh();
-		end
-	end
+	if self.Mode ~= "macro" then return; end
+	self:SetCommandExplicitMacro(self.ButtonSave.MacroIndex, self.MacroName, self.MacroBody);
+	self:FullRefresh();
 end
 
 
@@ -2091,7 +2197,7 @@ function Button:PromoteSpell()
 		return;
 	end
 	
-	if (self.Mode == "spell") then
+	if self.Mode == "spell" and self.SpellName and self.SpellNameRank then
 		local Name, Rank = GetSpellInfo(self.SpellName);		--This will actually retrieve for the highest rank of the spell
 		if (Name) then
 			if (Util.LookupNewSpellIndex(Name.."("..Rank..")")) then
@@ -2106,17 +2212,14 @@ function Button:PromoteSpell()
 	end
 end
 function Button:RefreshSpell()
-	--in the case of a spell refresh we just need to make sure the texture reflects its current status
-	if (self.Mode == "spell") then
-        if self.SpellBook == BOOKTYPE_PET then
-            self:SetEnvSpell(self.SpellId, self.SpellNameRank, self.SpellName, self.SpellBook);
-            self:FullRefresh();
-            return;
-        end
-		self.Texture = GetSpellTexture(self.SpellNameRank);
-		self.Texture = self.Texture or "Interface/Icons/INV_Misc_QuestionMark";
-		self:DisplayActive();
+	if self.Mode ~= "spell" then return; end
+	local Texture = GetAssignedSpellTexture(self.SpellId, self.SpellNameRank, self.SpellBook);
+	if Texture == self.Texture then
+		self:UpdateTooltip();
+		return;
 	end
+	self:SetEnvSpell(self.SpellId, self.SpellNameRank, self.SpellName, self.SpellBook);
+	self:FullRefresh();
 end
 
 function Button:RefreshCompanion()
@@ -2124,20 +2227,21 @@ function Button:RefreshCompanion()
 		return;
 	end
 	if (self.Mode == "companion") then
-		local Type, Index = BF_LookupCompanion(self.CompanionName);
+	local Type, Index = BF_LookupCompanion(self.CompanionName);
 
-		if (Type and Index) then
+	if Type and Index and (not self.CompanionType or Type == self.CompanionType) then
 			if (Index ~= self.CompanionIndex or Type ~= self.CompanionType or self.CompanionUnresolved) then
-				if (self:SetCommandCompanion(Index, Type)) then
+			if self:SetCommandExplicitCompanion(self.CompanionId, Type, Index, self.CompanionName, self.CompanionSpellName, self.Texture) then
 					self:FullRefresh();
 				end
 			end
-		else
+	elseif not self.CompanionUnresolved then
 			-- Keep the unresolved profile entry. Do not clear it.
 			self.CompanionUnresolved = true;
 			self:SetAttributes(nil, nil);
 			self:SaveCompanion(self.CompanionId, self.CompanionType, self.CompanionIndex, self.CompanionName, self.CompanionSpellName, self.Texture, true);
 			self:DisplayMissing();
+		self:UpdateTooltip();
 		end
 	end
 end
@@ -2146,15 +2250,9 @@ function Button:RefreshEquipmentSet()
 	if (InCombatLockdown()) then
 		return;
 	end
-	if (self.Mode == "equipmentset") then
-		local TextureName = GetEquipmentSetInfoByName(self.EquipmentSetName);
-		if (TextureName) then
-			self.Texture = "Interface/Icons/"..TextureName;
-			self:DisplayActive();
-		else
-			self:ClearCommand();
-		end
-	end
+	if self.Mode ~= "equipmentset" then return; end
+	self:SetCommandExplicitEquipmentSet(self.EquipmentSetId, self.EquipmentSetName);
+	self:FullRefresh();
 end
 
 
